@@ -12,7 +12,6 @@ COPY package.json ./package.json
 COPY package-lock.json ./package-lock.json
 COPY public ./public
 COPY .env ./.env
-COPY ecosystem.config.js ./ecosystem.config.js
 
 
 RUN npm install -g pm2 serve

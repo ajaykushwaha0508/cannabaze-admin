@@ -14,7 +14,7 @@ COPY public ./public
 COPY .env ./.env
 
 
-RUN npm install -g pm2 serve
+RUN npm install -g serve
 
 # Make start.sh executable
 RUN chmod +x start.sh

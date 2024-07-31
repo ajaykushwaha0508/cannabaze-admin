@@ -20,7 +20,7 @@ RUN npm install -g pm2 serve
 RUN chmod +x start.sh
 
 # Expose the port your application runs on
-EXPOSE 3000
+EXPOSE 3001
 
 # Run the start.sh script
 CMD ["./start.sh"]

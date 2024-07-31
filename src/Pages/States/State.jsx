@@ -39,7 +39,7 @@ export default function State() {
     const cookies = new Cookies();
     const token_data = cookies.get('Token_access')
     React.useEffect(() => {
-        axios("https://api.cannabaze.com/AdminPanel/Get-States/", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/Get-States/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -58,7 +58,7 @@ export default function State() {
             " country_name": params.row.CountryName,
             "Status": params.row.Status === "Active" ? "Hide" : "Active"
         }
-        axios.post(`https://api.cannabaze.com/AdminPanel/update-States/${params.row.id}`, form, {
+        axios.post(`https://apiv2.cannabaze.com/AdminPanel/update-States/${params.row.id}`, form, {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`

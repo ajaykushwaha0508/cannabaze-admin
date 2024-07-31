@@ -39,7 +39,7 @@ const Promotionallist = ({Setloader}) => {
         React.useEffect(() => {
 
          
-            axios.get('https://api.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
+            axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
                let a = response.data.map((item,index)=>{return{...item , sno:index+1}})
                 Setdatatable(a);
             });
@@ -47,10 +47,10 @@ const Promotionallist = ({Setloader}) => {
         function handelstatus( data){
             let sts = data.status === "Active"? "Hide":"Active"
             Setloader(true)
-            axios.post(`https://api.cannabaze.com/AdminPanel/update-PromotionalBanners/${data.id}` ,{
+            axios.post(`https://apiv2.cannabaze.com/AdminPanel/update-PromotionalBanners/${data.id}` ,{
                 "status" : sts
             } ,config).then((res)=>{
-                axios.get('https://api.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
+                axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
                 Setdatatable(response.data);
                 Setloader(false)
             });
@@ -226,9 +226,9 @@ const Promotionallist = ({Setloader}) => {
 
        React.useEffect(()=>{
         if(isdelete){
-            axios.delete(`https://api.cannabaze.com/AdminPanel/delete-PromotionalBanners/${deleteid}`, config).then((res)=>{
+            axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-PromotionalBanners/${deleteid}`, config).then((res)=>{
                 setsucsesopen(true)          
-            axios.get('https://api.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
+            axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
                 Setdatatable(response.data);
                 Setloader(false)
             });

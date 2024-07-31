@@ -39,7 +39,7 @@ export default function NewsSubCategory() {
     const [totel, setTotal] = React.useState([])
     React.useEffect(() => {
         setloader(true)
-        axios("https://api.cannabaze.com/AdminPanel/Get-NewsSubCategory", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/Get-NewsSubCategory", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`

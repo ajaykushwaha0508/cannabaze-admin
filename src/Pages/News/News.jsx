@@ -45,7 +45,7 @@ export default function News() {
     const [totel, setTotal] = React.useState([])
     React.useEffect(() => {
         setloader(true)
-        axios("https://api.cannabaze.com/AdminPanel/Get-News/", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/Get-News/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`

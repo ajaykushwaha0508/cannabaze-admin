@@ -104,7 +104,7 @@ const Webcontent = () => {
     }, [])
     React.useEffect(() => {
         setloader(true)
-        axios("https://api.cannabaze.com/AdminPanel/Get-Webpagedescription/", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Webpagedescription/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -121,7 +121,7 @@ const Webcontent = () => {
     async function Delete(id) {
        
        
-        axios.delete(`https://api.cannabaze.com/AdminPanel/Delete-Webpagedescription/${id}`, {
+        axios.delete(`https://apiv2.cannabaze.com/AdminPanel/Delete-Webpagedescription/${id}`, {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -131,7 +131,7 @@ const Webcontent = () => {
            setsisDelete(false)
            setsucsesopen(true)
             if (response.status === 200) {
-                axios("https://api.cannabaze.com/AdminPanel/Get-Webpagedescription/", {
+                axios("https://apiv2.cannabaze.com/AdminPanel/Get-Webpagedescription/", {
                     headers: {
                         'Authorization': `Bearer ${token_data}`
                     }

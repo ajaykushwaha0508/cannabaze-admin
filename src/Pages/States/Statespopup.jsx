@@ -72,7 +72,7 @@ export default function StatePopUp() {
 
 
     React.useEffect(() => {
-        axios("https://api.cannabaze.com/AdminPanel/Get-Country", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Country", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -104,7 +104,7 @@ export default function StatePopUp() {
            "Status":Status
            }
         Axios.post( 
-          'https://api.cannabaze.com/AdminPanel/Add-States/',
+          'https://apiv2.cannabaze.com/AdminPanel/Add-States/',
           data,
           config
         ).then(()=>{

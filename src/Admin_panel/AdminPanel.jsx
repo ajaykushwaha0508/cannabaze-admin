@@ -219,7 +219,7 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (Object.keys(Data)?.length !== 0) {
-        axios.post('https://api.cannabaze.com/AdminPanel/AllPendingStores/',
+        axios.post('https://apiv2.cannabaze.com/AdminPanel/AllPendingStores/',
         Data
         , {
           headers: {
@@ -229,7 +229,7 @@ export default function AdminPanel() {
           setPendingStore((previous) => res.data)
         })
 
-        axios.post("https://api.cannabaze.com/AdminPanel/TopProduct/",
+        axios.post("https://apiv2.cannabaze.com/AdminPanel/TopProduct/",
         Data,
         {
           headers: {
@@ -241,7 +241,7 @@ export default function AdminPanel() {
         })
 
 
-        axios.post("https://api.cannabaze.com/AdminPanel/TopStore/",
+        axios.post("https://apiv2.cannabaze.com/AdminPanel/TopStore/",
         Data,
         {
           headers: {
@@ -253,7 +253,7 @@ export default function AdminPanel() {
         })
 
 
-        axios.get('https://api.cannabaze.com/AdminPanel/AllRecentOrder/', {
+        axios.get('https://apiv2.cannabaze.com/AdminPanel/AllRecentOrder/', {
           headers: {
             'Authorization': `Bearer ${token_data}`
           }
@@ -263,7 +263,7 @@ export default function AdminPanel() {
     }
   }, [Data])
   useEffect(()=>{
-    axios.post('https://api.cannabaze.com/AdminPanel/PopularLocationGraphPage/',
+    axios.post('https://apiv2.cannabaze.com/AdminPanel/PopularLocationGraphPage/',
     {"SelectTime":"Year","StartDate":"2024-01-07","EndDate":"2024-02-06","LastStartDate":"2023-02-07","EndStartDate":"2024-01-07"},
     {
       headers: {

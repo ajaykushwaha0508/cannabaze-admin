@@ -44,7 +44,7 @@ export default function Store() {
     const [renderdata, setrenderdata] = React.useState('')
     const [loader, setloader] = React.useState(true);
     React.useEffect(() => {
-        axios("https://api.cannabaze.com/AdminPanel/Get-Stores/", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Stores/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -96,7 +96,7 @@ const hoursData = [
 
 
             axios.post(
-                `https://api.cannabaze.com/AdminPanel/update-Stores/${params.row.id}`,
+                `https://apiv2.cannabaze.com/AdminPanel/update-Stores/${params.row.id}`,
                 formdata,
                 config
             ).then(() => {

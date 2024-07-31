@@ -46,9 +46,9 @@ const Bannerupdatemodel = ({openupdate ,setOpenupdate ,data ,bannertype,Setloade
       function submitFunction(){
         let baseurl =''
         if(bannertype === 'Promotional Banner'){
-            baseurl =`https://api.cannabaze.com/AdminPanel/update-PromotionalBanners/${data.id}` 
+            baseurl =`https://apiv2.cannabaze.com/AdminPanel/update-PromotionalBanners/${data.id}` 
         }else{
-            baseurl =`https://api.cannabaze.com/AdminPanel/update-HomePageBanner/${data.id}`
+            baseurl =`https://apiv2.cannabaze.com/AdminPanel/update-HomePageBanner/${data.id}`
         }
         let form_data = new FormData();
          

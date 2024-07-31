@@ -53,7 +53,7 @@ export default function NewsSubCategoryEdit(props) {
     const token_data = cookies.get('Token_access')
     useEffect(() => {
 
-        axios("https://api.cannabaze.com/AdminPanel/Get-NewsCategory/", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/Get-NewsCategory/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -78,7 +78,7 @@ export default function NewsSubCategoryEdit(props) {
           
         }
         Axios.post(
-            `https://api.cannabaze.com/AdminPanel/update-NewsSubCategory/${data.id}`,
+            `https://apiv2.cannabaze.com/AdminPanel/update-NewsSubCategory/${data.id}`,
             data,
             config
         ).then(() => {

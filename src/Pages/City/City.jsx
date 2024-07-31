@@ -41,7 +41,7 @@ export default function City() {
     const token_data = cookies.get('Token_access')
     const [totel, setTotal] = React.useState([])
     React.useEffect(() => {
-        axios("https://api.cannabaze.com/AdminPanel/Get-Cities/", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Cities/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -66,7 +66,7 @@ export default function City() {
             "Status": params.row.Status === "Active" ? "Hide" : "Active"
         }
         axios.post(
-            `https://api.cannabaze.com/AdminPanel/update-Cities/${params.row.id}`,
+            `https://apiv2.cannabaze.com/AdminPanel/update-Cities/${params.row.id}`,
             data,
             config
         ).then(() => {

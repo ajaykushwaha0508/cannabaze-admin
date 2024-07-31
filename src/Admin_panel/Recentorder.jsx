@@ -142,7 +142,7 @@ const Recentorder = ({ title, order }) => {
   React.useEffect(() => {
     const getData = setTimeout(() => {
       searchtext !== "" && Axios
-        .post(`https://api.cannabaze.com/AdminPanel/SearchRecentOrderDashboard/`,
+        .post(`https://apiv2.cannabaze.com/AdminPanel/SearchRecentOrderDashboard/`,
           { "search": searchtext },
           {
             headers: {

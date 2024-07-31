@@ -98,7 +98,7 @@ const Updaterolesandpermission=()=>{
     const method = useForm()
     function Submitdata(data){
         setloading(true)
-        Axios.post(`https://api.cannabaze.com/AdminPanel/Update-RolesAndPermission/${location?.state?.id}`, rolepermision ,{
+        Axios.post(`https://apiv2.cannabaze.com/AdminPanel/Update-RolesAndPermission/${location?.state?.id}`, rolepermision ,{
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }

@@ -74,14 +74,14 @@ const Rolelist = () => {
     }
     useEffect(() => {
         if (isdelete) {
-            axios.delete(`https://api.cannabaze.com/AdminPanel/Delete-RolesAndPermission/${iddelete}`,{
+            axios.delete(`https://apiv2.cannabaze.com/AdminPanel/Delete-RolesAndPermission/${iddelete}`,{
                 headers: {
                     'Authorization': `Bearer ${token_data}`
                 }
             }).then((res)=>{
                 setisdDelete('')
                 setsisDelete(false)
-                axios.get('https://api.cannabaze.com/AdminPanel/Get-RolesAndPermission/',{
+                axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-RolesAndPermission/',{
                     headers: {
                         'Authorization': `Bearer ${token_data}`
                     }
@@ -100,7 +100,7 @@ const Rolelist = () => {
             try {
                 setloader(true);
     
-                const response = await fetch('https://api.cannabaze.com/AdminPanel/Get-RolesAndPermission/', {
+                const response = await fetch('https://apiv2.cannabaze.com/AdminPanel/Get-RolesAndPermission/', {
                     headers: {
                         'Authorization': `Bearer ${token_data}`
                     }

@@ -143,7 +143,7 @@ const BlogComment = () => {
 
       useEffect(()=>{
         setloader(true)
-        Axios.get('https://api.cannabaze.com/AdminPanel/Get-AllUserBlogComments/',{
+        Axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-AllUserBlogComments/',{
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }

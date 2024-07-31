@@ -42,14 +42,14 @@ const Review = () => {
 
   useEffect(() => {
     if (isdelete) {
-      Axios.post('https://api.cannabaze.com/AdminPanel/DeleteReviews/', reviewid, {
+      Axios.post('https://apiv2.cannabaze.com/AdminPanel/DeleteReviews/', reviewid, {
 
         headers: {
           'Authorization': `Bearer ${token_data}`
         }
       }).then((res) => {
         setsisDelete(false)
-        Axios.post('https://api.cannabaze.com/AdminPanel/ReviewsByStore/',
+        Axios.post('https://apiv2.cannabaze.com/AdminPanel/ReviewsByStore/',
           { "SelectTime": "Year", "StartDate": "2023-02-01", "EndDate": "2024-02-02", "StoreId": location.state.item.id }, {
           headers: {
             'Authorization': `Bearer ${token_data}`
@@ -74,7 +74,7 @@ const Review = () => {
 
   useEffect(() => {
     setloader(true)
-    Axios.post('https://api.cannabaze.com/AdminPanel/AllReviews/',
+    Axios.post('https://apiv2.cannabaze.com/AdminPanel/AllReviews/',
       { "SelectTime": "Year", "StartDate": "2023-02-01", "EndDate": "2024-02-01" }, {
       headers: {
         'Authorization': `Bearer ${token_data}`

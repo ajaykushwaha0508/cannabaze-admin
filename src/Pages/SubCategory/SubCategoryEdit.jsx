@@ -98,7 +98,7 @@ export default function SubCategoryEdit(props) {
     const token_data = cookies.get('Token_access')
         useEffect(() => {
 
-            axios("https://api.cannabaze.com/AdminPanel/ActiveCategory/", {
+            axios("https://apiv2.cannabaze.com/AdminPanel/ActiveCategory/", {
 
                 headers: {
                     'Authorization': `Bearer ${token_data}`
@@ -123,7 +123,7 @@ export default function SubCategoryEdit(props) {
         formdata.append("Status",SubCategory.Status);
         image ? formdata.append('SubCategoryImage',image)  :  SubCategory.SubCategoryImage ==="" &&  formdata.append('SubCategoryImage',SubCategory.SubCategoryImage)
         Axios.post(
-            `https://api.cannabaze.com/AdminPanel/update-SubCategory/${SubCategory.id}`,
+            `https://apiv2.cannabaze.com/AdminPanel/update-SubCategory/${SubCategory.id}`,
             formdata,
             config
         ).then(() => {

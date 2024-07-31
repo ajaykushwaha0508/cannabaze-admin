@@ -42,7 +42,7 @@ export default function SubCategory() {
     const cookies = new Cookies();
     setloader(true)
     const token_data = cookies.get("Token_access");
-    axios("https://api.cannabaze.com/AdminPanel/Get-SubCategory/", {
+    axios("https://apiv2.cannabaze.com/AdminPanel/Get-SubCategory/", {
       headers: {
         Authorization: `Bearer ${token_data}`,
       },
@@ -68,7 +68,7 @@ export default function SubCategory() {
       Status: params.row.Status === "Active" ? "Hide" : "Active",
     };
     axios.post(
-        `https://api.cannabaze.com/AdminPanel/update-SubCategory/${data.id}`,
+        `https://apiv2.cannabaze.com/AdminPanel/update-SubCategory/${data.id}`,
         data,
         config
       )

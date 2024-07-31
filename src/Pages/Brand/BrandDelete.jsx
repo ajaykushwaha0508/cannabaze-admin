@@ -34,7 +34,7 @@ export default function BrandDelete (props) {
   };
 
   const Delete = () => {
-       axios.delete(`https://api.cannabaze.com/AdminPanel/delete-Brand/${props.data.id}`, {
+       axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-Brand/${props.data.id}`, {
 
            headers: {
                'Authorization': `Bearer ${token_data}`

@@ -98,7 +98,7 @@ export default function TaxEdit(props) {
             "Status": Tax.Status
         }
         Axios.post(
-            `https://api.cannabaze.com/AdminPanel/update-Tax/${props.data.id}`,
+            `https://apiv2.cannabaze.com/AdminPanel/update-Tax/${props.data.id}`,
             data,
             config
         ).then(() => {

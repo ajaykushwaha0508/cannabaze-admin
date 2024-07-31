@@ -30,7 +30,7 @@ export default function DeleteSubCategory(props) {
 
   const Delete = () => {
     const id = props.data.id
-       axios.delete(`https://api.cannabaze.com/AdminPanel/delete-NewsSubCategory/${id}`, {
+       axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-NewsSubCategory/${id}`, {
 
            headers: {
                'Authorization': `Bearer ${token_data}`

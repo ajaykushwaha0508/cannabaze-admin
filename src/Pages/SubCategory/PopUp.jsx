@@ -96,7 +96,7 @@ export default function PopUp() {
         const cookies = new Cookies();
         const token_data = cookies.get('Token_access')
 
-        axios("https://api.cannabaze.com/AdminPanel/ActiveCategory/", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/ActiveCategory/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -126,7 +126,7 @@ export default function PopUp() {
         formdata.append('SubCategoryImage',image );
  
         Axios.post(
-            'https://api.cannabaze.com/AdminPanel/Add-SubCategory/',
+            'https://apiv2.cannabaze.com/AdminPanel/Add-SubCategory/',
             formdata,
             config
         ).then(() => {

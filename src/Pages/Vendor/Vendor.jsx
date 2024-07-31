@@ -274,7 +274,7 @@ const Vendor = () => {
   useEffect(() => {
     axios
       .post(
-        `https://api.cannabaze.com/AdminPanel/TopSaleProductVendor/`,
+        `https://apiv2.cannabaze.com/AdminPanel/TopSaleProductVendor/`,
         { ...Data, Storeid: selectedstore },
         {
           headers: {
@@ -291,7 +291,7 @@ const Vendor = () => {
     if (detailstype) {
       axios
         .post(
-          `https://api.cannabaze.com/AdminPanel/ProductDetailsVendor/`,
+          `https://apiv2.cannabaze.com/AdminPanel/ProductDetailsVendor/`,
           { Storeid: selectedstore },
           {
             headers: {
@@ -305,7 +305,7 @@ const Vendor = () => {
     } else {
       axios
         .post(
-          `https://api.cannabaze.com/AdminPanel/OrderByStoreId/`,
+          `https://apiv2.cannabaze.com/AdminPanel/OrderByStoreId/`,
           { ...Data, Storeid: selectedstore },
 
           {
@@ -323,7 +323,7 @@ const Vendor = () => {
   useEffect(() => {
     axios
       .get(
-        `https://api.cannabaze.com/AdminPanel/AllStoresVendor/${location.state.id}`,
+        `https://apiv2.cannabaze.com/AdminPanel/AllStoresVendor/${location.state.id}`,
         {
           headers: {
             Authorization: `Bearer ${token_data}`,
@@ -341,7 +341,7 @@ const Vendor = () => {
   useEffect(()=>{
     if(Boolean(isdelete)){
       // const id = data.id
-      // axios.delete(`https://api.cannabaze.com/AdminPanel/DeleteProductById/${id}`, {
+      // axios.delete(`https://apiv2.cannabaze.com/AdminPanel/DeleteProductById/${id}`, {
 
       //     headers: {
       //         'Authorization': `Bearer ${token_data}`
@@ -352,7 +352,7 @@ const Vendor = () => {
       //  enqueueSnackbar(' Tax Delete success !', { variant: 'success' });
       // })
   
-      axios.delete(`https://api.cannabaze.com/AdminPanel/DeleteProductById/${deleteid}`, {
+      axios.delete(`https://apiv2.cannabaze.com/AdminPanel/DeleteProductById/${deleteid}`, {
 
           headers: {
               'Authorization': `Bearer ${token_data}`

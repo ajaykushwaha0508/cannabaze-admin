@@ -28,13 +28,13 @@ const PromotionalBannerList = () => {
     const [datatable, Setdatatable] = React.useState([])
 
     const [editdata, Seteditdata] = React.useState([])
-    const [getdataurl,Setgetdataurl] = React.useState('https://api.cannabaze.com/AdminPanel/Get-PromotionalBanners/')
+    const [getdataurl,Setgetdataurl] = React.useState('https://apiv2.cannabaze.com/AdminPanel/Get-PromotionalBanners/')
         React.useEffect(() => {
 
             if( detailstype !== 'Promotional'){
-                Setgetdataurl(()=>"https://api.cannabaze.com/AdminPanel/Get-PromotionalBanners/")
+                Setgetdataurl(()=>"https://apiv2.cannabaze.com/AdminPanel/Get-PromotionalBanners/")
             }else{
-                Setgetdataurl(()=>'https://api.cannabaze.com/AdminPanel/Get-HomePageBanner/')
+                Setgetdataurl(()=>'https://apiv2.cannabaze.com/AdminPanel/Get-HomePageBanner/')
             }
             axios.get(getdataurl , config ).then((response) => {
                let a = response.data.map((item,index)=>{return{...item , sno:index+1}})

@@ -48,7 +48,7 @@ export default function Category(props) {
     const token_data = cookies.get('Token_access')
     useEffect(() => {
         setloader(true)
-        axios("https://api.cannabaze.com/AdminPanel/Get-Category/", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Category/", {
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }
@@ -67,7 +67,7 @@ export default function Category(props) {
             "name": params.row.name,
             "Status": params.row.Status === "Active" ? "Hide" : "Active"
         }
-        axios.post(`https://api.cannabaze.com/AdminPanel/update-Category/${params.row.id}`, form, {
+        axios.post(`https://apiv2.cannabaze.com/AdminPanel/update-Category/${params.row.id}`, form, {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -174,12 +174,12 @@ export default function Category(props) {
         if(Boolean(isdelete)){
       
 
-            axios.delete(`https://api.cannabaze.com/AdminPanel/delete-Category/${reviewid}`, {
+            axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-Category/${reviewid}`, {
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }
             }).then(response => {
-                axios("https://api.cannabaze.com/AdminPanel/Get-Category/", {
+                axios("https://apiv2.cannabaze.com/AdminPanel/Get-Category/", {
                     headers: {
                         'Authorization': `Bearer ${token_data}`
                     }

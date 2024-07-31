@@ -106,7 +106,7 @@ const classes = useStyles()
          image ? formdata.append('categoryImages',image)  :  data.categoryImages ==='' &&  formdata.append('categoryImages',data.categoryImages)
          Setloadingbtn(true)
 
-        axios.post(`https://api.cannabaze.com/AdminPanel/update-Category/${data.id}`, formdata, {
+        axios.post(`https://apiv2.cannabaze.com/AdminPanel/update-Category/${data.id}`, formdata, {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`

@@ -135,9 +135,9 @@ const PromotionalBanner = () => {
     console.log(data ,fromdaa ,'data 12345')
     let baseurl =''
     if(bannertpe === 'Promotional Banner'){
-        baseurl ='https://api.cannabaze.com/AdminPanel/Add-PromotionalBanners/' 
+        baseurl ='https://apiv2.cannabaze.com/AdminPanel/Add-PromotionalBanners/' 
     }else{
-        baseurl ="https://api.cannabaze.com/AdminPanel/Add-HomePageBanner/"
+        baseurl ="https://apiv2.cannabaze.com/AdminPanel/Add-HomePageBanner/"
     }
     let form_data = new FormData();     
     if(fromdaa.destop_immage.length !==0 &&  fromdaa.mobile_immage.length !==0){

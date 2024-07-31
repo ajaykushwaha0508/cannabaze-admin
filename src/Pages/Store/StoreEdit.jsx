@@ -108,7 +108,7 @@ export default function StoreEdit(props) {
             const cookies = new Cookies();
             const tokenData = cookies.get('Token_access');
 
-            const response = await axios.get('https://api.cannabaze.com/AdminPanel/Get-AllVendorListApi/', {
+            const response = await axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-AllVendorListApi/', {
                 headers: {
                     'Authorization': `Bearer ${tokenData}`
                 }
@@ -209,7 +209,7 @@ export default function StoreEdit(props) {
 
 
         Axios.post(
-            `https://api.cannabaze.com/AdminPanel/update-Stores/${props.data.id}`,
+            `https://apiv2.cannabaze.com/AdminPanel/update-Stores/${props.data.id}`,
             formdata,
             config
         ).then(() => {

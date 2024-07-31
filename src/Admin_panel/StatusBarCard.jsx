@@ -207,7 +207,7 @@ export default function StatusBarCard({ title, id }) {
     if (title === "dashboard") {
       if (Object.keys(Data)?.length !== 0) {
         axios
-          .post("https://api.cannabaze.com/AdminPanel/TotalStore/", Data, {
+          .post("https://apiv2.cannabaze.com/AdminPanel/TotalStore/", Data, {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },
@@ -216,7 +216,7 @@ export default function StatusBarCard({ title, id }) {
             setTotal(response.data[0]);
           });
         axios
-          .post("https://api.cannabaze.com/AdminPanel/VendorCard/", Data, {
+          .post("https://apiv2.cannabaze.com/AdminPanel/VendorCard/", Data, {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },
@@ -225,7 +225,7 @@ export default function StatusBarCard({ title, id }) {
             setVendor(response.data[0]);
           });
         axios
-          .post("https://api.cannabaze.com/AdminPanel/TotalSalesCard/", Data, {
+          .post("https://apiv2.cannabaze.com/AdminPanel/TotalSalesCard/", Data, {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },
@@ -234,7 +234,7 @@ export default function StatusBarCard({ title, id }) {
             SetTotalSale(response.data[0]);
           });
         axios
-          .post("https://api.cannabaze.com/AdminPanel/TotalOrderCard/", Data, {
+          .post("https://apiv2.cannabaze.com/AdminPanel/TotalOrderCard/", Data, {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },
@@ -244,7 +244,7 @@ export default function StatusBarCard({ title, id }) {
           });
         axios
           .post(
-            "https://api.cannabaze.com/AdminPanel/ProductDashBoardCard/",
+            "https://apiv2.cannabaze.com/AdminPanel/ProductDashBoardCard/",
             Data,
             {
               headers: {
@@ -258,7 +258,7 @@ export default function StatusBarCard({ title, id }) {
           });
         axios
           .post(
-            "https://api.cannabaze.com/AdminPanel/CustomerDashBoardCard/",
+            "https://apiv2.cannabaze.com/AdminPanel/CustomerDashBoardCard/",
             Data,
             {
               headers: {
@@ -275,7 +275,7 @@ export default function StatusBarCard({ title, id }) {
         if (id !== undefined) {
           axios
             .get(
-              `https://api.cannabaze.com/AdminPanel/TotalStoreVendorProFileCard/${id}`,
+              `https://apiv2.cannabaze.com/AdminPanel/TotalStoreVendorProFileCard/${id}`,
               {
                 headers: {
                   Authorization: `Bearer ${token_data}`,
@@ -288,7 +288,7 @@ export default function StatusBarCard({ title, id }) {
 
           axios
             .post(
-              "https://api.cannabaze.com/AdminPanel/TotalSalesVendorCard/",
+              "https://apiv2.cannabaze.com/AdminPanel/TotalSalesVendorCard/",
               { ...Data, id: id },
               {
                 headers: {
@@ -301,7 +301,7 @@ export default function StatusBarCard({ title, id }) {
             });
         }
 
-        axios.post("https://api.cannabaze.com/AdminPanel/TotalOrderVendorCard/",
+        axios.post("https://apiv2.cannabaze.com/AdminPanel/TotalOrderVendorCard/",
             Data,
             {
                 headers: {
@@ -312,7 +312,7 @@ export default function StatusBarCard({ title, id }) {
             })
         axios
           .post(
-            "https://api.cannabaze.com/AdminPanel/TotalSalesVendorCard/",
+            "https://apiv2.cannabaze.com/AdminPanel/TotalSalesVendorCard/",
             { ...Data, id: id },
             {
               headers: {
@@ -323,7 +323,7 @@ export default function StatusBarCard({ title, id }) {
           .then((response) => {
             SetTotalSale(response.data);
           });
-        axios.post("https://api.cannabaze.com/AdminPanel/TotalProductCard/",
+        axios.post("https://apiv2.cannabaze.com/AdminPanel/TotalProductCard/",
         { ...Data, id: id },
             {
                 headers: {
@@ -333,7 +333,7 @@ export default function StatusBarCard({ title, id }) {
                 SetProduct(response.data[0])
 
             })
-        axios.post("https://api.cannabaze.com/AdminPanel/TotalCustomerVendorCard/",
+        axios.post("https://apiv2.cannabaze.com/AdminPanel/TotalCustomerVendorCard/",
             Data,
             {
                 headers: {

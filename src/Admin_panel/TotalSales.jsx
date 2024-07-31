@@ -98,7 +98,7 @@ const TotalSales = ({type}) => {
 
   React.useEffect(() => {
     if(type === 'dashboard'){
-      axios.post("https://api.cannabaze.com/AdminPanel/TotalSalesPieChart/",
+      axios.post("https://apiv2.cannabaze.com/AdminPanel/TotalSalesPieChart/",
       Data,
       {
         headers: {
@@ -110,7 +110,7 @@ const TotalSales = ({type}) => {
       })
     }else if(type === 'vendor'){
      
-      axios.post("https://api.cannabaze.com/AdminPanel/TotalSalesVendorPieChart/",
+      axios.post("https://apiv2.cannabaze.com/AdminPanel/TotalSalesVendorPieChart/",
       Data,
       {
         headers: {

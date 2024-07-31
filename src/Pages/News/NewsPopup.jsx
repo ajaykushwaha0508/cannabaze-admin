@@ -144,7 +144,7 @@ export default function Newspop() {
     seterror("");
   };
   React.useEffect(() => {
-    axios("https://api.cannabaze.com/AdminPanel/Get-NewsCategory/", {
+    axios("https://apiv2.cannabaze.com/AdminPanel/Get-NewsCategory/", {
       headers: {
         Authorization: `Bearer ${token_data}`,
       },
@@ -157,7 +157,7 @@ export default function Newspop() {
       }));
     });
 
-    axios("https://api.cannabaze.com/AdminPanel/Get-NewsSubCategory/", {
+    axios("https://apiv2.cannabaze.com/AdminPanel/Get-NewsSubCategory/", {
       headers: {
         Authorization: `Bearer ${token_data}`,
       },
@@ -192,7 +192,7 @@ export default function Newspop() {
       headers: { Authorization: `Bearer ${token_data}` },
     };
     Axios.post(
-      "https://api.cannabaze.com/AdminPanel/Add-News/",
+      "https://apiv2.cannabaze.com/AdminPanel/Add-News/",
       formdata,
       config
     ).then(() => {

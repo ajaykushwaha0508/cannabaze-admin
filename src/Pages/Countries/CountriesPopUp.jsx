@@ -71,7 +71,7 @@ export default function CountriesPopUp() {
            "Status":Status
            }
         Axios.post( 
-          'https://api.cannabaze.com/AdminPanel/Add-Country/',
+          'https://apiv2.cannabaze.com/AdminPanel/Add-Country/',
           data,
           config
         ).then(()=>{

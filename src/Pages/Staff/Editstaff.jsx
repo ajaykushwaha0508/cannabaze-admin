@@ -60,7 +60,7 @@ export default function Editstaff(props) {
         Setduplicate('')
     
         const getData = setTimeout(() => {
-        axios.post(`https://api.cannabaze.com/AdminPanel/UserNameCheck/`,  obj ,{
+        axios.post(`https://apiv2.cannabaze.com/AdminPanel/UserNameCheck/`,  obj ,{
             headers: {
             Authorization: `Bearer ${token_data}`,
             },
@@ -103,7 +103,7 @@ export default function Editstaff(props) {
 
     };
     React.useEffect(() => {
-        axios.get("https://api.cannabaze.com/AdminPanel/Get-RolesAndPermission/", {
+        axios.get("https://apiv2.cannabaze.com/AdminPanel/Get-RolesAndPermission/", {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },
@@ -156,14 +156,14 @@ export default function Editstaff(props) {
     //         headers: { Authorization: `Bearer ${token_data}` }
     //     };
     //     Axios.post(
-    //         `https://api.cannabaze.com/AdminPanel/UpdateAdminProfile/${props.data.ID}`,
+    //         `https://apiv2.cannabaze.com/AdminPanel/UpdateAdminProfile/${props.data.ID}`,
     //         Brand,
     //         config
     //     ).then(() => {
            
     //         setsucsesopen(true)
     //         dispatch({ type: 'api', api: true })
-    //         axios.get('https://api.cannabaze.com/AdminPanel/AllStaff/',{
+    //         axios.get('https://apiv2.cannabaze.com/AdminPanel/AllStaff/',{
     //             headers: {
     //               Authorization: `Bearer ${token_data}`,
     //             },
@@ -190,14 +190,14 @@ export default function Editstaff(props) {
             headers: { Authorization: `Bearer ${token_data}` }
         };
         Axios.post(
-            `https://api.cannabaze.com/AdminPanel/UpdateAdminProfile/${props.data.ID}`,
+            `https://apiv2.cannabaze.com/AdminPanel/UpdateAdminProfile/${props.data.ID}`,
             data,
             config
         ).then(() => {
            
             setsucsesopen(true)
             dispatch({ type: 'api', api: true })
-            axios.get('https://api.cannabaze.com/AdminPanel/AllStaff/',{
+            axios.get('https://apiv2.cannabaze.com/AdminPanel/AllStaff/',{
                 headers: {
                   Authorization: `Bearer ${token_data}`,
                 },

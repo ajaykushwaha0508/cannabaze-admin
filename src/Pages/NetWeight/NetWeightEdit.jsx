@@ -95,7 +95,7 @@ export default function NetwegihtEdit(props) {
             "Status": netWegiht.Status
         }
         Axios.post(
-            `https://api.cannabaze.com/AdminPanel/update-NetWeight/${props.data.id}`,
+            `https://apiv2.cannabaze.com/AdminPanel/update-NetWeight/${props.data.id}`,
             data,
             config
         ).then(() => {

@@ -1,0 +1,2 @@
+scp -i "Selnox1.pem" build.zip ubuntu@ec2-35-171-193-41.compute-1.amazonaws.com:/home/ubuntu/Backwoodaroma_Admin/
+ssh -i "Selnox1.pem" ubuntu@ec2-35-171-193-41.compute-1.amazonaws.com

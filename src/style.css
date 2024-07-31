@@ -1,0 +1,923 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
+.editorClassName {
+  height: 320px;
+  background-color: #fff;
+}
+
+.section_card {
+  background-color: #fff;
+  border-radius: 8px;
+  fill: #fff;
+  filter: drop-shadow(0px 10px 60px rgba(226, 236, 249, 0.5));
+}
+.section_card .pagetitle {
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  left: 0;
+  letter-spacing: -0.22px;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.namecircles {
+  background-color: rgb(220, 202, 255);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  border-radius: 50%;
+}
+
+.storerating {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #002970;
+  padding: 0px 5px;
+  color: #fff;
+  text-align: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+  cursor: pointer;
+}
+
+.categoryeditpopupcontainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 38px 50px 50px 51px;
+  position: relative;
+}
+.categoryeditpopupcontainer .popupCloseBtn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 25px;
+  cursor: pointer;
+}
+.categoryeditpopupcontainer .categorypopuptextfrild {
+  width: 100%;
+  margin: 20px auto;
+}
+.categoryeditpopupcontainer .categorypopuptextfrild:last-child {
+  margin-bottom: 50px;
+}
+.categoryeditpopupcontainer .categorypopuptitle {
+  color: #000;
+  font-family: "Poppins";
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.22px;
+  margin-bottom: 33px;
+  text-align: center;
+}
+.categoryeditpopupcontainer .categoryeditpopupimageBox {
+  text-align: center;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: 4.309px;
+  background: #d9d9d9;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 13px;
+}
+@keyframes lds-ring {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.categoryeditpopupcontainer .lds-ring {
+  display: inline-block;
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+.categoryeditpopupcontainer .lds-ring div {
+  box-sizing: border-box;
+  display: block;
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: 8px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  border-color: #fff transparent transparent transparent;
+}
+.categoryeditpopupcontainer .lds-ring div:nth-child(1) {
+  animation-delay: -0.45s;
+}
+.categoryeditpopupcontainer .lds-ring div:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.categoryeditpopupcontainer .lds-ring div:nth-child(3) {
+  animation-delay: -0.15s;
+}
+
+.venderSection .storelistcardWrapper {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  padding: 9px 0;
+}
+.venderSection .storelistcardWrapper .storelistcard {
+  position: relative;
+  width: 280px;
+  padding: 15px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+}
+.venderSection .storelistcardWrapper .storelistcard .storeType {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.venderSection .storelistcardWrapper .storelistcard .storeType span {
+  padding: 4px;
+  background-color: rgba(223, 168, 116, 0.2);
+  font-size: 12px;
+  color: #d58d49;
+  border-radius: 4px;
+}
+.venderSection .storelistcardWrapper .storelistcard .storelistcardName {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.5;
+}
+.venderSection .storelistcardWrapper .storelistcard .storelistcardDesc {
+  font-size: 12px;
+  font-weight: 400;
+  color: #000;
+  line-height: 1.5;
+}
+
+.image_circle_tsp {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.image_circle_tsp img {
+  width: 100%;
+  height: 100%;
+}
+
+.statusactive {
+  padding: 3px 10px;
+  background-color: rgba(81, 176, 157, 0.15);
+  color: #51b09d;
+  border-radius: 4px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.statusinactive {
+  padding: 3px 10px;
+  background-color: rgba(233, 6, 6, 0.2);
+  color: #d80808;
+  border-radius: 4px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.empty-state {
+  width: 100%;
+  height: 80%;
+  background: #ffffff;
+}
+.empty-state__content {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.empty-state__content .empty-state__icon {
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  border-radius: 200px;
+  justify-content: center;
+  background-color: #f7fafc;
+  box-shadow: 0px 2px 1px #e1e3ec;
+}
+.empty-state__content .empty-state__icon img {
+  width: 120px;
+}
+.empty-state__content .empty-state__message {
+  color: #38a169;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 0.85rem;
+  text-align: center;
+}
+.empty-state__content .empty-state__help {
+  color: #a2a5b9;
+  font-size: 12px;
+  text-align: center;
+}
+
+.PromotionalMainContainer {
+  margin: 0 auto;
+  padding: 20px;
+}
+.PromotionalMainContainer .feild_box {
+  width: 500px;
+  margin-bottom: 10px;
+}
+.PromotionalMainContainer .feild_box .label_custom {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+.PromotionalMainContainer .feild_box .promotionSelectWidth {
+  width: 100%;
+  border-radius: 5px;
+  border-color: #BEBEBE;
+  font-size: 14px;
+  padding: 8px 15px;
+}
+.PromotionalMainContainer .feild_box.image_input_box {
+  max-width: 360px;
+}
+.PromotionalMainContainer .feild_box.image_input_box .label_custom {
+  color: #435085;
+}
+.PromotionalMainContainer .feild_box.image_input_box .bannerImagebox {
+  border: 2px dashed #727CA4;
+  text-align: center;
+  background-color: rgba(209, 212, 225, 0.4);
+}
+.PromotionalMainContainer .feild_box.image_input_box .bannerImagebox .product_imagebox {
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.PromotionalMainContainer .feild_box.image_input_box .bannerImagebox .product_imagebox .removeUploadedImg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+}
+.PromotionalMainContainer .feild_box.image_input_box .bannerImagebox .image_logosize1 svg {
+  color: #000000;
+  font-size: 20px;
+}
+
+.deleteconfirmpopup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+.deleteconfirmpopup .deletepopup {
+  width: 420px;
+  padding: 40px 20px;
+  border-radius: 12px;
+  background-color: #fff;
+  position: relative;
+}
+.deleteconfirmpopup .deletepopup .closebtn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.431372549);
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.deleteconfirmpopup .deletepopup .Iconsdelete {
+  text-align: center;
+}
+.deleteconfirmpopup .deletepopup .Iconsdelete .dangericon {
+  font-size: 90px;
+  color: #C00505;
+}
+.deleteconfirmpopup .deletepopup p {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 36px;
+  color: #222529;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.5;
+  padding: 20px 0;
+}
+.deleteconfirmpopup .deletepopup .popupbtn {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.2px;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  line-height: 2.5;
+}
+.deleteconfirmpopup .deletepopup .popupbtn:first-child {
+  background-color: #C00505;
+}
+.deleteconfirmpopup .deletepopup .popupbtn:nth-child(2) {
+  background-color: #38a169;
+}
+
+.sucsconfirmpopup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+.sucsconfirmpopup .sucspopup {
+  width: 420px;
+  padding: 40px 20px;
+  border-radius: 12px;
+  background-color: #fff;
+  position: relative;
+}
+.sucsconfirmpopup .sucspopup .closebtn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.431372549);
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sucsconfirmpopup .sucspopup .Iconssucs {
+  text-align: center;
+}
+.sucsconfirmpopup .sucspopup .Iconssucs .dangericon {
+  font-size: 90px;
+  color: #00AC4F;
+}
+.sucsconfirmpopup .sucspopup p {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 36px;
+  color: #222529;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.5;
+  padding: 20px 0;
+}
+.sucsconfirmpopup .sucspopup .popupbtn {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.2px;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  line-height: 2.5;
+}
+.sucsconfirmpopup .sucspopup .popupbtn:first-child {
+  background-color: #00AC4F;
+}
+.sucsconfirmpopup .sucspopup .popupbtn:nth-child(2) {
+  background-color: #38a169;
+}
+
+.UserProfile .UserProfileWrapper {
+  display: flex;
+  gap: 20px;
+  min-height: 80vh;
+}
+.UserProfile .UserProfileWrapper .userDiscription {
+  width: 420px;
+  background-color: white;
+  height: 100%;
+}
+.UserProfile .UserProfileWrapper .userDiscription .userCircle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.UserProfile .UserProfileWrapper .userDiscription .userCircle img {
+  width: 100%;
+}
+.UserProfile .UserProfileWrapper .userDiscription .userName {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 36px;
+  margin-top: 12px;
+}
+.UserProfile .UserProfileWrapper .userDiscription .contact_info {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.UserProfile .UserProfileWrapper .userDiscription .UsertotalcardWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+}
+.UserProfile .UserProfileWrapper .userDiscription .UsertotalcardWrapper .Usertotalcard {
+  width: 170px;
+  height: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.UserProfile .UserProfileWrapper .userDiscription .UsertotalcardWrapper .Usertotalcard .UsertotalcardTitle {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+.UserProfile .UserProfileWrapper .userTable {
+  flex: 1;
+}
+.UserProfile .UserProfileWrapper .userTable .counterType {
+  border-bottom: 2px solid hsla(0, 0%, 0%, 0.05);
+  padding: 10px 0;
+  margin: 10px;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  align-items: center;
+  gap: 50px;
+}
+.UserProfile .UserProfileWrapper .userTable .counterType .selectedItem {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  color: rgb(0, 172, 79);
+  position: relative;
+  border-bottom: 2px solid rgb(0, 172, 79);
+}
+.UserProfile .UserProfileWrapper .userTable .counterType .selectedItem::before {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: rgb(0, 172, 79);
+  z-index: 10;
+}
+.UserProfile .UserProfileWrapper .userTable .counterType .notselected {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  color: rgb(90, 90, 90);
+}
+
+.alllocationlist .locationContent {
+  display: flex;
+  justify-content: space-between;
+}
+.alllocationlist .locationContent .locationList {
+  width: 400px;
+}
+.alllocationlist .locationContent .locationList .locationListHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgb(181, 183, 192);
+  font-family: Roboto;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 21px;
+  border-bottom: 2px solid rgba(115, 115, 115, 0.4117647059);
+  font-family: "Poppins", sans-serif;
+  padding: 10px;
+}
+.alllocationlist .locationContent .locationList .locationListItem {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(187, 187, 187, 0.22);
+}
+.alllocationlist .locationContent .locationList .locationListItem .locationName {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 17px;
+  padding: 0 10px;
+}
+.alllocationlist .locationContent .locationGrapharea {
+  width: 400px;
+}
+
+.namecorcle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.namecorcle span {
+  font-size: 14px;
+  font-weight: 600;
+  font-family: "Inter", sans-serif;
+  color: #fff;
+  text-shadow: 2px 2px 4px #000000;
+}
+
+.popupTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #31B655;
+  text-align: center;
+  line-height: 2;
+}
+
+.addSubcategoryForm {
+  width: 80%;
+  margin: 0 auto;
+}
+.addSubcategoryForm .inputFeildasf {
+  width: 100%;
+  text-align: start;
+  margin-bottom: 20px;
+}
+.addSubcategoryForm .inputFeildasf .label {
+  justify-content: flex-start;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.4666666667);
+}
+.addSubcategoryForm .inputFeildasf .Imagelabel {
+  width: 100%;
+  height: 80px;
+  border: 2px dashed rgba(114, 124, 164, 0.75);
+  background-color: rgba(209, 212, 225, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 400;
+  gap: 10px;
+}
+
+.Reviewpopupcontainer {
+  background-color: hsla(0, 0%, 0%, 0.4);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+}
+.Reviewpopupcontainer .reviewpopupcontent {
+  width: 380px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+}
+.Reviewpopupcontainer .reviewpopupcontent .reviewpopuptitle {
+  color: #00AC4F;
+  font-family: "Poppins", sans-serif;
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.22px;
+  margin-bottom: 20px;
+  clear: both;
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+.Reviewpopupcontainer .reviewpopupcontent .reviewBox {
+  border-radius: 16px;
+  background: #FAFAFA;
+  padding: 12px 25px;
+  margin-bottom: 17px;
+}
+.Reviewpopupcontainer .reviewpopupcontent .reviewBox .reviewTitle {
+  color: #000;
+  font-family: "Lato", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: -0.403px;
+}
+.Reviewpopupcontainer .reviewpopupcontent .reviewBox .reviewnm {
+  color: #000;
+  font-family: "Lato", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  letter-spacing: -0.403px;
+}
+.Reviewpopupcontainer .reviewpopupcontent .reviewBox .reviewdescription {
+  color: #000;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18px;
+}
+.Reviewpopupcontainer .reviewpopupcontent .reviewBox .reviewdate {
+  color: #838383;
+  font-family: "Lato", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: -0.403px;
+  text-align: right;
+}
+
+.userDetails .usersidebarprofile {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.userDetails .usersidebarprofile .imagecircle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  min-width: 40px;
+}
+.userDetails .usersidebarprofile .imagecircle img {
+  width: 100%;
+}
+.userDetails .usersidebarprofile .userdescription {
+  flex: 1;
+}
+.userDetails .usersidebarprofile .userdescription h4 {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0.01em;
+  text-align: left;
+}
+.userDetails .usersidebarprofile .userdescription h5 {
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+  text-align: left;
+}
+
+.addnewinputbox {
+  margin-bottom: 20px;
+}
+.addnewinputbox label {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0.200000003px;
+  margin-bottom: 7px;
+  position: relative;
+}
+
+.listtable {
+  width: 350px;
+  margin: 0 auto;
+  margin-top: 30px;
+  border-radius: 20px;
+  padding: 20px;
+  background-color: #fff;
+  min-height: 500px;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+.listtable ul {
+  list-style-type: none;
+  padding: 0;
+}
+.listtable ul li .listitems {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 41, 112, 0.2117647059);
+  padding: 10px 0;
+}
+.listtable ul li .listitems p {
+  font-size: 16px;
+  font-weight: 600;
+  color: #002970;
+  line-height: 1.4;
+  margin: 0;
+}
+.listtable ul li .listitems span {
+  cursor: pointer;
+}
+
+.forgotcontainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+.forgotcontainer .inputBox {
+  padding: 20px 0;
+}
+.forgotcontainer .inputBox label {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  line-height: 1.5;
+}
+.forgotcontainer .inputBox input {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  padding: 5px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+.forgotcontainer .inputBox input:focus-visible {
+  border-color: #31B655;
+  outline: none;
+}
+.forgotcontainer p.backtologin {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  min-height: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.forgotcontainer p.backtologin a {
+  color: #31B655;
+  text-decoration: none;
+}
+.forgotcontainer p.backtologin a:hover {
+  font-size: 15px;
+  transition: all 0.4s ease;
+}
+.forgotcontainer .inputbtn {
+  width: 120px;
+  margin-top: 20px;
+  padding: 10px;
+  border: none;
+  background-color: #31B655;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 5px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-left: auto;
+}
+
+.otppopup {
+  padding: 20px;
+}
+.otppopup h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c2c2c;
+  margin-bottom: 0;
+  text-align: center;
+}
+.otppopup P {
+  font-size: 14px;
+  font-weight: 400;
+  color: #414141;
+  text-align: center;
+  margin-bottom: 0;
+  margin-top: 10px;
+}
+.otppopup button {
+  border: none;
+  border-radius: 4px;
+  background-color: #31B655;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  padding: 5px 12px;
+}
+.otppopup .errormessage {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(182, 0, 0);
+}
+
+.Subscribe .emaillisy {
+  border: 1px solid rgba(0, 0, 0, 0.2274509804);
+  width: 600px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 auto;
+  margin-top: 40px;
+  min-height: 600px;
+}
+.Subscribe .emaillisy ul {
+  padding: 0;
+  list-style-type: none;
+}
+.Subscribe .emaillisy ul li {
+  list-style-type: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2274509804);
+  padding: 10px;
+  display: flex;
+}
+.Subscribe .emaillisy ul li span {
+  color: #5a5a5a;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  display: inline-block;
+}
+.Subscribe .emaillisy ul li span:nth-child(1) {
+  width: 60%;
+}
+.Subscribe .emaillisy ul li span:nth-child(2) {
+  width: 40%;
+}
+.Subscribe .emaillisy ul li:last-child {
+  border-bottom: none;
+}
+.Subscribe .emaillisy ul li.emailheading {
+  background-color: #31B655;
+}
+.Subscribe .emaillisy ul li.emailheading span {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}/*# sourceMappingURL=style.css.map */

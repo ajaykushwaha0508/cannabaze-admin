@@ -1,0 +1,349 @@
+@media(max-width:1536px) {
+    .cardbox {
+        height: 84px;
+        /* width: 84px; */
+      }
+    .cardbox .group {
+    
+        height: 60px;
+        width: 60px;
+      }  
+      .Card_Total{
+        font-size: 26px;
+      } 
+}
+@media(max-width:1440px) {
+  .dashboardHerosection{
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center !important;
+  }
+  .dashboardHerosection .totalUser{
+    order: 0;
+    width: 50% !important;
+  }
+  .dashboardHerosection .topProducts{
+    width: 30% !important;
+    order: 2;
+    max-width: 280px;
+  }
+  .dashboardHerosection .topProducts:last-child{
+    width: 45% !important;
+    order: 1;
+    max-width: unset;
+  }
+}
+@media(max-width:1300px){
+    .userReviewContainer {
+        padding: 0px 2px;
+    }
+
+    .ReviewOwner_container {
+        padding: 0px;
+    }
+}
+@media(max-width:1244px){
+    .signup_image_mainContainer {
+        width: 14%;
+    }
+
+    .signupDropdown_rightSection {
+        width: 86%;
+    }
+
+    .signup_headings {
+        font-size: 18px;
+    }
+}
+@media(max-width:1205px){
+    .userReviewss {
+        font-size: 16px;
+    }
+}
+@media(max-width:1024px){
+    .dashboardHerosection{
+        flex-wrap: wrap;
+        gap: 30px 20px;
+      }
+}
+@media(max-width:992px){
+    .PromotionalBannerList{
+        left: 0px;
+        width: 100%;
+    } 
+    .PromotionalBannerContainer{
+        left: 0px;
+        width: 100%;
+    }
+}
+@media(max-width:991px){
+    .SignupContainer {
+        left: 0px;
+        width: 100%;
+    }
+}
+@media(max-width:991px){
+    .Settings_container {
+        left: 0px;
+        width: 100%;
+        display: flex-start;
+    }
+
+    .settingHeading_contentContainer {
+        width: 100%;
+    }
+}
+@media(max-width:991px){
+
+    .roleDetailsSechaedings {
+        font-size: 14px;
+    }
+}
+@media(max-width:991px){
+    .reviewMainContainer {
+        left: 0px;
+        width: 100%;
+        padding: 0px
+    }
+}
+@media(max-width:911px){
+    .userOwnerImgContainer {
+        width: 60px;
+        height: 60px;
+        border-radius: 30px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .userOwnerImg {
+        height: 50px;
+        width: 50px;
+        border-radius: 25px;
+    }
+
+    .ownerReviewImageCont {
+        width: 60px;
+        height: 60px;
+        border-radius: 30px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .ownerReviewImage {
+        height: 50px;
+        width: 50px;
+        border-radius: 25px;
+    }
+}
+
+
+
+@media(max-width:780px){
+    .totalReviewHeadings {
+        font-size: 14px;
+    }
+    .totalReviwsCount {
+        font-size: 14px;
+    }
+    .bottomHeadings {
+        font-size: 14px;
+    }
+    .navbarOredrListStyle{
+        gap: 30px;
+    }
+
+    .dashboardHerosection{
+        flex-wrap: wrap;
+        gap: 20px ;
+    }
+    .dashboardHerosection .totalUser{
+    order: 0;
+    width: 100% !important;
+    }
+    .dashboardHerosection .topProducts{
+    width: 48% !important;
+    order: 2;
+    }
+    .dashboardHerosection .topProducts:last-child{
+    width: 48% !important;
+    order: 1;
+    }
+    .storeOwnerTable ,  .locationGraph{
+    width: 100% !important;
+    }
+   
+
+}
+@media(max-width:762px){
+    .alreadyAccount {
+        width: 100%;
+    }
+
+    .signup_image_mainContainer {
+        width: 18%;
+    }
+
+    .signupDropdown_rightSection {
+        width: 82%;
+    }
+}
+@media(max-width:700px){
+    .signup_image_mainContainer {
+        width: 28%;
+        height: 98px;
+        margin-top: 5px;
+    }
+
+    .signUp_loading_btn {
+        width: 100%;
+    }
+
+    .signupDropdown_rightSection {
+        width: 72%;
+    }
+
+    .signupUser_image {
+        height: 50px;
+        width: 50px;
+        border-radius: 50%;
+    }
+}
+@media(max-width:672px){
+    .userReviewLeftSection {
+        width: 24%;
+
+    }
+
+    .reviewDate {
+        font-size: 12px;
+    }
+
+    .userReviewRightHeading {
+        font-size: 18px;
+    }
+
+    .userReviewRight_Paragraph {
+        font-size: 12px;
+    }
+
+    .userReviewss {
+        font-size: 12px;
+    }
+
+    .userReviewRightSection {
+        width: 76%;
+    }
+
+    .ownerReviewImage_section {
+        width: 24%;
+
+    }
+
+    .ownerRightSectionss {
+        width: 76%;
+
+    }
+
+    .ownerParaa {
+        font-size: 12px;
+    }
+
+    .ownerRightHeading {
+        font-size: 18px;
+    }
+}
+
+@media(max-width:562px){
+    .NumberOfReview_container_Card2 {
+        padding-left: 0px;
+        width: 100%;
+        border-right: 0px;
+        border-bottom: 1px solid #D1D1D1;
+    }
+    .linearProgressCol {
+        padding-left: 0px;
+        width: 100%;
+        border-bottom: 1px solid #D1D1D1;
+    }
+    .NumberOfReview_container {
+        display: block;
+    }
+    .NumberOfReview_container_Card1 {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #D1D1D1;
+    }
+    .dashboardTopCardWrapper .dashboardTopCard{
+        width: 48%;
+    }
+    .dashboardHerosection .topProducts{
+        width: 100% !important;
+    }
+    .dashboardHerosection .topProducts:last-child{
+        width: 100% !important;
+    }
+}
+@media(max-width:600px){
+    .navbarOredrListStyle{
+        gap: 14px;
+    }
+    .messagebox{
+        font-size: 20px;
+    }
+}
+@media(max-width:600px){
+    .navbarLast_icons{
+        right: 0px;
+    }
+    .searchBarMainDiv{
+        width: auto;
+    }
+    .searchBar_and_icons{
+        gap: 10px;
+    }
+    .louout{
+        font-size: 12px;
+    }
+}
+@media(max-width:600px){
+    .review_backBtn {
+        font-size: 12px;
+    }
+}
+@media(max-width:500px){
+    .UserEditProfile_label{
+        font-size: 8px;
+    }
+    .userEditNameIconFlex{
+        gap:4px;
+    }
+    
+}
+@media(max-width:500px){
+    .PromotionalMainContainer{
+        width: 100%;
+        padding: 25px;
+    }
+    .promotionalImage {
+        height: 50px;
+        width: 68px;
+    }
+    .imageContainer{
+        width: 100px;
+        height: 90px;
+    }
+    .promotionBackBtnHead{
+        font-size: 16px;
+    }
+}
+@media(max-width:500px){
+
+
+    .roles_permission_Searchbar{
+        justify-content: flex-start;
+        padding-left: 7px;
+    }
+        
+    
+        
+}

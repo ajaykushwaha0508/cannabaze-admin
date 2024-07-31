@@ -1,0 +1,12 @@
+module.exports = {
+  apps: [
+    {
+      name: 'cannabazeAdmin',
+      script: 'serve',
+      args: '-s build -l 3000',
+      env: {
+        NODE_ENV: 'production',
+      },
+    },
+  ],
+};

@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+.webcontentform {
+  width: 800px;
+  margin: 0 auto;
+}
+.webcontentform .MuiMenuItem-root {
+  font-size: 14px !important;
+}
+.webcontentform label.label_faq {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #757575;
+}
+.webcontentform .locationcontainerstyle .stdropdown-container {
+  border: none;
+  padding: 0;
+}
+.webcontentform .locationcontainerstyle .stdropdown-container .stsearch-box {
+  padding: 0;
+}
+.webcontentform .locationcontainerstyle .stdropdown-container .stsearch-box .locationinputstyle {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: "Roboto", sans-serif;
+  line-height: normal;
+  border-radius: 4px;
+}
+.webcontentform .locationcontainerstyle .stdropdown-container .stsearch-box .locationinputstyle:focus-visible {
+  border-color: #31B655;
+  outline-color: #31B655;
+}
+.webcontentform .locationcontainerstyle .stdropdown-tools {
+  display: none;
+}
+.webcontentform .faqs button.addfaqbtn {
+  width: 120px;
+  border: none;
+  background-color: #31B655;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 2;
+}
+.webcontentform .faqs .faqinputbox {
+  margin-bottom: 30px;
+  position: relative;
+}
+.webcontentform .faqs .faqinputbox input {
+  font-size: 14px;
+  padding: 5px;
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid #c4c4c4;
+}
+.webcontentform .faqs .faqinputbox input:focus-visible {
+  outline-color: #31B655;
+  border-color: #31B655;
+}
+.webcontentform .faqs .faqinputbox textarea {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  resize: none;
+  min-height: 100px;
+  margin-top: 5px;
+  padding: 5px;
+}
+.webcontentform .faqs .faqinputbox .removefaqbtn {
+  position: absolute;
+  right: -5%;
+  bottom: 0;
+  color: red;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.faqsubmitbtn, .faqcancelbtn {
+  width: 120px;
+  padding: 10px;
+  text-align: center;
+  background-color: #31B655;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 4px;
+  border: none;
+}
+
+.faqcancelbtn {
+  background-color: #790000;
+}
+
+.MuiPopper-root {
+  display: none !important;
+}
+
+.faqtoggle .container {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: #757575;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.faqtoggle .container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+.faqtoggle .container input:checked ~ .checkmark {
+  background-color: #31B655;
+}
+.faqtoggle .container input:checked ~ .checkmark:after {
+  display: block;
+}
+.faqtoggle .container:hover input ~ .checkmark {
+  background-color: rgba(49, 182, 84, 0.5764705882);
+}
+.faqtoggle .container .checkmark:after {
+  left: 25%;
+  top: 50%;
+  width: 8px;
+  height: 15px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg) translate(-50%, -50%);
+}
+.faqtoggle .checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 25px;
+  width: 25px;
+  background-color: #eee;
+}
+.faqtoggle .checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}/*# sourceMappingURL=Webcontent.css.map */

@@ -1,0 +1,450 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+h3.graphtitle {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: start;
+}
+
+.totalSalesChart .totalSalesChartHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.totalSalesChart .totalSalesChartHeader .headingtext {
+  font-size: 12px;
+  color: #444;
+  font-weight: 500;
+}
+.totalSalesChart h3.totalsalesamount {
+  font-size: 18px;
+  font-weight: 600;
+  color: #474747;
+}
+.totalSalesChart .growthIndicater {
+  background-color: #ECFDF5;
+  display: inline-block;
+  padding: 3px 5px;
+  border-radius: 3px;
+  color: #13B8A6;
+}
+.totalSalesChart .growthIndicater1 {
+  background-color: rgb(245, 196, 196);
+  display: inline-block;
+  padding: 3px 5px;
+  border-radius: 3px;
+  color: "red";
+}
+.totalSalesChart .Saleschart_container {
+  display: flex;
+  justify-content: center;
+}
+.totalSalesChart .Saleschart_container > div:first-child {
+  height: 100%;
+  min-height: 100% !important;
+}
+.totalSalesChart .Saleschart_container .apexcharts-legend {
+  display: grid !important;
+  align-items: center;
+}
+
+.list_container {
+  width: 100%;
+  height: 100%;
+}
+.list_container .list_heading {
+  height: 10%;
+}
+.list_container .list_heading h3.listCardTitle {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: start;
+}
+.list_container .viewAllBtnList {
+  height: 10%;
+  text-align: center;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  justify-content: center;
+}
+.list_container .dashboardList {
+  padding: 0;
+  height: 80%;
+  margin: 0;
+  overflow: hidden;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.list_container .dashboardList::-webkit-scrollbar {
+  display: none;
+}
+.list_container .dashboardList li .dashboardListItem {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 7px 0;
+  display: flex;
+  justify-content: center;
+}
+.list_container .dashboardList li .dashboardListItem .dashboardListItemImage {
+  width: 25%;
+}
+.list_container .dashboardList li .dashboardListItem .dashboardListItemImage .imageCircle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.226);
+}
+.list_container .dashboardList li .dashboardListItem .dashboardListItemImage .imageCircle img {
+  width: 100%;
+  height: 100%;
+}
+.list_container .dashboardList li .dashboardListItem .dashboardListItemtext {
+  width: 70%;
+}
+.list_container .dashboardList li .dashboardListItem .dashboardListItemtext .list_title {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.list_container .dashboardList li .dashboardListItem .dashboardListItemtext .listunitSold {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.dashboardTopCardWrapper {
+  display: flex;
+  justify-content: center;
+  background: #FFF;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.dashboardTopCardWrapper .dashboardTopCard {
+  flex: 1;
+  padding: 15px;
+  width: 230px;
+  border-right: 1px solid #F0F0F0;
+}
+@media screen and (max-width: 1200px) {
+  .dashboardTopCardWrapper .dashboardTopCard {
+    width: 30%;
+    flex: none;
+  }
+}
+.dashboardTopCardWrapper .dashboardTopCard .col-12 {
+  height: 84px;
+}
+@media screen and (max-width: 1200px) {
+  .dashboardTopCardWrapper {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+.dashboardTopCardWrapper {
+  display: flex;
+  justify-content: center;
+  background: #FFF;
+}
+.dashboardTopCardWrapper .dashboardTopCard1 {
+  flex: 1;
+  padding: 15px;
+}
+@media screen and (max-width: 1200px) {
+  .dashboardTopCardWrapper .dashboardTopCard1 {
+    width: 30%;
+    flex: none;
+  }
+}
+@media screen and (max-width: 1250px) {
+  .dashboardTopCardWrapper .dashboardTopCard1 {
+    border-right: 1px solid #F0F0F0;
+  }
+}
+@media screen and (max-width: 1200px) {
+  .dashboardTopCardWrapper {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+.locationListItem {
+  display: flex;
+  justify-content: space-between;
+}
+.locationListItem .locationName {
+  font-family: "Roboto";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 40px;
+}
+.locationListItem .locationName span.colorCircle {
+  width: 15px;
+  height: 15px;
+  display: inline-block;
+  border-radius: 50%;
+  background-color: #13B8A6;
+}
+.locationListItem .locationAmount {
+  font-family: "Roboto";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 31.067px;
+}
+
+.RecentOrderCard {
+  fill: #FFF;
+  filter: drop-shadow(0px 10px 60px rgba(226, 236, 249, 0.5));
+  background-color: #fff;
+  padding: 15px;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+  border-radius: 8px;
+}
+
+.dashboardSection {
+  padding-bottom: 20px;
+}
+.dashboardSection .dashboardHerosection {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+}
+.dashboardSection .dashboardHerosection .totalUser {
+  width: 35%;
+  height: 400px;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.dashboardSection .dashboardHerosection .topProducts {
+  width: 15%;
+  height: 400px;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  width: 100;
+  height: 100;
+}
+.dashboardSection .storeOwnerTable {
+  flex: 1;
+  background-color: #fff;
+  fill: #FFF;
+  filter: drop-shadow(0px 10px 60px rgba(226, 236, 249, 0.5));
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+@media screen and (max-width: 768px) {
+  .dashboardSection .storeOwnerTable {
+    flex: none;
+    width: 100%;
+  }
+}
+.dashboardSection .storeOwnerTable .ownerlist {
+  height: 90%;
+}
+.dashboardSection .storeOwnerTable .viewButton {
+  height: 10%;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dashboardSection .locationGraph {
+  flex: 1;
+  background-color: #fff;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  padding: 15px;
+  border-radius: 8px;
+}
+.dashboardSection .locationGraph .locationGraph_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.dashboardSection .locationGraph .locationGraph_header h3.locationGraph_headertitle {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: start;
+}
+.dashboardSection .locationGraph .locationGraph_header span {
+  font-size: 14px;
+  font-weight: 400;
+}
+.dashboardSection .locationGraph .locationContent {
+  display: flex;
+  justify-content: space-between;
+}
+.dashboardSection .locationGraph .locationContent .locationList {
+  width: 45%;
+}
+.dashboardSection .locationGraph .locationContent .locationList .locationListHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #737373;
+  font-family: Roboto;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 31.067px;
+  padding: 10px 0;
+  border-bottom: 2px solid rgba(115, 115, 115, 0.4117647059);
+}
+.dashboardSection .locationGraph .locationContent .locationGrapharea {
+  width: 45%;
+}
+
+.pendingvendercontent {
+  display: block;
+  width: 100%;
+}
+.pendingvendercontent .content_item {
+  display: block;
+  color: #6B6F7A;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.pendingvendercontent .content_item .contactIcon {
+  color: #7C7C7C;
+  margin-right: 5px;
+}
+.pendingvendercontent .content_item .contactIcon path {
+  color: #7C7C7C;
+}
+
+.pendingUserProfile {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+.pendingUserProfile .userImage .userImageCircle {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.pendingUserProfile .userImage .userImageCircle img {
+  width: 100%;
+}
+.pendingUserProfile .userName {
+  color: #000;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.pendingUserProfile .joinDate {
+  font-family: "Inter", sans-serif;
+  color: #6A717B;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.venderSection .venderHeroDiv {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+.venderSection .venderHeroDiv .venderHeroDiv_card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 15px;
+  width: 20%;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+}
+.venderSection .venderHeroDiv .venderHeroDiv_card:first-child {
+  width: 38%;
+}
+.venderSection .venderHeroDiv .venderHeroDiv_card .colorLine {
+  width: 100%;
+  height: 15px;
+  margin: 20px 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.venderSection .venderHeroDiv .venderHeroDiv_card .colorLine .coupencolorBox {
+  width: 14.2857142857%;
+  height: 100%;
+  display: inline-block;
+}
+
+.padmingbtn .pandingDot {
+  padding: 15px;
+}
+
+.imagecircelproduct {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.imagecircelproduct img {
+  width: 100%;
+}
+
+.ResendOrder {
+  background: rgba(237, 187, 95, 0.15);
+  color: #CDA252;
+}
+
+.ResendOrder1 {
+  background: rgba(81, 176, 157, 0.15);
+  color: #51B09D;
+}
+
+.StatusCardBorder {
+  fill: #FFF;
+  filter: drop-shadow(0px 10px 60px rgba(226, 236, 249, 0.5));
+  /* border: 2px solid rgba(226, 236, 249, 0.50); */
+  display: inline-grid;
+  height: 151px;
+  width: 1850px;
+  /* justify-content: center; */
+  align-content: center;
+  border-radius: 19px;
+  background: #FFF;
+}
+@media screen and (max-width: 1250px) {
+  .StatusCardBorder {
+    width: auto;
+    height: inherit;
+  }
+}
+.StatusCardBorder .cardbox {
+  display: grid;
+  grid: 4px;
+}
+.StatusCardBorder .Card_Font {
+  font-weight: 600;
+}
+
+.apexcharts-legend {
+  display: inline;
+}
+
+.top_Price {
+  color: #00ac4f;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: normal;
+}/*# sourceMappingURL=dashboard.css.map */

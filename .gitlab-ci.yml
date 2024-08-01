@@ -13,7 +13,6 @@ variables:
   DOCKER_CLI: "docker/compose:1.29.2"
   IMAGE_USER: "msawood"
   IMAGE_NAME: "admin_cannabaze"
-  AWS_CLI_IMAGE: "amazon/aws-cli"
 
 
 cache:
@@ -58,12 +57,13 @@ dockerize-job:
 
 deploy-job:
   stage: deploy
-  image: $AWS_CLI_IMAGE
+  image: python:3.9
   variables:
     AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
     AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
     AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
   script:
+    - pip install awscli
     - aws ecs update-service --cluster $CLUSTER --service $SERVICE --force-new-deployment
   dependencies:
     - dockerize-job

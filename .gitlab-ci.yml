@@ -64,6 +64,6 @@ deploy-job:
     AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
     AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
   script:
-    - ecs update-service --cluster $CLUSTER --service $SERVICE --force-new-deployment
+    - aws ecs update-service --cluster $CLUSTER --service $SERVICE --force-new-deployment
   dependencies:
     - dockerize-job

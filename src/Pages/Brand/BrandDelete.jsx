@@ -51,26 +51,8 @@ export default function BrandDelete (props) {
 
         <RiDeleteBin6Line  onClick={handleClickOpen} size={20} color='#31B655'/>
     
-      <Dialog
-        open={open}
-        TransitionComponent={Transition}
-        keepMounted
-        onClose={handleClose}
-        aria-describedby="alert-dialog-slide-description"
-      >
-        {/* <DialogTitle>{"Brand Delete ?"}</DialogTitle>
-        <DialogContent>
-          <DialogContentText id="alert-dialog-slide-description">
-          Are you sure you want to delete this Brand?
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={Delete} sx={{ color: 'red'}}>yes</Button>
-          <Button onClick={handleClose} sx={{ color: '#31B665'}} >No</Button>
-        </DialogActions> */}
+      <Dialog open={open} TransitionComponent={Transition} keepMounted  onClose={handleClose} aria-describedby="alert-dialog-slide-description">
           <div className='deleteconfirmpopup' >
-              
-            {/* <ClickAwayListener onClickAway={()=>{handleClose()}}> */}
                 <div className='deletepopup' data-aos={'zoom-in'}>
                     <div className='Iconsdelete'>
                       <span className='dangericon'> <RxCrossCircled/></span>
@@ -80,8 +62,7 @@ export default function BrandDelete (props) {
                         <button className='flex-fill popupbtn' onClick={()=>{ Delete()}}>Delete</button>
                         <button className='flex-fill popupbtn' onClick={()=>{ handleClose()}}>Cancel</button>
                     </div>
-                </div>
-            {/* </ClickAwayListener> */}
+                </div> 
           </div>
       </Dialog>
     </div>

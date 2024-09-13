@@ -57,7 +57,7 @@ export default function BrandDelete (props) {
                     <div className='Iconsdelete'>
                       <span className='dangericon'> <RxCrossCircled/></span>
                     </div>
-                    <p >Are You Sure You want to Delete</p>
+                    <p>{`Are You Sure You want to Delete`}</p>
                     <div className='d-flex gap-4'>
                         <button className='flex-fill popupbtn' onClick={()=>{ Delete()}}>Delete</button>
                         <button className='flex-fill popupbtn' onClick={()=>{ handleClose()}}>Cancel</button>
@@ -67,4 +67,4 @@ export default function BrandDelete (props) {
       </Dialog>
     </div>
   );
-}
+} 

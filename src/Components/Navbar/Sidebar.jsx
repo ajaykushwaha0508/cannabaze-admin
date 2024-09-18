@@ -34,7 +34,6 @@ const Sidebar = ({ sidebaropen, setsidebaropen }) => {
   const [stick, setStick] = useState(true);
   const classes = useStyles();
   const navigate = useNavigate();
-
   const checkActive = (match, location) => {
     if (!location) return false;
     const { pathname } = location;
@@ -63,12 +62,10 @@ const Sidebar = ({ sidebaropen, setsidebaropen }) => {
       setuserdata(res.data)
     })
   },[])
-
   function logout(){
     cookies.remove("Token_access")
     navigate("/login");
   }
-
   return (
     <div className={`sidebar ${sidebaropen ? "opensidebarMobile" : ""}  ${sideopen ? "sidebaropen" : "sidebarclose"}  `}  onMouseOver={()=>{
     
@@ -89,7 +86,6 @@ const Sidebar = ({ sidebaropen, setsidebaropen }) => {
               <span className="navbarlock" onClick={()=>setStick(!stick)} >{stick? <IoIosLock size={28} color="#31B655"/>:<IoIosUnlock size={28} color="#31B655"/>}</span>
               </div>
                : <div className="w-100 text-end p-4"><span onClick={()=>setsidebaropen(false)} ><RxCross2 size={28} color="#31B655"/></span></div>
-        
            }
        <ul>
         <NavLink to={"/"} onClick={closebar} isActive={checkActive}>
@@ -350,8 +346,48 @@ const Sidebar = ({ sidebaropen, setsidebaropen }) => {
               </NavLink>}
         </div>
 
+        {/* {(state.Roles.ViewRoles || (state.Roles.EditRoles || state.Roles.AddRoles || state.Roles.DeleteRoles) )&&
+        <li
+          button
+          className={`${
+            openDropdown === "Role"
+              ? "sidebarDropdown dropright"
+              : "sidebarDropdown dropdownarroe"
+          } ''`}
+          onClick={() => {
+            manuchange("Role");
+          }}
+        >
+          <Icon className={classes.sidebarIcon + ""}>
+            <FaHouseUser></FaHouseUser>{" "}
+          </Icon>
+          <span className={"sidebar_text"}>Roles</span>
+        </li>}
+        <div
+          className={`submanusidebar ${
+            openDropdown === "Role" ? "d-block" : "d-none"
+          }`}
+        >
+             {(state.Roles.AddRoles )&&
+          
+              <NavLink to={"/addrole"} onClick={closebar} activeClassName="active">
+                <li button className={" active_bar  suboption"}>
+                
+                  <span className={" sidebar_text"}>Edit Content</span>
+                </li>
+              </NavLink>}
 
-      {  (state.Roles.ViewWebContent || (state.Roles.AddWebContent || state.Roles.EditWebContent || state.Roles.DeleteWebContent) )&&
+             
+              {(state.Roles.ViewRoles || (state.Roles.EditRoles || state.Roles.AddRoles || state.Roles.DeleteRoles) )&&
+              <NavLink to={"/Roles"} onClick={closebar} activeClassName="active">
+                <li button className={" active_bar suboption"}>
+                  <span className={" sidebar_text"}>Role</span>
+                </li>
+              </NavLink>}
+        </div> */}
+
+
+      {/* {  (state.Roles.ViewWebContent || (state.Roles.AddWebContent || state.Roles.EditWebContent || state.Roles.DeleteWebContent) )&& */}
         
         <NavLink to={"/webcontent"} onClick={closebar} activeClassName="active">
           <li button className={" active_bar "}>
@@ -361,7 +397,7 @@ const Sidebar = ({ sidebaropen, setsidebaropen }) => {
             <span className={" sidebar_text"}>Web Content</span>
           </li>
         </NavLink>
-      }
+      {/* } */}
 
 
         {(state.Roles.ViewCustomer || (state.Roles.AddCustomer || state.Roles.EditCustomer || state.Roles.DeleteCustomer) )&&

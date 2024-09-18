@@ -58,8 +58,9 @@ const Webcontent = () => {
                         }
                     }}
                     >
-                      {  state.Roles.EditWebContent && <Link to={"/EditwebContent"} state={params.row}>  <FaEdit size={18} color='#31B655'></FaEdit></Link>
-}
+                        {  state.Roles.EditWebContent &&
+                          <Link to={"/EditwebContent"} state={params.row}>  <FaEdit size={18} color='#31B655'></FaEdit></Link>
+                        }
                         {state.Roles.DeleteWebContent &&
                         <RiDeleteBin6Line size={18} color='#ff0000' onClick={() =>{ setdeleteoprn(true); setdeleteId(params.row.id)}}></RiDeleteBin6Line>
                         }

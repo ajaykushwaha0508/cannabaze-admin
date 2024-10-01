@@ -3,13 +3,13 @@ import Box from '@mui/material/Box';
 import { DataGrid } from '@mui/x-data-grid';
 import { ThemeProvider } from "@mui/material/styles";
 import { createTheme } from "@mui/material/styles";
+import { FaEdit } from "react-icons/fa";
 import axios from "axios";
 import { SlSocialDropbox } from "react-icons/sl";
+import { MdPreview } from 'react-icons/md';
 import Cookies from 'universal-cookie';
+import { RiDeleteBin6Line } from "react-icons/ri";
 import { GridToolbarQuickFilter } from '@mui/x-data-grid';
-import StoreEdit from './StoreEdit';
-import StoreView from "./StoreView"
-import StoreDelete from "./StoreDelete"
 import { AiFillEye, AiOutlineEyeInvisible } from 'react-icons/ai';
 import Createcontext from '../../Hooks/Context/Context';
 import { useSnackbar } from 'notistack';
@@ -18,18 +18,7 @@ import useStyles from '../../Style';
 import { Link, useNavigate } from 'react-router-dom';
 import { SectionCard } from '../../molecules/SectionCard/Index';
 import Searchbar from '../../Components/Component/Searchbar';
-function QuickSearchToolbar() {
-    return (
-        <Box
-            sx={{
-                p: 0.5,
-                pb: 0,
-            }}
-        >
-            <GridToolbarQuickFilter />
-        </Box>
-    );
-}
+import Swal from 'sweetalert2'
 
 export default function Store() {
     const [searchtext, setSearchtext] = React.useState('')
@@ -39,72 +28,86 @@ export default function Store() {
     const cookies = new Cookies();
     const token_data = cookies.get('Token_access')
     const [totel, setTotal] = React.useState([])
-    const [pageSize, setPageSize] = React.useState(10)
+    const [pageNo, setPageNo] = React.useState(0)
     const Navigate = useNavigate()
     const [renderdata, setrenderdata] = React.useState('')
     const [loader, setloader] = React.useState(true);
-    // React. useEffect(() => {
-    //     // Skip API call if token_data is not present
-    //     if (!token_data) return;
-
-    //     // Function to fetch stores
-    //     const fetchStores = async () => {
-    //         try {
-    //             const response = await axios("https://api.cannabaze.com/AdminPanel/Get-Stores/?limit=10&offset=0", {
-    //                 headers: {
-    //                     'Authorization': `Bearer ${token_data}`
-    //                 }
-    //             });
-
-    //             // Only update state if data is different
-    //             if (response.data !== totel) {
-    //                 console.log(response.data)
-    //                 setTotal(response.data);
-    //                 setrenderdata(response.data);
-    //             }
-    //         } catch (error) {
-    //             console.error(error);
-    //         } finally {
-    //             setloader(false);
-    //         }
-    //     };
-
-    //     fetchStores();
-
-    // }, [token_data, state]);
-
     React.useEffect(() => {
-        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Stores/?limit=10&offset=0", {
-
+      
+        axios(`https://apiv2.cannabaze.com/AdminPanel/Get-Stores/?limit=${totel.length === 0 ? 60 : 30}&offset=${totel.length ===0 ? 0 : totel.length}`, {
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }
-
         }).then(response => {
-            setTotal(response.data)
+            setTotal([  ...totel ,  ...response.data])
             setloader(false)
-            // setrenderdata(response.data)
         }).catch((error)=>{
             setloader(false)
         })
-    }, [token_data, state])
+    }, [token_data, state,pageNo ])
+  
+    React.useEffect(() => {
+        if(Boolean(searchtext.length !==0 )){
+              const getData = setTimeout(() => {
+                axios.post(`https://api.cannabaze.com/AdminPanel/Get-StoresSearch/`, {
+                  "search": searchtext
+              },{
+                  headers: {
+                      'Authorization': `Bearer ${token_data}`
+                  }
+              }).then((response) => {
+                  setrenderdata(response.data);
+              });
+              }, 800)
+             return () => clearTimeout(getData)
+
+        }else{
+            setrenderdata([]);
+        }
+    }, [searchtext])
+
+    const handleClickOpen = (id) => { 
+        Swal.fire({
+                   title: "Are you sure?",
+                   text: "You won't be able to get back this Store!",
+                   icon: "warning",
+                   showCancelButton: true,
+                   confirmButtonColor: "#31B655",
+                   cancelButtonColor: "#d33",
+                   confirmButtonText: "Yes, delete it!"
+               }).then((result) => {
+                   if (result.isConfirmed) {  
+                       axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-Stores/${id}` ,{
+   
+                         headers: {
+                             'Authorization': `Bearer ${token_data}`
+                         }
+                     }).then((res)=>{
 
 
-
-
-
-//    console.log(state.SearchbarData("how are yopu"))
-
-const hoursData = [
-    { day: "Monday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-    { day: "Tuesday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-    { day: "Wednesday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-    { day: "Thursday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-    { day: "Friday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-    { day: "Saturday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-    { day: "Sunday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false }
-];
-
+                     }).catch((error)=>{
+                         Swal.fire({
+                             icon: "error",
+                             title: "Oops...",
+                             text: "Something went wrong!",
+                             footer: '<a href="#">Why do I have this issue?</a>'
+                         }).then(()=>{
+                             
+                         });;
+                     })
+                   
+                   }
+               });
+     };
+    const hoursData = [
+        { day: "Monday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
+        { day: "Tuesday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
+        { day: "Wednesday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
+        { day: "Thursday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
+        { day: "Friday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
+        { day: "Saturday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
+        { day: "Sunday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false }
+    ];
     const Submit = (params) => {
         if (state.Roles.EditStore) {
             const formdata = new FormData();
@@ -178,8 +181,9 @@ const hoursData = [
         },
         {
             field: 'Edit', headerName: 'Edit', editable: false, minWidth: 80, maxWidth: '100px', flex: 1, sortable: false, headerClassName: 'super-app-theme--header',
-            renderCell: (params) => (
-                <>
+            renderCell: (params) => {
+              
+                return <>
                     {(state.Roles.EditStore || state.Roles.DeleteStore || state.Roles.ViewStore) &&
                         <Box sx={{
                             "&.MuiBox-root": {
@@ -198,36 +202,23 @@ const hoursData = [
                                 outline: "#e0e0e0"
                             }
                         }} >
-
-                            {state.Roles.EditStore && <StoreEdit data={params.row}></StoreEdit>}
-                            {state.Roles.DeleteStore && <StoreDelete data={params.row} ></StoreDelete>}
-                            {state.Roles.ViewStore && <StoreView></StoreView>}
-
+                            {state.Roles.EditStore &&  <Link to={`/editstore/${params.row.id}`}> <FaEdit size={22} color='#31B655' /></Link>}
+                            {state.Roles.DeleteStore &&  <span color='success' onClick={()=>{handleClickOpen(params.row.id)}}>
+                                <RiDeleteBin6Line size={22} color='#31B655'/>
+                            </span>}
+                                {   state.Roles.ViewStore &&  <span>
+                                    <Link to={`/storeview/${params.row.id}`}>  <MdPreview size={22} color='#31B655'/></Link>
+                                    </span>
+                                }
                         </Box>
                     }
                 </>
 
-            )
+            }
         },
 
     ];
-    React.useEffect(() => {
-        const getData = setTimeout(() => {
-            if(searchtext.length !== 0){
-                let ab = totel.filter((item)=>{
-                    return (item?.Store_Name?.toLocaleLowerCase()?.includes(searchtext.toLocaleLowerCase()) || item?.Stores_MobileNo?.toLocaleLowerCase()?.includes(searchtext.toLocaleLowerCase()))
-                })
-                setrenderdata(ab)
-                console.log(ab)
-            }else{
-                setrenderdata(totel)
-            }
-          
-        }, 1000)
-    
-        return () => clearTimeout(getData)
-      }, [searchtext])
-    const rows = totel;
+    const row=totel
     const CustomFontTheme = createTheme({
         typography: {
             fontSize: 25,
@@ -244,17 +235,14 @@ const hoursData = [
             }
         }
     });
-
-
     useEffect(() => {
+      
         window.scroll({
             top: 0,
             left: 0,
             behavior: "smooth",
         });
-
     }, [])
-
 
     return (
         <>
@@ -262,8 +250,29 @@ const hoursData = [
             <div className='row'>
                 <div className='col-12  mb-3 d-flex justify-content-between'>
                     <h2>  <SlSocialDropbox color='#31B655' size={25} /> Store  <span className='total_count'>{`(${totel?.length})`}</span> </h2>
-                    <span className='border rounded'>
-                    <Searchbar color={"#fff"} searchtext={searchtext} setSearchtext={setSearchtext}></Searchbar>
+                    <span className=' searchbarcontainer border rounded'>
+                      <Searchbar color={"#fff"} searchtext={searchtext} setSearchtext={setSearchtext}></Searchbar>
+                        {  renderdata.length !== 0 &&  <div className='searchList'>
+                        <ul>
+                            {
+                               
+                                renderdata?.map((items)=>{
+                                    return  <li>
+                                                <div className='searchbarlist'>
+                                                    <div className='Listimage'>
+                                                       {/* <img src={ite} alt='image'/> */}
+                                                    </div>
+                                                    <div className='listtext'>
+                                                        <h4 className='d-flex justify-content-between align-items-center'> <Link to={`/storeview/${items?.id}`}>{items.Store_Name}</Link></h4>
+                                                        <p>{items.Store_Type}</p>
+                                                        <p>{items.Stores_MobileNo}</p>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                    })
+                            }
+                        </ul>
+                        </div>}
                     </span>
                     {state.Roles.AddStore && <button className='topbutton' onClick={() => { Navigate("/addstore") }}>Store Add</button>}
                 </div>
@@ -273,16 +282,17 @@ const hoursData = [
                             <ThemeProvider theme={CustomFontTheme}>
                                 <div style={{ width: '100%', }}>
                                     <DataGrid autoHeight
-                                    loading={loader}
-                                        rows={totel}
+                                        loading={loader}
+                                        rows={row}
                                         editable={false} columns={columns}
-                                        pageSize={pageSize}
+                                        pageSize={30}
                                         disableColumnMenu
                                         disableColumnFilter
                                         disableColumnSelector
-                                        onPageSizeChange={(newPageSize) => setPageSize(newPageSize)}
-                                        rowsPerPageOptions={[5, 10, 20]}
-                                        pagination
+                                        // onPageSizeChange={(newPageSize) => setPageSize(newPageSize)}
+                                        onPageChange={(newPage) => setPageNo(newPage)}
+                                        rowsPerPageOptions={[30]}
+                                        // pagination
                                         className={classes.DataTableStyle}
                                         disableSelectionOnClick
                                     // slots={{ toolbar: QuickSearchToolbar }}

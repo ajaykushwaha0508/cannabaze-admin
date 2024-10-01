@@ -16,19 +16,12 @@ import FormControl from '@mui/material/FormControl';
 import { SlSocialDropbox } from "react-icons/sl";
 import {SectionCard} from '../../molecules/SectionCard/Index';
 import 'cropperjs/dist/cropper.css';
+import Swal from 'sweetalert2';
 const PromotionalBanner = () => {
     const navigate=useNavigate()
-    const location = useLocation()
-    const [image, setImage] = useState(null);
-    const [imageDS, setImageDS] = useState(null);
-    const cropperRef = useRef(null);  
-    const cropperRefDS = useRef(null);  
-    const Swal = require('sweetalert2')
     const cookies = new Cookies();
     const token_data = cookies.get('Token_access')
     const [bannertpe,setbannertype]=useState("Promotional Banner")
- 
-   
     const { register, handleSubmit, errors,clearErrors, getValues,setValue, control } =   useForm();
     const [fromdaa ,setformdata] = useState({
         title:'',
@@ -90,7 +83,7 @@ const PromotionalBanner = () => {
     const onSubmit = (data) => {
             submitFunction(data)
     };
-    console.log(getValues())
+   
     return (
         <React.Fragment>
             <SectionCard className="p-5">

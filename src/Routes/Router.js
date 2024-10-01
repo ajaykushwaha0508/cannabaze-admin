@@ -49,6 +49,8 @@ import Updaterolesandpermission from '../Pages/Role/RoleDetailsAndPermission/Upd
 import Storepopup from '../Pages/Store/Storepopup';
 import EditNews from "../Pages/News/EditNews"
 import EditwebContent from "../Pages/WebContent/Editwebcontent"
+import StoreEdit from '../Pages/Store/StoreEdit';
+import Storeview from '../Pages/Store/StoreView'
 // export default function Router() {;
 //   return (
     
@@ -273,6 +275,14 @@ const routesConfig = [
       {
         path:"/addstore",
         element:<Protected  Component={Storepopup}/>
+      },
+      {
+        path:"/editstore/:id",
+        element:<Protected  Component={StoreEdit}/>
+      },
+      {
+        path:"/storeview/:id",
+        element:<Protected  Component={Storeview}/>
       },
       {
         path:"/editNews",

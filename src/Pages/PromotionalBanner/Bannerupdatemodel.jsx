@@ -19,7 +19,6 @@ const Bannerupdatemodel = ({openupdate ,setOpenupdate ,data ,bannertype,Setloade
             mobile_immage:[],
             destop_immage:[],
         })
-        console.log(fromdaa ,'fromdaa')
         const cookies = new Cookies();
         const token_data = cookies.get('Token_access')
         const classes = useStyles()

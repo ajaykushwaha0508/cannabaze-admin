@@ -15,9 +15,9 @@ import Successfullypopup from '../../Components/Component/Successfullypopup'
 import Unsuccesspopup from '../../Components/Component/Unsuccesspopup'
 import Deletepopup from '../../Components/Component/Deletepopup'
 import Createcontext from '../../Hooks/Context/Context'
+import Swal from 'sweetalert2'
 const Promotionallist = ({Setloader}) => {
     const classes = useStyles()
-    const Swal = require('sweetalert2')
     const { state } = useContext(Createcontext);
     const [pageSize, setPageSize] = React.useState(10)
     const cookies = new Cookies();

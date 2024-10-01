@@ -45,13 +45,13 @@ $border-color_1: #fff transparent transparent transparent;
   background-color: #002970;
   padding: 0px 5px;
   color: #fff;
-text-align: center;
-font-family: 'Plus Jakarta Sans', sans-serif;
-font-size: 10px;
-font-style: normal;
-font-weight: 800;
-line-height: normal;
-cursor: pointer;
+  text-align: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+  cursor: pointer;
 }
 .categoryeditpopupcontainer {
   width: 100%;
@@ -176,6 +176,14 @@ cursor: pointer;
       }
     }
   }
+}
+.editStore_container{
+  width: 1200px;
+  background-color: #fff;
+  padding: 40px;
+  margin: 0 auto;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  border-radius: 8px;
 }
 .image_circle_tsp {
   width: 40px;
@@ -950,5 +958,90 @@ cursor: pointer;
         color: #fff;
       }
      }
+  }
+}
+.searchbarcontainer{
+  width: 280px;
+  position: relative;
+    .searchList{
+      position: absolute;
+      top: 100%;
+      width: 100%;
+      background-color: #fff;
+      z-index: 20;
+      box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+      max-height: 400px;
+      overflow-y: scroll;
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+      padding: 6px 14px;
+      border-radius: 8px;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      ul{
+        padding: 0;
+        li{
+          list-style-type: none;
+          .searchbarlist{
+            padding: 10px 0;
+            border-bottom: 1px solid #000;
+            h4{
+              font-weight: 600;
+              line-height: 1.4;
+              font-size: 14px;
+              a{
+                color: #272727;
+                text-decoration: none;
+                &:hover{
+                  color: #31B655;
+                  transition: all .4s ease;
+                }
+              
+
+              }
+            }
+            p{  
+              font-weight: 500;
+              color: #3f3f3f;
+              line-height: 1.4;
+              font-size: 12px;
+    margin-bottom: 0;
+            }
+          }
+        }
+      }
+    }
+}
+.view_store_page{
+  .view_store_iamge_circel{
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto;
+    img{
+      width: 100% !important;
+      height: 100% !important;
+    }
+  }
+  .lg_ip_feild { label{
+    font-size: 16px;
+   
+    font-weight: 600;
+    line-height: 1.4;
+    margin-left: 15px;
+    color: #030303;
+  }}
+  h2{
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    display: inline;
+    color: #353535;
+    margin-left: 15px;
+  }
+  .text_editor{
+    border-radius: 4px;
   }
 }

@@ -16,7 +16,6 @@ import axios from "axios";
 import { IoEyeSharp } from "react-icons/io5";
 import useStyles from "../../Style"
 import {SectionCard} from "../../molecules/SectionCard/Index"
-import { useNavigate } from "react-router-dom"
 import { DataGrid  } from '@mui/x-data-grid';
 import { FaEdit } from 'react-icons/fa';
 import { RiDeleteBin6Line } from 'react-icons/ri';
@@ -24,10 +23,9 @@ import Icon from "@material-ui/core/Icon";
 import Bannerupdatemodel from "./Bannerupdatemodel"
 import Cookies from 'universal-cookie';
 import Createcontext from '../../Hooks/Context/Context'
+import Swal from 'sweetalert2'
 const Offeredlist = ({Setloader}) => {
     const classes = useStyles()
-    const navigate=useNavigate()
-    const Swal = require('sweetalert2')
     const { state, dispatch } = useContext(Createcontext);
     const [pageSize, setPageSize] = React.useState(10)
     const cookies = new Cookies();

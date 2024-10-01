@@ -176,6 +176,15 @@
   line-height: 1.5;
 }
 
+.editStore_container {
+  width: 1200px;
+  background-color: #fff;
+  padding: 40px;
+  margin: 0 auto;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  border-radius: 8px;
+}
+
 .image_circle_tsp {
   width: 40px;
   height: 40px;
@@ -920,4 +929,86 @@
   font-size: 16px;
   font-weight: 600;
   color: #fff;
+}
+
+.searchbarcontainer {
+  width: 280px;
+  position: relative;
+}
+.searchbarcontainer .searchList {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  background-color: #fff;
+  z-index: 20;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  max-height: 400px;
+  overflow-y: scroll;
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+.searchbarcontainer .searchList::-webkit-scrollbar {
+  display: none;
+}
+.searchbarcontainer .searchList ul {
+  padding: 0;
+}
+.searchbarcontainer .searchList ul li {
+  list-style-type: none;
+}
+.searchbarcontainer .searchList ul li .searchbarlist {
+  padding: 10px 0;
+  border-bottom: 1px solid #000;
+}
+.searchbarcontainer .searchList ul li .searchbarlist h4 {
+  font-weight: 600;
+  line-height: 1.4;
+  font-size: 14px;
+}
+.searchbarcontainer .searchList ul li .searchbarlist h4 a {
+  color: #272727;
+  text-decoration: none;
+}
+.searchbarcontainer .searchList ul li .searchbarlist h4 a:hover {
+  color: #31B655;
+  transition: all 0.4s ease;
+}
+.searchbarcontainer .searchList ul li .searchbarlist p {
+  font-weight: 500;
+  color: #3f3f3f;
+  line-height: 1.4;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.view_store_page .view_store_iamge_circel {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+}
+.view_store_page .view_store_iamge_circel img {
+  width: 100% !important;
+  height: 100% !important;
+}
+.view_store_page .lg_ip_feild label {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-left: 15px;
+  color: #030303;
+}
+.view_store_page h2 {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  display: inline;
+  color: #353535;
+  margin-left: 15px;
+}
+.view_store_page .text_editor {
+  border-radius: 4px;
 }/*# sourceMappingURL=style.css.map */

@@ -55,7 +55,7 @@ const getInitialState = (defaultValue) => {
 
 
 export default function StoreEdit(props) {
- 
+ console.log(props.data)
     const { register, handleSubmit, errors, control, setError } = useForm();
     const inputRef = useRef(null);
     const defaultValue = props.data.Stores_Description

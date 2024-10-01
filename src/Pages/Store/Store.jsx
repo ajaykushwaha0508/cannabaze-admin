@@ -43,8 +43,38 @@ export default function Store() {
     const Navigate = useNavigate()
     const [renderdata, setrenderdata] = React.useState('')
     const [loader, setloader] = React.useState(true);
+    // React. useEffect(() => {
+    //     // Skip API call if token_data is not present
+    //     if (!token_data) return;
+
+    //     // Function to fetch stores
+    //     const fetchStores = async () => {
+    //         try {
+    //             const response = await axios("https://api.cannabaze.com/AdminPanel/Get-Stores/?limit=10&offset=0", {
+    //                 headers: {
+    //                     'Authorization': `Bearer ${token_data}`
+    //                 }
+    //             });
+
+    //             // Only update state if data is different
+    //             if (response.data !== totel) {
+    //                 console.log(response.data)
+    //                 setTotal(response.data);
+    //                 setrenderdata(response.data);
+    //             }
+    //         } catch (error) {
+    //             console.error(error);
+    //         } finally {
+    //             setloader(false);
+    //         }
+    //     };
+
+    //     fetchStores();
+
+    // }, [token_data, state]);
+
     React.useEffect(() => {
-        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Stores/", {
+        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Stores/?limit=10&offset=0", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -53,13 +83,16 @@ export default function Store() {
         }).then(response => {
             setTotal(response.data)
             setloader(false)
-            setrenderdata(response.data)
+            // setrenderdata(response.data)
         }).catch((error)=>{
             setloader(false)
         })
     }, [token_data, state])
 
-   
+
+
+
+
 //    console.log(state.SearchbarData("how are yopu"))
 
 const hoursData = [
@@ -194,7 +227,7 @@ const hoursData = [
     
         return () => clearTimeout(getData)
       }, [searchtext])
-    const rows = renderdata;
+    const rows = totel;
     const CustomFontTheme = createTheme({
         typography: {
             fontSize: 25,
@@ -211,6 +244,8 @@ const hoursData = [
             }
         }
     });
+
+
     useEffect(() => {
         window.scroll({
             top: 0,
@@ -219,6 +254,8 @@ const hoursData = [
         });
 
     }, [])
+
+
     return (
         <>
         <SectionCard>
@@ -236,7 +273,8 @@ const hoursData = [
                             <ThemeProvider theme={CustomFontTheme}>
                                 <div style={{ width: '100%', }}>
                                     <DataGrid autoHeight
-                                        rows={rows}
+                                    loading={loader}
+                                        rows={totel}
                                         editable={false} columns={columns}
                                         pageSize={pageSize}
                                         disableColumnMenu
@@ -258,10 +296,10 @@ const hoursData = [
             </div>
            
         </SectionCard>
-        {
+        {/* {
             loader && <div className="loader_container">  <span className="newloader shine"><img src='/image/icon.png' alt='cannabaze logo' title='cannabaze logo' /></span>
             </div>
-        }
+        } */}
         </>
     );
 }

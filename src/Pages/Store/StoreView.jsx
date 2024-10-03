@@ -53,8 +53,8 @@ export default function StoreView(){
         <div>
         <div className='container-fluid '>
             <div className={'editStore_container'}>
-                    <div className='row login_form_feild view_store_page'>
-                        <div className='Add_Category center' style={{ marginTop: "2%" }}><h1> View Store  </h1>  </div>
+                    <div className='row view_store_page'>
+                       <h1> {`View Store `} </h1>
                        <div className='text-center mb-5'> <div className='view_store_iamge_circel'>  <img src={`https://selnew.s3.amazonaws.com/${Apidata.Store_Image}`} alt="" style={{ width: "120px", height: "110px" }} /> </div>
                        </div>   <div className='col-sm-6 lg_ip_feild'>
                             <label> Store Name: </label>

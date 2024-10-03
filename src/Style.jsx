@@ -122,7 +122,14 @@ const useStyles = makeStyles(theme =>(
           },
         }
       },
-   
+      addressStoreedit:{
+          "& .MuiOutlinedInput-root":{
+              padding:'0 !important',
+              "& .MuiAutocomplete-input":{
+                padding:'10px 15px !important'
+              }
+          }
+      },
       signuproleSelectDropdown: {
         "&.MuiFormControl-root": {
           width: "42%"
@@ -676,9 +683,7 @@ const useStyles = makeStyles(theme =>(
       },
       selectformbox:{
         fontSize:'17px',
-        "&.MuiOutlinedInput-root":{
-
-        },
+        
         "& .MuiOutlinedInput-input":{
            fontSize:'16px',
            padding:'10px 15px',
@@ -1048,7 +1053,7 @@ const useStyles = makeStyles(theme =>(
                     borderColor:'#31B655 !important'
                 }},
                 "& .MuiOutlinedInput-root":{
-  fontSize:'14px'
+                   fontSize:'14px'
                 }
       },
       otppopup:{

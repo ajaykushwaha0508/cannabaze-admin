@@ -1,8 +1,6 @@
 import React, { useEffect, useContext, useRef } from 'react';
 import Button from '@mui/material/Button';
-import { styled } from '@mui/material/styles';
 import useStyles from "../../Style.jsx"
-import Dialog from '@mui/material/Dialog';
 import MuiPhoneNumber from 'material-ui-phone-number';
 import TextField from '@mui/material/TextField';
 import Select from '@mui/material/Select';
@@ -10,7 +8,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Cookies from 'universal-cookie';
 import axios from "axios"
 import { IoLocationSharp } from "react-icons/io5"
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { AiOutlineCloudUpload } from "react-icons/ai";
 import htmlToDraft from 'html-to-draftjs';
 import { Editor } from "react-draft-wysiwyg";
@@ -35,10 +33,11 @@ const getInitialState = (defaultValue) => {
 };
 const  StoreEdit   = (props)=> {
     const param = useParams()
+    const navigator = useNavigate()
     const cookies = new Cookies();
     const token_data = cookies.get('Token_access')
     const classes = useStyles()
-    const { register, handleSubmit, errors, control, setError } = useForm();
+    const { register, handleSubmit, errors, control,getValues,setValue, setError } = useForm();
     const inputRef = useRef(null);
     const [editorState, setEditorState] = React.useState(getInitialState());
     const [convertedContent, setConvertedContent] = React.useState();
@@ -48,7 +47,12 @@ const  StoreEdit   = (props)=> {
     const [image, SetImage] = React.useState('');
     const [vendorlist, setvendorlist] = React.useState([])
     const [Store, setStore] = React.useState({ });
-
+    const [LicenceImage, SetLicenceImage] = React.useState('');
+    function mobile(e) {
+        setStore({
+            ...Store, "Stores_MobileNo": e
+        });
+    }
     React.useEffect(() => {
         let html = convertToHTML(editorState.getCurrentContent());
         setConvertedContent(html);
@@ -63,7 +67,7 @@ const  StoreEdit   = (props)=> {
         { day: "Saturday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
         { day: "Sunday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false }
     ];
-    React.useEffect(() => {
+    React.useEffect( () => {
         fetchVendorList();
         axios.get(`https://apiv2.cannabaze.com/AdminPanel/Get-StoresById/${param?.id}` , {
             headers: {
@@ -76,17 +80,20 @@ const  StoreEdit   = (props)=> {
             Store_Name: res.data[0]?.Store_Name,
             Store_Type: res.data[0]?.Store_Type,
             LicenceNo: res.data[0]?.LicenceNo,
+            Licence_Doc:res.data[0]?.Licence_Doc,
             Store_Address: res.data[0]?.Store_Address,
             Stores_Website: res.data[0]?.Stores_Website,
             Stores_MobileNo: res.data[0]?.Stores_MobileNo,
             Status: res.data[0]?.Status,
             Store_Image: res.data[0]?.Store_Image,
-            created_by: res.data[0]?.created_by,
+            created_by: res.data[0]?.created_by_id,
             Country: res.data[0]?.Country,
             state: res.data[0]?.State,
             city: res.data[0]?.City,
             License_Type: "None",
-        });
+           });
+           setValue('Stores_MobileNo',res.data[0]?.Stores_MobileNo , { shouldValidate: true })
+
         })
     }, [param]);
   
@@ -130,8 +137,6 @@ const  StoreEdit   = (props)=> {
     const handleimage = (event) => {
         SetImage(event.target.files[0])
     };
-
-
     const resetFileInput = () => {
         inputRef.current.value = null;
         SetImage(null)
@@ -161,6 +166,7 @@ const  StoreEdit   = (props)=> {
     formdata.append("Delivery" ,  Boolean(Store.Store_Type === "delivery"))
     formdata.append('CurbSide_Pickup' ,  Boolean(Store.Store_Type === "Curbside Pickup"))
     formdata.append('LicenceNo', Store.LicenceNo);
+    formdata.append('Licence_Doc', LicenceImage);
     formdata.append('Store_Address', Store.Store_Address);
     formdata.append('Stores_Website', Store.Stores_Website);
     formdata.append('Stores_MobileNo', Store.Stores_MobileNo);
@@ -169,9 +175,7 @@ const  StoreEdit   = (props)=> {
     formdata.append('created_by', Store.created_by);
     (Apidata.Hours === null || !Boolean(Apidata.Hours)) &&    formdata.append('Hours', JSON.stringify(hoursData));
     const Submit = () => {
-        const cookies = new Cookies();
-        
-
+    
         const config = {
             headers: { Authorization: `Bearer ${token_data}` }
         };
@@ -268,12 +272,8 @@ const  StoreEdit   = (props)=> {
         })
     }
 
-    function mobile(e) {
-        setStore({
-            ...Store, "Stores_MobileNo": e
-        });
-    }
-    
+   console.log(getValues("Stores_MobileNo"))
+
     return (
         <div>
             <div className='container-fluid '>
@@ -348,12 +348,8 @@ const  StoreEdit   = (props)=> {
                                                 color: "red",
                                             }
                                         }
-                                    }}
- className={classes.textFieldFocusBorderColor}
-
+                                    }}className={classes.textFieldFocusBorderColor}
                                 >
-                                
-
                                 </TextField>
 
                             </div>
@@ -424,12 +420,8 @@ const  StoreEdit   = (props)=> {
                                                 color: "red",
                                             }
                                         }
-                                    }}
- className={classes.textFieldFocusBorderColor}
-
+                                    }}className={classes.textFieldFocusBorderColor}
                                 >
-                    
-
                                 </TextField>
 
                             </div>
@@ -437,10 +429,11 @@ const  StoreEdit   = (props)=> {
                                 <label> Store Type:  </label>
                                 <Select
                                     name='Store_Type'
-                                    value={Store.Store_Type}
+                                    value={Store?.Store_Type || ''}
                                     onChange={(e) => handleChange(e)}
                                     displayEmpty
-                                    size='small'
+                                    size='medium'
+                                    className={classes.selectformbox}
                                     inputProps={{ 'aria-label': 'Without label' }} sx={{
                                         width: '100%',
                                         '& .MuiOutlinedInput-root': {
@@ -463,13 +456,11 @@ const  StoreEdit   = (props)=> {
                                         }
                                     }}
                                 >
-                                    <MenuItem disabled value="" style={{ fontSize: 15 }}>
-                                        <em>Store Type</em>
-                                    </MenuItem>
+                                 
 
-                                    <MenuItem value={"dispensary"} style={{ fontSize: 15 }}>Dispensary</MenuItem>
-                                    <MenuItem value={"delivery"} style={{ fontSize: 15 }}>Delivery</MenuItem>
-                                    <MenuItem value={"Curbside Pickup"} style={{ fontSize: 15 }}>Curbside Pickup</MenuItem>
+                                    <MenuItem value={"dispensary"} >Dispensary</MenuItem>
+                                    <MenuItem value={"delivery"} >Delivery</MenuItem>
+                                    <MenuItem value={"Curbside Pickup"} >Curbside Pickup</MenuItem>
 
 
                                 </Select>
@@ -510,7 +501,7 @@ const  StoreEdit   = (props)=> {
                             </div>
                             <div className='col-sm-6 lg_ip_feild'>
                                 <label>  Store Address:  </label>
-                                <Controller
+                                 <Controller
                                     control={control}
                                     name="Store_Address"
                                     rules={{ required: { value: !Boolean(Store?.Store_Address), message: 'Invalid Address' } }}
@@ -530,6 +521,7 @@ const  StoreEdit   = (props)=> {
                                                 </li>
                                             )}
                                             getOptionLabel={(option) => option?.description }
+                                            className={classes.addressStoreedit}
                                             renderInput={(params) => (
                                                 <TextField
                                                     {...params}
@@ -607,7 +599,7 @@ const  StoreEdit   = (props)=> {
                                 <label>Store MobileNo: </label>
                             
                                 <Controller
-                                    render={({ name, onChange, value }) => (
+                                    render={({ name, onChange, value=Store?.Stores_MobileNo}) => (
                                         <MuiPhoneNumber
                                             name={name}
                                             value={value}
@@ -621,12 +613,12 @@ const  StoreEdit   = (props)=> {
                                             margin="normal"
                                             error={Boolean(errors?.Stores_MobileNo)}
                                             helperText={errors.Stores_MobileNo?.message}
+                                            className={classes.StandardTextFieldStyle}
                                         />
                                     )}
                                     name="Stores_MobileNo"
                                     control={control}
-                                    defaultValue={Store?.Stores_MobileNo || ""}
-                            
+                                    defaultValue={Store?.Stores_MobileNo}
                                     rules={
                                         {
                                             required: "Enter valid phone number",
@@ -649,9 +641,9 @@ const  StoreEdit   = (props)=> {
                                 <label>  Status: </label>
                                 <Select
                                     name='Status'
-                                    value={Store.Status}
+                                    value={[Store.Status]}
                                     onChange={handleChange}
-                                    size="small"
+                                    size="medium"
                                     displayEmpty
                                     inputProps={{ 'aria-label': 'Without label' }} 
                                     sx={{
@@ -675,12 +667,11 @@ const  StoreEdit   = (props)=> {
                                             }
                                         }
                                     }}
+                                    className={classes.selectformbox}
                                 >
-                                    <MenuItem value="" style={{ fontSize: 15 }}>
-                                        <em>Select option</em>
-                                    </MenuItem>
-                                    <MenuItem value={"Active"} style={{ fontSize: 15 }}>Active</MenuItem>
-                                    <MenuItem value={"Hide"} style={{ fontSize: 15 }}>Hide</MenuItem>
+                                    
+                                    <MenuItem value={"Active"} >Active</MenuItem>
+                                    <MenuItem value={"Hide"}>Hide</MenuItem>
 
                                 </Select>
 
@@ -710,6 +701,29 @@ const  StoreEdit   = (props)=> {
                             </div>
                             <div className='col-12 lg_ip_feild'>
 
+                                <label> Licence Image:</label>
+                                <input type="file" placeholder='Add Store Image:' ref={inputRef} id="linanceimage" className='d-none'
+                                    onChange={(e)=>{ SetLicenceImage(e.target.files[0])}} />
+                                <label htmlFor='linanceimage' onDragOver={handleDragOver} onDrop={handleDrop} className='imagelabelstore'> <AiOutlineCloudUpload size={22} color='#31B655' /> Change Licence Image</label>
+                                <div className=''>
+                                    {
+                                        LicenceImage ?
+                                            <>
+                                                <img src={URL.createObjectURL(LicenceImage)} alt="" style={{ width: "120px", height: "110px" }} />
+                                                <Button onClick={()=>{SetLicenceImage('')}} color='success' >Cancel </Button>
+                                            </>
+
+                                            :
+                                            <>
+                                                <img src={`https://selnew.s3.amazonaws.com/${Store.Licence_Doc}`} alt="No Image" style={{ width: "120px", height: "110px" }} />
+                                                {/* <Button name="Store_Image" value="" color='success'  >Cancel </Button> */}
+                                            </>
+                                    }
+                                </div>
+
+                                </div>
+                            <div className='col-12 lg_ip_feild'>
+
                                 <label  >  Store Description: </label>
                                 <div className='text_editor'>
                                     <Editor
@@ -724,7 +738,7 @@ const  StoreEdit   = (props)=> {
                             <div className='col-12 lg_ip_feild'>
                             <Select
                             
-                                value={[Store.created_by ] || ''}
+                                value={[Store?.created_by]}
                                 onChange={(e) => {
                                     handleChange(e);
                                 }}
@@ -755,10 +769,12 @@ const  StoreEdit   = (props)=> {
                                         color: 'rgb(133, 133, 133)',
                                     }
                                 }}
+                                className={classes.selectformbox}
+
                             >
-                                <MenuItem disabled value="" style={{ fontSize: 15 }}>
+                               { Store.created_by === undefined && <MenuItem disabled value="" style={{ fontSize: 15 }}>
                                     <em>Select</em>
-                                </MenuItem>
+                                </MenuItem>}
 
                                 {
                                     vendorlist?.map((data, index) => {

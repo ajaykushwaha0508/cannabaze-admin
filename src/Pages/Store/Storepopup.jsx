@@ -64,6 +64,7 @@ export default function Storepopup() {
         Store_Name: "",
         Store_Type: "",
         LicenceNo: "",
+        Licence_Doc: "",
         Store_Address: "",
         Stores_Website: "",
         Stores_MobileNo: "",
@@ -112,7 +113,7 @@ export default function Storepopup() {
             'webp',
             70,
             0,
-            (uri)  => { 
+            (uri)  => {
                 SetLicError(false)
                 SetLicenceImage(uri)
             },
@@ -177,6 +178,7 @@ export default function Storepopup() {
             formdata.append("Delivery" ,  Boolean(Store.Store_Type === "delivery"))
             formdata.append("CurbSide_Pickup" ,  Boolean(Store.Store_Type === "Curbside Pickup"))
             formdata.append('LicenceNo', Store.LicenceNo);
+            formdata.append('Licence_Doc', LicenceImage);
             formdata.append('Store_Address', Store.Store_Address);
             formdata.append('Stores_Website', Store.Stores_Website);
             formdata.append('Stores_MobileNo', Store.Stores_MobileNo);
@@ -1074,148 +1076,3 @@ export default function Storepopup() {
         </div >
     );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-{/* <TextField type="text" placeholder='Add Store Address:' id="outlined-basic" variant="outlined" name='Store_Address' value={Store.Store_Address} style={{ minWidth: "90%", fontSize: 15 }}
-                                        onChange={handleChange}
-                                        InputProps={{ startAdornment: <InputAdornment position="start"> </InputAdornment>, style: { fontSize: 14 } }}
-                                        label={massage.Store_Address}
-                                        sx={{
-                                            width: '100%',
-                                            '& .MuiOutlinedInput-root': {
-                                                fontSize: '16px',
-
-                                                '& fieldset': {
-                                                    borderColor: error.Store_Name,
-                                                },
-                                            },
-                                            '& .MuiOutlinedInput-input': {
-                                                padding: ' 10px',
-                                            },
-                                            "& label": {
-                                                fontSize: 13,
-                                                color: "red",
-                                                "&.Mui-focused": {
-                                                    marginLeft: 0,
-                                                    color: "red",
-                                                }
-                                            },
-                                            '& .MuiSelect-select': {
-                                                fontSize: '16px',
-                                                color: 'rgb(133, 133, 133)',
-                                            }
-
-                                        }}
-                                    /> */}
-
-{/* <Controller
-                                        control={control}
-                                        name="Store_Address"
-                                        rules={{ required: { value: !Boolean(Store?.Store_Address), message: 'Invalid Address' } }}
-                                        render={(field) => (
-                                            <Autocomplete
-                                                freeSolo
-                                                disableClearable
-                                                open={Autocompleteget}
-                                                onOpen={() => {
-                                                    setAutocomplete(true);
-                                                }}
-                                                onClose={() => {
-                                                    setAutocomplete(false);
-                                                }}
-
-                                                options={placePredictions}
-                                                inputValue={Store.Store_Address}
-                                                // onChange={(event, value) => {
-                                                //     handlechnage(event, value);
-                                                //     field.onChange(event)
-
-                                                // }}
-                                                onInputChange={(event, value) => {
-                                                    SetStore({
-                                                        ...Store,
-                                                        "Store_Address": value
-                                                    });
-                                                    getPlacePredictions({ input: value });
-                                                    field.onChange(value);
-                                                }}
-                                                renderOption={(props, option) => (
-                                                    <li {...props}>
-                                                        <IoLocationSharp  ></IoLocationSharp> {option.description}
-                                                    </li>
-                                                )}
-                                                getOptionLabel={(option) => option?.description || ""}
-                                                renderInput={(params) => (
-                                                    <TextField
-                                                        {...params}
-                                                        {...field}
-                                                        fullWidth
-                                                        value={Store.Store_Address}
-                                                        sx={{
-                                                            width: '100%',
-                                                            '& .MuiOutlinedInput-root': {
-                                                                fontSize: '16px',
-
-                                                                '& fieldset': {
-                                                                    borderColor: error.Store_Name,
-                                                                },
-                                                            },
-                                                            '& .MuiOutlinedInput-input': {
-                                                                padding: ' 10px',
-                                                            },
-                                                            "& label": {
-                                                                fontSize: 13,
-                                                                color: "red",
-                                                                "&.Mui-focused": {
-                                                                    marginLeft: 0,
-                                                                    color: "red",
-                                                                }
-                                                            },
-                                                            '& .MuiSelect-select': {
-                                                                fontSize: '16px',
-                                                                color: 'rgb(133, 133, 133)',
-                                                            }
-
-                                                        }}
-                                                        type="text"
-                                                        placeholder="Enter Location.."
-                                                        onChange={(e) => {
-                                                            SetStore({
-                                                                ...Store, "Store_Address": e.target.value
-                                                            });
-                                                            getPlacePredictions({ input: e.target.value });
-                                                            field.onChange(e)
-                                                        }}
-                                                        // InputProps={{
-                                                        //     ...params.InputProps,
-                                                        //     startAdornment: (
-                                                        //         <>
-                                                        //             {/* <InputAdornment position="start">
-                                                        //                 <IoLocationSharp />
-                                                        //             </InputAdornment> */}
-{/* {params.InputProps.startAdornment} */ }
-{/* //         </>
-                                                        //     ),
-                                                        //     endAdornment: (
-                                                        //         // <IconButton>
-                                                        //         //     {/* <MdOutlineMyLocation color="inherit" size={16} style={{ cursor: 'pointer' }} /> */}
-{/* //         // </IconButton>
-                                                        //     ),
-                                                        // }}
-                                                        helperText={errors.Store_Address?.message}
-                                                        error={Boolean(errors?.Store_Address)} */}
-{/* />
-                                                )}
-                                            />
-                                        )}
-                                    /> */}

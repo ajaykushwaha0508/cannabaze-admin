@@ -1,5 +1,5 @@
 import React from 'react'
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import Cookies from 'universal-cookie';
 import Button from '@mui/material/Button';
 import { styled } from '@mui/material/styles';
@@ -38,7 +38,7 @@ export default function StoreView(){
     const token_data = cookies.get('Token_access')
     const param = useParams()
     const [Apidata, setApidata] = React.useState([]);
-
+const navigate = useNavigate()
     React.useEffect(() => {
        
         axios.get(`https://apiv2.cannabaze.com/AdminPanel/Get-StoresById/${param?.id}` , {
@@ -126,11 +126,11 @@ export default function StoreView(){
                           <label>  Store Description: </label>
                         </div> */}
                        
-                        {/* <div className='col-12 center top' >
-                            <button className='topbutton' autoFocus type='submit' >
-                                Save changes
+                        <div className='col-12 center top' >
+                        <button className='topbutton'  type='button' onClick={()=>{navigate(`/editstore/${Apidata.id}`)}} >
+                                Edit Store
                             </button>
-                        </div> */}
+                        </div>
 
 
                     </div>

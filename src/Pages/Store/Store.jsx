@@ -29,23 +29,28 @@ export default function Store() {
     const token_data = cookies.get('Token_access')
     const [totel, setTotal] = React.useState([])
     const [pageNo, setPageNo] = React.useState(0)
+    const [totaldata, settotaldata] = React.useState(0)
     const Navigate = useNavigate()
     const [renderdata, setrenderdata] = React.useState('')
     const [loader, setloader] = React.useState(true);
     React.useEffect(() => {
-      
-        axios(`https://apiv2.cannabaze.com/AdminPanel/Get-Stores/?limit=${totel.length === 0 ? 60 : 30}&offset=${totel.length ===0 ? 0 : totel.length}`, {
-            headers: {
-                'Authorization': `Bearer ${token_data}`
-            }
-        }).then(response => {
-            setTotal([  ...totel ,  ...response.data])
-            setloader(false)
-        }).catch((error)=>{
-            setloader(false)
-        })
+        setloader(true)
+        if((pageNo===0 && totel.length===0) || ((pageNo*30+30)===totel.length)){
+            axios(`https://apiv2.cannabaze.com/AdminPanel/Get-Stores/?limit=${totel.length === 0 ? 60 : 30}&offset=${totel.length ===0 ? 0 :pageNo*30}`, {
+                headers: {
+                    'Authorization': `Bearer ${token_data}`
+                }
+            }).then(response => {
+                setTotal([  ...totel ,  ...response.data.stores])
+                settotaldata(response.data.count)
+                setloader(false)
+            }).catch((error)=>{
+                setloader(false)
+            })
+        }else{
+          setloader(false)
+        }
     }, [token_data, state,pageNo ])
-  
     React.useEffect(() => {
         if(Boolean(searchtext.length !==0 )){
               const getData = setTimeout(() => {
@@ -142,7 +147,6 @@ export default function Store() {
         }
     };
     const columns = [
-
         { field: 'Store_Name', headerName: 'Name', editable: false, minWidth: 60, flex: 1, sortable: false, headerClassName: 'super-app-theme--header' },
         { field: 'Store_Type', headerName: 'Store Type', editable: false, minWidth: 60, flex: 1, sortable: false, headerClassName: 'super-app-theme--header' },
         { field: 'Stores_MobileNo', headerName: 'MobileNo', editable: false, minWidth: 60, flex: 1, sortable: false, headerClassName: 'super-app-theme--header' },
@@ -202,12 +206,12 @@ export default function Store() {
                                 outline: "#e0e0e0"
                             }
                         }} >
-                            {state.Roles.EditStore &&  <Link to={`/editstore/${params.row.id}`}> <FaEdit size={22} color='#31B655' /></Link>}
+                            {state.Roles.EditStore &&  <Link to={`/editstore/${params.row.id}`}>   <Tooltip title="Edit"> <FaEdit size={22} color='#31B655' /></Tooltip></Link>}
                             {state.Roles.DeleteStore &&  <span color='success' onClick={()=>{handleClickOpen(params.row.id)}}>
-                                <RiDeleteBin6Line size={22} color='#31B655'/>
+                            <Tooltip title="Delete"> <RiDeleteBin6Line size={22} color='#31B655'/></Tooltip>
                             </span>}
                                 {   state.Roles.ViewStore &&  <span>
-                                    <Link to={`/storeview/${params.row.id}`}>  <MdPreview size={22} color='#31B655'/></Link>
+                                    <Link to={`/storeview/${params.row.id}`}> <Tooltip title="View"> <MdPreview size={22} color='#31B655'/></Tooltip></Link>
                                     </span>
                                 }
                         </Box>
@@ -249,7 +253,7 @@ export default function Store() {
         <SectionCard>
             <div className='row'>
                 <div className='col-12  mb-3 d-flex justify-content-between'>
-                    <h2>  <SlSocialDropbox color='#31B655' size={25} /> Store  <span className='total_count'>{`(${totel?.length})`}</span> </h2>
+                    <h2>  <SlSocialDropbox color='#31B655' size={25} /> Store  <span className='total_count'>{`(${totaldata})`}</span> </h2>
                     <span className=' searchbarcontainer border rounded'>
                       <Searchbar color={"#fff"} searchtext={searchtext} setSearchtext={setSearchtext}></Searchbar>
                         {  renderdata.length !== 0 &&  <div className='searchList'>
@@ -293,6 +297,7 @@ export default function Store() {
                                         onPageChange={(newPage) => setPageNo(newPage)}
                                         rowsPerPageOptions={[30]}
                                         // pagination
+                                        rowCount={totaldata}
                                         className={classes.DataTableStyle}
                                         disableSelectionOnClick
                                     // slots={{ toolbar: QuickSearchToolbar }}
@@ -306,10 +311,10 @@ export default function Store() {
             </div>
            
         </SectionCard>
-        {/* {
+        {
             loader && <div className="loader_container">  <span className="newloader shine"><img src='/image/icon.png' alt='cannabaze logo' title='cannabaze logo' /></span>
             </div>
-        } */}
+        }
         </>
     );
 }

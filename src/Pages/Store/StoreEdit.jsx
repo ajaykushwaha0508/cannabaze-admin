@@ -185,6 +185,7 @@ const  StoreEdit   = (props)=> {
            
             dispatch({ type: 'api', api: true })
             enqueueSnackbar('Edit Sub-Category  success !', { variant: 'success' });
+            navigator('/Store')
         })
     };
     async function handleAddress(e, value) {
@@ -272,13 +273,14 @@ const  StoreEdit   = (props)=> {
             ...Store, "Stores_MobileNo": e
         });
     }
+    
     return (
         <div>
             <div className='container-fluid '>
                 <div className={'editStore_container'}>
                     <form onSubmit={handleSubmit(Submit)}>
-                        <div className='row login_form_feild'>
-                            <div className='Add_Category center' style={{ marginTop: "2%" }}><h2> Edit Store  </h2>  </div>
+                        <div className='row'>
+                           <h2> Edit Store  </h2> 
                             <div className='col-sm-6 lg_ip_feild'>
                                 <label> Store Name: </label>
                                 <TextField type="text" placeholder='Store Name' id="outlined-basic" variant="outlined" name='Store_Name' value={Store.Store_Name} style={{ minWidth: 190, fontSize: 15 }}
@@ -314,7 +316,7 @@ const  StoreEdit   = (props)=> {
                                     })}
                                     helperText={errors.Store_Name?.message}
                                     error={Boolean(errors?.Store_Name)}
- className={classes.textFieldFocusBorderColor}
+                                  className={classes.textFieldFocusBorderColor}
                                 />
                             </div>
                             <div className='col-sm-6 lg_ip_feild'>
@@ -360,7 +362,7 @@ const  StoreEdit   = (props)=> {
                                 <label> State Name:</label>
                                 <TextField
                                     name='state'
-                                    value={Store.state}
+                                    value={Store.state || ""}
                                     disabled
                                     size='small'
                                     inputProps={{ 'aria-label': 'Without label' }}
@@ -431,7 +433,6 @@ const  StoreEdit   = (props)=> {
                                 </TextField>
 
                             </div>
-
                             <div className='col-sm-6 lg_ip_feild'>
                                 <label> Store Type:  </label>
                                 <Select
@@ -476,7 +477,7 @@ const  StoreEdit   = (props)=> {
                             <div className='col-sm-6 lg_ip_feild'>
                                 <label> LicenceNo: </label>
                                 <TextField type="text" placeholder='Add LicenceNo' id="outlined-basic" variant="outlined" name='LicenceNo'
-                                    value={Store.LicenceNo} style={{ minWidth: 190, fontSize: 15 }}
+                                    value={Store?.LicenceNo === undefined ? "": Store?.LicenceNo} style={{ minWidth: 190, fontSize: 15 }}
                                     sx={{
                                         width: '100%',
                                         '& .MuiOutlinedInput-root': {
@@ -720,9 +721,10 @@ const  StoreEdit   = (props)=> {
                                     /></div>
 
                             </div>
+                            <div className='col-12 lg_ip_feild'>
                             <Select
                             
-                                value={Store.created_by || ''}
+                                value={[Store.created_by ] || ''}
                                 onChange={(e) => {
                                     handleChange(e);
                                 }}
@@ -766,6 +768,7 @@ const  StoreEdit   = (props)=> {
                                     })
                                 }
                             </Select>
+                            </div>
                             <div className='col-12 center top' >
                                 <button className='topbutton' autoFocus type='submit' >
                                     Save changes

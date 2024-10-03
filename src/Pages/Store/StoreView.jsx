@@ -122,11 +122,34 @@ const navigate = useNavigate()
                                 </div>
 
                         </div>
-                        {/* <div>
-                          <label>  Store Description: </label>
-                        </div> */}
+                        <div className='col-sm-6 col-12 lg_ip_feild'>
+
+<label> Licence Expiration:</label>
+<h2>{Apidata?.Expiration || "No Date Available "}</h2>
+
+</div>
+<div className='col-sm-6 col-12 lg_ip_feild'>
+
+<label> Licence Type:</label>
+<h2>{Apidata?.License_Type}</h2>
+
+</div>
+                        <div className='col-12 lg_ip_feild'>
+
+                                    <label> Licence Image:</label>
+                                    <div className=''>
+                                    
+                                                <>
+                                                    <img src={`https://selnew.s3.amazonaws.com/${Apidata.Licence_Doc}`} alt="No Image" style={{ width: "120px", height: "110px" }} />
+                                                    
+                                                </>
+                                        
+                                    </div>
+
+                         </div>
                        
-                        <div className='col-12 center top' >
+                       
+                                                    <div className='col-12 center top' >
                         <button className='topbutton'  type='button' onClick={()=>{navigate(`/editstore/${Apidata.id}`)}} >
                                 Edit Store
                             </button>

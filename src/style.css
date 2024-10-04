@@ -184,6 +184,12 @@
   box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
   border-radius: 8px;
 }
+@media only screen and (max-width: 600px) {
+  .editStore_container {
+    width: 100%;
+    padding: 15px;
+  }
+}
 
 .image_circle_tsp {
   width: 40px;

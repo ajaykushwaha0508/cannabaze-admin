@@ -9,7 +9,6 @@ import { SlSocialDropbox } from "react-icons/sl";
 import { MdPreview } from 'react-icons/md';
 import Cookies from 'universal-cookie';
 import { RiDeleteBin6Line } from "react-icons/ri";
-import { GridToolbarQuickFilter } from '@mui/x-data-grid';
 import { AiFillEye, AiOutlineEyeInvisible } from 'react-icons/ai';
 import Createcontext from '../../Hooks/Context/Context';
 import { useSnackbar } from 'notistack';
@@ -82,14 +81,21 @@ export default function Store() {
                    confirmButtonText: "Yes, delete it!"
                }).then((result) => {
                    if (result.isConfirmed) {  
-                       axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-Stores/${id}` ,{
-   
-                         headers: {
-                             'Authorization': `Bearer ${token_data}`
-                         }
-                     }).then((res)=>{
-
-
+                    const config = {
+                        headers: { Authorization: `Bearer ${token_data}` }
+                    };        
+                    const formdata = new FormData();
+                    formdata.append('deleted', true);
+                       axios.post(`https://apiv2.cannabaze.com/AdminPanel/update-Stores/${id}` ,
+                        formdata,
+                        config,
+                     ).then((res)=>{
+                    if(res.data.status === "success"){
+                        const removeItemById = (id) => {
+                         setTotal(prevTotal => prevTotal.filter(item => item.id !== id));
+                       };
+                       removeItemById(id);
+                    }
                      }).catch((error)=>{
                          Swal.fire({
                              icon: "error",
@@ -104,30 +110,10 @@ export default function Store() {
                    }
                });
      };
-    const hoursData = [
-        { day: "Monday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-        { day: "Tuesday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-        { day: "Wednesday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-        { day: "Thursday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-        { day: "Friday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-        { day: "Saturday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
-        { day: "Sunday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false }
-    ];
     const Submit = (params) => {
         if (state.Roles.EditStore) {
             const formdata = new FormData();
-            formdata.append('Store_Name', params.row.Store_Name);
-            formdata.append('Store_Type', params.row.Store_Type);
-            formdata.append('LicenceNo', params.row.LicenceNo);
-            formdata.append('Store_Address', params.row.Store_Address);
-            formdata.append('Stores_Website', params.row.Stores_Website);
-            formdata.append('Stores_MobileNo', params.row.Stores_MobileNo);
             formdata.append('Status', params.row.Status === "Active" ? "Hide" : "Active");
-            formdata.append('city_id', params.row.city_id)
-            formdata.append('Hours', JSON.stringify(hoursData));
-
-
-
             const cookies = new Cookies();
             const token_data = cookies.get('Token_access')
 
@@ -139,8 +125,24 @@ export default function Store() {
             axios.post(
                 `https://apiv2.cannabaze.com/AdminPanel/update-Stores/${params.row.id}`,
                 formdata,
-                config
-            ).then(() => {
+                config,
+                setloader(true)
+            ).then((data) => {
+                const updateItemById = (id, updatedData) => {
+                    setTotal(prevTotal => 
+                      prevTotal.map(item => 
+                        item.id === id ? { ...item, ...updatedData } : item
+                      )
+                    );
+                  };
+                  const updatedData = {
+                    Status: data.data.data.Status,
+                    Store_Name: data.data.data.Store_Name,
+                    Store_Type:  data.data.data.Store_Type,
+                    Stores_MobileNo: data.data.data.Stores_MobileNo
+                  };
+                updateItemById(data.data.data.id, updatedData);
+                setloader(false)
                 dispatch({ type: 'api', api: true })
                 enqueueSnackbar('Edit Store Status  success !', { variant: 'success' });
             })
@@ -221,7 +223,8 @@ export default function Store() {
             }
         },
 
-    ];
+    ]
+
     const row=totel
     const CustomFontTheme = createTheme({
         typography: {
@@ -239,14 +242,15 @@ export default function Store() {
             }
         }
     });
+
     useEffect(() => {
-      
         window.scroll({
             top: 0,
             left: 0,
             behavior: "smooth",
         });
     }, [])
+
 
     return (
         <>
@@ -300,7 +304,6 @@ export default function Store() {
                                         rowCount={totaldata}
                                         className={classes.DataTableStyle}
                                         disableSelectionOnClick
-                                    // slots={{ toolbar: QuickSearchToolbar }}
                                     />
                                 </div>
                             </ThemeProvider>

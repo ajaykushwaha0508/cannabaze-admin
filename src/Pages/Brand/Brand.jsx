@@ -24,7 +24,7 @@ export default function Brand() {
     const classes = useStyles()
     React.useEffect(() => {
         setloader(true)
-        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Brand/", {
+        axios("https://api.cannabaze.com/AdminPanel/Get-Brand/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -55,7 +55,7 @@ export default function Brand() {
             headers: { Authorization: `Bearer ${token_data}` }
         };
         axios.post(
-            `https://apiv2.cannabaze.com/AdminPanel/update-Brand/${params.row.id}`,
+            `https://api.cannabaze.com/AdminPanel/update-Brand/${params.row.id}`,
             formdata,
             config
         ).then(() => {

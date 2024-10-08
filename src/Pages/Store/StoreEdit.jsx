@@ -69,7 +69,7 @@ const  StoreEdit   = (props)=> {
     ];
     React.useEffect( () => {
         fetchVendorList();
-        axios.get(`https://apiv2.cannabaze.com/AdminPanel/Get-StoresById/${param?.id}` , {
+        axios.get(`https://api.cannabaze.com/AdminPanel/Get-StoresById/${param?.id}` , {
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }
@@ -103,7 +103,7 @@ const  StoreEdit   = (props)=> {
             const cookies = new Cookies();
             const tokenData = cookies.get('Token_access');
 
-            const response = await axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-AllVendorListApi/', {
+            const response = await axios.get('https://api.cannabaze.com/AdminPanel/Get-AllVendorListApi/', {
                 headers: {
                     'Authorization': `Bearer ${tokenData}`
                 }
@@ -182,7 +182,7 @@ const  StoreEdit   = (props)=> {
 
 
         axios.post(
-            `https://apiv2.cannabaze.com/AdminPanel/update-Stores/${Apidata.id}`,
+            `https://api.cannabaze.com/AdminPanel/update-Stores/${Apidata.id}`,
             formdata,
             config
         ).then(() => {

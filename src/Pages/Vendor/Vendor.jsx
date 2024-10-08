@@ -274,7 +274,7 @@ const Vendor = () => {
   useEffect(() => {
     axios
       .post(
-        `https://apiv2.cannabaze.com/AdminPanel/TopSaleProductVendor/`,
+        `https://api.cannabaze.com/AdminPanel/TopSaleProductVendor/`,
         { ...Data, Storeid: selectedstore },
         {
           headers: {
@@ -289,9 +289,8 @@ const Vendor = () => {
 
   useEffect(() => {
     if (detailstype) {
-      axios
-        .post(
-          `https://apiv2.cannabaze.com/AdminPanel/ProductDetailsVendor/`,
+      axios.post(
+          `https://api.cannabaze.com/AdminPanel/ProductDetailsVendor/`,
           { Storeid: selectedstore },
           {
             headers: {
@@ -305,7 +304,7 @@ const Vendor = () => {
     } else {
       axios
         .post(
-          `https://apiv2.cannabaze.com/AdminPanel/OrderByStoreId/`,
+          `https://api.cannabaze.com/AdminPanel/OrderByStoreId/`,
           { ...Data, Storeid: selectedstore },
 
           {
@@ -323,7 +322,7 @@ const Vendor = () => {
   useEffect(() => {
     axios
       .get(
-        `https://apiv2.cannabaze.com/AdminPanel/AllStoresVendor/${location.state.id}`,
+        `https://api.cannabaze.com/AdminPanel/AllStoresVendor/${location.state.id}`,
         {
           headers: {
             Authorization: `Bearer ${token_data}`,
@@ -340,19 +339,7 @@ const Vendor = () => {
 
   useEffect(()=>{
     if(Boolean(isdelete)){
-      // const id = data.id
-      // axios.delete(`https://apiv2.cannabaze.com/AdminPanel/DeleteProductById/${id}`, {
-
-      //     headers: {
-      //         'Authorization': `Bearer ${token_data}`
-      //     }
-      // }).then(response => {
-      //  setOpen(false);
-      //  dispatch({type:'api',api: true})
-      //  enqueueSnackbar(' Tax Delete success !', { variant: 'success' });
-      // })
-  
-      axios.delete(`https://apiv2.cannabaze.com/AdminPanel/DeleteProductById/${deleteid}`, {
+      axios.delete(`https://api.cannabaze.com/AdminPanel/DeleteProductById/${deleteid}`, {
 
           headers: {
               'Authorization': `Bearer ${token_data}`

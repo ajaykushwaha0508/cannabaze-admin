@@ -105,7 +105,7 @@ const Webcontent = () => {
     }, [])
     React.useEffect(() => {
         setloader(true)
-        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Webpagedescription/", {
+        axios("https://api.cannabaze.com/AdminPanel/Get-Webpagedescription/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -118,12 +118,10 @@ const Webcontent = () => {
             setloader(false)
         ])
     }, [token_data])
-
     async function Delete(id) {
        
        
-        axios.delete(`https://apiv2.cannabaze.com/AdminPanel/Delete-Webpagedescription/${id}`, {
-
+        axios.delete(`https://api.cannabaze.com/AdminPanel/Delete-Webpagedescription/${id}`, {
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }
@@ -132,7 +130,7 @@ const Webcontent = () => {
            setsisDelete(false)
            setsucsesopen(true)
             if (response.status === 200) {
-                axios("https://apiv2.cannabaze.com/AdminPanel/Get-Webpagedescription/", {
+                axios("https://api.cannabaze.com/AdminPanel/Get-Webpagedescription/", {
                     headers: {
                         'Authorization': `Bearer ${token_data}`
                     }
@@ -143,13 +141,11 @@ const Webcontent = () => {
             }
         })
     }
-
     return (
         <div>
             <SectionCard>
                 <div className='row'>
                     <div className='col-12  mb-3 d-flex justify-content-between'>
-
                         <button className='topbutton' onClick={() => { Navigate("/AddWebContent") }}> Add Web Content</button>
                     </div>
                     <Box className={classes.DataTableBoxStyle} >

@@ -82,7 +82,7 @@ export default function NetWegihtPopUp() {
            "Status":Status
            }
         Axios.post( 
-          'https://apiv2.cannabaze.com/AdminPanel/Add-NetWeight/',
+          'https://api.cannabaze.com/AdminPanel/Add-NetWeight/',
           data,
           config
         ).then(()=>{

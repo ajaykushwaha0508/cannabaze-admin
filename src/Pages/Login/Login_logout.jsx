@@ -73,7 +73,7 @@ export default function Login_logout() {
   
     const onSubmit = (data) => {
         setLoading(true);
-        axios.post("https://apiv2.cannabaze.com/AdminPanel/Login/", {
+        axios.post("https://api.cannabaze.com/AdminPanel/Login/", {
             email: inputs.Email,
             username: inputs.username,
             password: inputs.password
@@ -112,7 +112,7 @@ export default function Login_logout() {
     const onOtpSubmit= (data)=>{
       
       setOpen(false);
-      axios.post("https://apiv2.cannabaze.com/AdminPanel/VerifyOtp/", { email: data.Email, OTP: data.otp }).then((response) => {
+      axios.post("https://api.cannabaze.com/AdminPanel/VerifyOtp/", { email: data.Email, OTP: data.otp }).then((response) => {
           if (response.data.data === "invalid Otp") {
               setOpen(true);
               Setinvalid(true)

@@ -19,7 +19,7 @@ const TopLocation = () => {
     const [locationgrapglabel, setlocationgrapglabel]= React.useState([])
     
     useEffect(()=>{
-      axios.post('https://apiv2.cannabaze.com/AdminPanel/PopularLocationGraphPage/',
+      axios.post('https://api.cannabaze.com/AdminPanel/PopularLocationGraphPage/',
       {"SelectTime":"Year","StartDate":"2024-01-07","EndDate":"2024-02-06","LastStartDate":"2023-02-07","EndStartDate":"2024-01-07"},
       {
         headers: {

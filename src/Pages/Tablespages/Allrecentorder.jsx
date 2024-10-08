@@ -26,7 +26,7 @@ const Allrecentorder = () => {
         }
         useEffect(() => {
           setloader(true)
-          Axios.get('https://apiv2.cannabaze.com/AdminPanel/AllRecentOrder/', {
+          Axios.get('https://api.cannabaze.com/AdminPanel/AllRecentOrder/', {
             headers: {
               'Authorization': `Bearer ${token_data}`
             }

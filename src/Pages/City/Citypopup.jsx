@@ -67,7 +67,7 @@ export default function CityPopUp() {
     };
 
     React.useEffect(() => {
-        axios("https://apiv2.cannabaze.com/AdminPanel/Get-States", {
+        axios("https://api.cannabaze.com/AdminPanel/Get-States", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -93,7 +93,7 @@ export default function CityPopUp() {
             "States_id": State
         }
         Axios.post(
-            'https://apiv2.cannabaze.com/AdminPanel/Add-Cities/',
+            'https://api.cannabaze.com/AdminPanel/Add-Cities/',
             data,
             config
         ).then(() => {

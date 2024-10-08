@@ -9,7 +9,7 @@ const cookies = new Cookies();
 const token_data = cookies.get("Token_access");
     useEffect(()=>{
         setloader(true)
-        axios.get(`https://apiv2.cannabaze.com/AdminPanel/Get-Subscribe/`,{
+        axios.get(`https://api.cannabaze.com/AdminPanel/Get-Subscribe/`,{
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }

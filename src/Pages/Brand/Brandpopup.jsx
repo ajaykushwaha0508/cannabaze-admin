@@ -122,7 +122,7 @@ export default function Brandpopup() {
             headers: { Authorization: `Bearer ${token_data}` }
         };
         Axios.post(
-            'https://apiv2.cannabaze.com/AdminPanel/Add-Brand/',
+            'https://api.cannabaze.com/AdminPanel/Add-Brand/',
             formdata,
             config
         ).then(() => {

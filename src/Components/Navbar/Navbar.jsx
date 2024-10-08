@@ -68,7 +68,7 @@ function Navbar({ sidebaropen, setsidebaropen }) {
     });
   }
   React.useEffect(()=>{
-    axios.get(`https://apiv2.cannabaze.com/AdminPanel/UserProfileAdminSideBar/`,{
+    axios.get(`https://api.cannabaze.com/AdminPanel/UserProfileAdminSideBar/`,{
       headers: {
         'Authorization': `Bearer ${token_data}`
       }

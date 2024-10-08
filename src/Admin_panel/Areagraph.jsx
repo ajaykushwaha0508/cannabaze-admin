@@ -264,7 +264,7 @@ const Areagraph = ({ title, id }) => {
     if (title === "Total User") {
       axios
         .post(
-          "https://apiv2.cannabaze.com/AdminPanel/TotalUserGraph/",
+          "https://api.cannabaze.com/AdminPanel/TotalUserGraph/",
           {
             SelectTime: timeintervalchart,
             StartDate:
@@ -339,7 +339,7 @@ const Areagraph = ({ title, id }) => {
     }
     else if (title === "Sales Performance") {
         axios.post(
-          "https://apiv2.cannabaze.com/AdminPanel/SalesPerformanceVendorGraph/",
+          "https://api.cannabaze.com/AdminPanel/SalesPerformanceVendorGraph/",
           {
             SelectTime: timeintervalchart,
             store: id,

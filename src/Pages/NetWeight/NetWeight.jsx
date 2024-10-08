@@ -40,7 +40,7 @@ export default function State() {
     const token_data = cookies.get('Token_access')
     const [totel, setTotal] = React.useState([])
     React.useEffect(() => {
-        axios("https://apiv2.cannabaze.com/AdminPanel/Get-NetWeight/", {
+        axios("https://api.cannabaze.com/AdminPanel/Get-NetWeight/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -67,7 +67,7 @@ export default function State() {
             "Status": params.row.Status ==="Active"  ? "Hide" : "Active"
         }
         axios.post(
-            `https://apiv2.cannabaze.com/AdminPanel/update-NetWeight/${params.row.id}`,
+            `https://api.cannabaze.com/AdminPanel/update-NetWeight/${params.row.id}`,
             data,
             config
         ).then(() => {

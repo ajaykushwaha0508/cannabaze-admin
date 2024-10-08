@@ -32,7 +32,7 @@ const UserProfile = () => {
     const [pageSize, setPageSize] = React.useState(10)
       useEffect(() => {
       
-        Axios.get(`https://apiv2.cannabaze.com/AdminPanel/UserOrderandReview/${param.id}`, 
+        Axios.get(`https://api.cannabaze.com/AdminPanel/UserOrderandReview/${param.id}`, 
         {
           headers: {
             'Authorization': `Bearer ${token_data}`
@@ -48,7 +48,7 @@ const UserProfile = () => {
 
       useEffect(() => {
         !typecounter ?
-            Axios.get(`https://apiv2.cannabaze.com/AdminPanel/OrderbyUser/${param.id}`, 
+            Axios.get(`https://api.cannabaze.com/AdminPanel/OrderbyUser/${param.id}`, 
             {
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -57,7 +57,7 @@ const UserProfile = () => {
                 setorderdata(res.data)
             })
             :
-            Axios.get(`https://apiv2.cannabaze.com/AdminPanel/ReviewbyUser/${param.id}`, 
+            Axios.get(`https://api.cannabaze.com/AdminPanel/ReviewbyUser/${param.id}`, 
             {
                 headers: {
                     'Authorization': `Bearer ${token_data}`

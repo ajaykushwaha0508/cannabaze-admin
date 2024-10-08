@@ -42,7 +42,7 @@ export default function Tax() {
     const [totel, setTotal] = React.useState([])
     const [pageSize, setPageSize] = React.useState(5)
     React.useEffect(() => {
-        axios("https://apiv2.cannabaze.com/AdminPanel/Get-Tax/", {
+        axios("https://api.cannabaze.com/AdminPanel/Get-Tax/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -70,7 +70,7 @@ export default function Tax() {
             "Status": params.row.Status === "Active" ? "Hide" : "Active"
         }
         axios.post(
-            `https://apiv2.cannabaze.com/AdminPanel/update-Tax/${params.row.id}`,
+            `https://api.cannabaze.com/AdminPanel/update-Tax/${params.row.id}`,
             data,
             config
         ).then(() => {

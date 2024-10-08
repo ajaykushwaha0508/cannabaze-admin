@@ -22,13 +22,13 @@ const Allstall = () => {
     const [pageSize, setPageSize] = React.useState(10);
     useEffect(()=>{
       if(isdelete){
-          axios.delete(`https://apiv2.cannabaze.com/AdminPanel/Delete-User/${reviewid}`, {
+          axios.delete(`https://api.cannabaze.com/AdminPanel/Delete-User/${reviewid}`, {
           headers: {
               'Authorization': `Bearer ${token_data}`
           }
           }).then(response => {
             setsisDelete(false)
-            axios.get('https://apiv2.cannabaze.com/AdminPanel/AllStaff/',{
+            axios.get('https://api.cannabaze.com/AdminPanel/AllStaff/',{
               headers: {
                 Authorization: `Bearer ${token_data}`,
               },
@@ -128,7 +128,7 @@ const Allstall = () => {
     ];
     React.useEffect(()=>{
       setloader(true)
-      axios.get('https://apiv2.cannabaze.com/AdminPanel/AllStaff/',{
+      axios.get('https://api.cannabaze.com/AdminPanel/AllStaff/',{
             headers: {
               Authorization: `Bearer ${token_data}`,
             },

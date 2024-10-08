@@ -33,7 +33,7 @@ export default function DeleteNews(props) {
   const Delete = () => {
 
     const id = props.data.id
-       axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-News/${id}`, {
+       axios.delete(`https://api.cannabaze.com/AdminPanel/delete-News/${id}`, {
 
            headers: {
                'Authorization': `Bearer ${token_data}`

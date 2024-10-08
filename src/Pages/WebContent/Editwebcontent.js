@@ -83,7 +83,7 @@ const WebContent = () => {
         if (Content !== "") {
             setLoading(true)
             axios.post(
-                `https://apiv2.cannabaze.com/AdminPanel/Update-Webpagedescription/${location.state.id}`,
+                `https://api.cannabaze.com/AdminPanel/Update-Webpagedescription/${location.state.id}`,
                 combinedData,
                 config
             ).then(() => {

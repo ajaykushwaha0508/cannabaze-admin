@@ -36,7 +36,7 @@ export default function StoreDelete (props) {
             }).then((result) => {
                 if (result.isConfirmed) {
                    const id = props.data.id     
-                    axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-Stores/${id}` ,{
+                    axios.delete(`https://api.cannabaze.com/AdminPanel/delete-Stores/${id}` ,{
 
                       headers: {
                           'Authorization': `Bearer ${token_data}`
@@ -62,7 +62,7 @@ export default function StoreDelete (props) {
   // };
 
   //  const Delete = () => {
-  //      axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-Stores/${id}`, {
+  //      axios.delete(`https://api.cannabaze.com/AdminPanel/delete-Stores/${id}`, {
 
   //          headers: {
   //              'Authorization': `Bearer ${token_data}`

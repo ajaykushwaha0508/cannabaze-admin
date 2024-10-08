@@ -98,7 +98,7 @@ export default function Categorypopup() {
 
         Setloadingbtn(true)
         Axios.post(
-            'https://apiv2.cannabaze.com/AdminPanel/Add-Category/',
+            'https://api.cannabaze.com/AdminPanel/Add-Category/',
             formdata,
             config
         ).then(() => {

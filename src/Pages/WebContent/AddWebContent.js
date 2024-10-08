@@ -119,7 +119,7 @@ const WebContent = () => {
        if( Content !== "") {
         setLoading(true)
         axios.post(
-            `https://apiv2.cannabaze.com/AdminPanel/Add-Webpagedescription/`,
+            `https://api.cannabaze.com/AdminPanel/Add-Webpagedescription/`,
             combinedData,
             config
         ).then(() => {

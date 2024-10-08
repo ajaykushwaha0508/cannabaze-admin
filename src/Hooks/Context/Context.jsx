@@ -23,7 +23,7 @@ function Context(props) {
  
  useEffect(()=>{
 
-  Axios.get(`https://apiv2.cannabaze.com/AdminPanel/RolesAfterLogin/`,{
+  Axios.get(`https://api.cannabaze.com/AdminPanel/RolesAfterLogin/`,{
     headers: {
       'Authorization': `Bearer ${token_data}`
   }

@@ -36,210 +36,203 @@ const Promotionallist = ({Setloader}) => {
     };
     const [datatable, Setdatatable] = React.useState([])
     const [editdata, Seteditdata] = React.useState([])
-        React.useEffect(() => {
+    React.useEffect(() => {
 
-         
-            axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
-               let a = response.data.map((item,index)=>{return{...item , sno:index+1}})
-                Setdatatable(a);
+        
+        axios.get('https://api.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
+            let a = response.data.map((item,index)=>{return{...item , sno:index+1}})
+            Setdatatable(a);
+        });
+    }, []);
+    function handelstatus( data){
+        let sts = data.status === "Active"? "Hide":"Active"
+        Setloader(true)
+        axios.post(`https://api.cannabaze.com/AdminPanel/update-PromotionalBanners/${data.id}` ,{
+            "status" : sts
+        } ,config).then((res)=>{
+            axios.get('https://api.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
+            Setdatatable(response.data);
+            Setloader(false)
+        });
+        }).catch((error)=>{
+            Setloader(false)
+            console.trace(error)
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Something went wrong!",
+            
             });
-        }, []);
-        function handelstatus( data){
-            let sts = data.status === "Active"? "Hide":"Active"
-            Setloader(true)
-            axios.post(`https://apiv2.cannabaze.com/AdminPanel/update-PromotionalBanners/${data.id}` ,{
-                "status" : sts
-            } ,config).then((res)=>{
-                axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
-                Setdatatable(response.data);
-                Setloader(false)
-            });
-            }).catch((error)=>{
-                Setloader(false)
-                console.trace(error)
-                Swal.fire({
-                  icon: "error",
-                  title: "Oops...",
-                  text: "Something went wrong!",
-                
-                });
-            })
-        }
-        function editdat(data){
-            Seteditdata(data)
-            setOpenupdate(true)
-        }
-
-
-        const columns= [
-            { field: 'sno', headerName: 'S No.', width: 90  },
-            {
-            field: 'Title',
-            headerName: 'Title',
-            minWidth: 80,
-            editable: false,sortable:false,
-            flex: 1,
-            },
-            {
-            field: 'Country',
-            headerName: 'Country',sortable:false,
-            minWidth: 80,
-            editable: false,
-            flex: 1,
-            },
-            {
-            field: 'State',
-            headerName: 'State',sortable:false,
-            type: 'number',
-            minWidth: 80,
-            editable: false,
-            flex: 1,
-            headerAlign: 'left',
-            align: 'left',
-            },
-            {
-                field: 'Banner',
-                headerName: 'Destop Banner',
-                flex: 1,
-                sortable: false,
-                minWidth: 200,
-                renderCell: (params) => {
-                    const onClick = (e) => {
-                        e.stopPropagation(); 
-                    }            
-                    return (
-                       
-                        <span>
-                             <img src={params.row.Banner} alt="" style={{ width: "180px", height: "80px", borderRadius: "1px" }} />                                     
-                        </span>
-                         
-                    )
-                }
-            },
-            {
-                    field: 'mobile',
-                    headerName: 'Mobile Banner',
-                    flex: 1,
-                    sortable: false,
-                    minWidth: 150,
-                    renderCell: (params) => {
-                        const onClick = (e) => {
-                            e.stopPropagation(); 
-                        }            
-                        return (
-                           <span>
-                             <img src={params.row.mobile} alt="" style={{ width: "140px", height: "80px", borderRadius: "1px" }} />                                     
-                           </span>
-                        )
-                    }
-            },
-            {
-            field: 'Status',
-            headerName: 'Status',
+        })
+    }
+    function editdat(data){
+        Seteditdata(data)
+        setOpenupdate(true)
+    }
+    const columns= [
+        { field: 'sno', headerName: 'S No.', width: 90  },
+        {
+        field: 'Title',
+        headerName: 'Title',
+        minWidth: 80,
+        editable: false,sortable:false,
+        flex: 1,
+        },
+        {
+        field: 'Country',
+        headerName: 'Country',sortable:false,
+        minWidth: 80,
+        editable: false,
+        flex: 1,
+        },
+        {
+        field: 'State',
+        headerName: 'State',sortable:false,
+        type: 'number',
+        minWidth: 80,
+        editable: false,
+        flex: 1,
+        headerAlign: 'left',
+        align: 'left',
+        },
+        {
+            field: 'Banner',
+            headerName: 'Destop Banner',
             flex: 1,
             sortable: false,
-            minWidth: 80,
-            headerAlign: 'center',
-            align: 'center',
+            minWidth: 200,
             renderCell: (params) => {
                 const onClick = (e) => {
                     e.stopPropagation(); 
                 }            
                 return (
-                    <span className="cursor-pointer" onClick={()=>{handelstatus(params.row)}}>
                     
-                    {params.row.status === "Active" ? <IoEyeSharp  size={25} color="#31B655" className="cursor-pointer"/> : <FaEyeSlash className="cursor-pointer"  size={25} color="#31B655"/>}
+                    <span>
+                            <img src={params.row.Banner} alt="" style={{ width: "180px", height: "80px", borderRadius: "1px" }} />                                     
                     </span>
+                        
                 )
             }
-            },
-            {
-                field: 'edit',
-                headerName: 'Edit',
-                editable: false,
-                sortable: false,
-                maxWidth: 100,
-                headerAlign: 'center',
-                align: 'center',
+        },
+        {
+                field: 'mobile',
+                headerName: 'Mobile Banner',
                 flex: 1,
+                sortable: false,
+                minWidth: 150,
                 renderCell: (params) => {
                     const onClick = (e) => {
-                        state.Roles.EditBanners    &&  e.stopPropagation(); 
+                        e.stopPropagation(); 
                     }            
                     return (
-                        <>
-                          {   (state.Roles.EditBanners || state.Roles.DeleteBanners  )   &&
-                              <Box
-                              sx={{
-                                  "&.MuiBox-root":{
-                                     display:'flex',
-                                     justifyContent:'center',
-                                     alignItems:'center',
-                                     gap:'10px'
-                                  },
-                                  '& .MuiOutlinedInput-root': {
-                                      '&.Mui-focused fieldset': {
-                                          borderWidth: "1px",
-                                          borderColor: 'black',
-                                      },
-                                  },
-                                  '& . MuiDataGrid-root .MuiDataGrid-cell:focus': {
-                                      outline: "#e0e0e0"
-                                  }
-                              }}
-                          >
-                                {   state.Roles.EditBanners    &&  <FaEdit  color='31B665' onClick={()=>{editdat(params.row)}} size={22}/>   }
-                                {   state.Roles.DeleteBanners    && <RiDeleteBin6Line color='31B665'  onClick={(e)=>{ setdeleteoprn(true) ; setdeleteid(params.row.id)}} size={22}/> }
-                                
-                            
-</Box>
-                            
-                          }
-                        </>
+                        <span>
+                            <img src={params.row.mobile} alt="" style={{ width: "140px", height: "80px", borderRadius: "1px" }} />                                     
+                        </span>
                     )
                 }
-
-            },
-        ];
-        const rows =datatable
-        React.useEffect(() => {
-            const handleClickOutsidePromotionList = (event) => {
-                if (PromotionListRef.current && !PromotionListRef.current.contains(event.target)) {
-                    if (SelectId) {
-                        SetSelectedId((SelectId) => !SelectId)
-                    }
-                }
-            };
-            document.addEventListener('click', handleClickOutsidePromotionList, true);
-            return () => {
-                document.removeEventListener('click', handleClickOutsidePromotionList, true);
-            };
-        }, [SelectId]);
-       
-        const getRowSpacing = React.useCallback((params) => {
-            return {
-              top: params.isFirstVisible ? 0 : 5,
-              bottom: params.isLastVisible ? 0 : 5,
-            };
-          }, []);
-       
-
-       React.useEffect(()=>{
-        if(isdelete){
-            axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-PromotionalBanners/${deleteid}`, config).then((res)=>{
-                setsucsesopen(true)          
-            axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
-                Setdatatable(response.data);
-                Setloader(false)
-            });
-        }).catch((error)=>{
-            setunsucsesopen(true)
-        })
-    
+        },
+        {
+        field: 'Status',
+        headerName: 'Status',
+        flex: 1,
+        sortable: false,
+        minWidth: 80,
+        headerAlign: 'center',
+        align: 'center',
+        renderCell: (params) => {
+            const onClick = (e) => {
+                e.stopPropagation(); 
+            }            
+            return (
+                <span className="cursor-pointer" onClick={()=>{handelstatus(params.row)}}>
+                
+                {params.row.status === "Active" ? <IoEyeSharp  size={25} color="#31B655" className="cursor-pointer"/> : <FaEyeSlash className="cursor-pointer"  size={25} color="#31B655"/>}
+                </span>
+            )
         }
-       },[isdelete])
+        },
+        {
+            field: 'edit',
+            headerName: 'Edit',
+            editable: false,
+            sortable: false,
+            maxWidth: 100,
+            headerAlign: 'center',
+            align: 'center',
+            flex: 1,
+            renderCell: (params) => {
+                const onClick = (e) => {
+                    state.Roles.EditBanners    &&  e.stopPropagation(); 
+                }            
+                return (
+                    <>
+                        {   (state.Roles.EditBanners || state.Roles.DeleteBanners  )   &&
+                            <Box
+                            sx={{
+                                "&.MuiBox-root":{
+                                    display:'flex',
+                                    justifyContent:'center',
+                                    alignItems:'center',
+                                    gap:'10px'
+                                },
+                                '& .MuiOutlinedInput-root': {
+                                    '&.Mui-focused fieldset': {
+                                        borderWidth: "1px",
+                                        borderColor: 'black',
+                                    },
+                                },
+                                '& . MuiDataGrid-root .MuiDataGrid-cell:focus': {
+                                    outline: "#e0e0e0"
+                                }
+                            }}
+                        >
+                            {   state.Roles.EditBanners    &&  <FaEdit  color='31B665' onClick={()=>{editdat(params.row)}} size={22}/>   }
+                            {   state.Roles.DeleteBanners    && <RiDeleteBin6Line color='31B665'  onClick={(e)=>{ setdeleteoprn(true) ; setdeleteid(params.row.id)}} size={22}/> }
+                            
+                        
+</Box>
+                        
+                        }
+                    </>
+                )
+            }
 
-      
+        },
+    ];
+    const rows =datatable
+    React.useEffect(() => {
+        const handleClickOutsidePromotionList = (event) => {
+            if (PromotionListRef.current && !PromotionListRef.current.contains(event.target)) {
+                if (SelectId) {
+                    SetSelectedId((SelectId) => !SelectId)
+                }
+            }
+        };
+        document.addEventListener('click', handleClickOutsidePromotionList, true);
+        return () => {
+            document.removeEventListener('click', handleClickOutsidePromotionList, true);
+        };
+    }, [SelectId]);
+    const getRowSpacing = React.useCallback((params) => {
+        return {
+            top: params.isFirstVisible ? 0 : 5,
+            bottom: params.isLastVisible ? 0 : 5,
+        };
+        }, []);
+    React.useEffect(()=>{
+    if(isdelete){
+        axios.delete(`https://api.cannabaze.com/AdminPanel/delete-PromotionalBanners/${deleteid}`, config).then((res)=>{
+            setsucsesopen(true)          
+        axios.get('https://api.cannabaze.com/AdminPanel/Get-PromotionalBanners/' , config ).then((response) => {
+            Setdatatable(response.data);
+            Setloader(false)
+        });
+    }).catch((error)=>{
+        setunsucsesopen(true)
+    })
+
+    }
+    },[isdelete])
   return (
     <div>
 

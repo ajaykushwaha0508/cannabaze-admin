@@ -98,7 +98,7 @@ const RoleDetailsAndPermission=()=>{
       
      
           
-                Axios.post('https://apiv2.cannabaze.com/AdminPanel/Add-RolesAndPermission/', rolepermision ,{
+                Axios.post('https://api.cannabaze.com/AdminPanel/Add-RolesAndPermission/', rolepermision ,{
                     headers: {
                         'Authorization': `Bearer ${token_data}`
                     }

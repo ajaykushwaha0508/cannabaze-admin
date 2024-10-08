@@ -83,9 +83,8 @@ useEffect(()=>{
             "Status": city.Status
         }
         Axios.post(
-            `https://apiv2.cannabaze.com/AdminPanel/update-Cities/${data.id}`,
-            data,
-            config
+            `https://api.cannabaze.com/AdminPanel/update-Cities/${data.id}`,
+            data, config
         ).then(() => {
             setOpen(false);
             dispatch({ type: 'api', api: true })

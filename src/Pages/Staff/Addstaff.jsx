@@ -50,7 +50,7 @@ const Addusers = () => {
 
   };
   const onSubmit = (data) => {
-    axios.post('https://apiv2.cannabaze.com/AdminPanel/register/',{...data , Roles :multipleroles  ,  is_superuser: false, Status : status , user_type:"Admin"} ).then((res)=>{
+    axios.post('https://api.cannabaze.com/AdminPanel/register/',{...data , Roles :multipleroles  ,  is_superuser: false, Status : status , user_type:"Admin"} ).then((res)=>{
       navigate('/allstaff')
     }).catch((error)=>{
     
@@ -87,7 +87,7 @@ const Addusers = () => {
         try {
 
 
-            const response = await fetch('https://apiv2.cannabaze.com/AdminPanel/Get-RolesAndPermission/', {
+            const response = await fetch('https://api.cannabaze.com/AdminPanel/Get-RolesAndPermission/', {
                 headers: {
                     'Authorization': `Bearer ${token_data}`
                 }
@@ -123,7 +123,7 @@ const Addusers = () => {
     Setduplicate('')
    
     const getData = setTimeout(() => {
-      axios.post(`https://apiv2.cannabaze.com/AdminPanel/UserNameCheck/`,  obj ,{
+      axios.post(`https://api.cannabaze.com/AdminPanel/UserNameCheck/`,  obj ,{
         headers: {
           Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM2NTcwOTQ1LCJpYXQiOjE3MDUwMzQ5NDUsImp0aSI6IjkzMTFlYTFkYTViNjRlOTk4NGY2YjUxN2M2MzI5NGM4IiwidXNlcl9pZCI6MX0.dZlMMBW7B93MWh1xSRklg1c7FRL7tKQttM0J9RjZKq0`,
         },

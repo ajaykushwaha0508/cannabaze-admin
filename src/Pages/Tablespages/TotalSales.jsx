@@ -94,7 +94,7 @@ const TotalSales = () => {
 
     });
     useEffect(()=>{
-        Axios.post('https://apiv2.cannabaze.com/AdminPanel/TotalSalesPage/',
+        Axios.post('https://api.cannabaze.com/AdminPanel/TotalSalesPage/',
         {"SelectTime":"ThisYear","StartDate":"2024-01-01","EndDate":"2024-02-06","LastStartDate":"2023-12-01","EndStartDate":"2023-12-31"},
         {
       headers: {

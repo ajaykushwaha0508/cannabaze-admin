@@ -26,13 +26,13 @@ export default function NewsCategory(props) {
   useEffect(()=>{
     if(isdelete){
      
-        axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-NewsCategory/${categoryid}`, {
+        axios.delete(`https://api.cannabaze.com/AdminPanel/delete-NewsCategory/${categoryid}`, {
         headers: {
             'Authorization': `Bearer ${token_data}`
         }
         }).then(response => {
           setsucsesopen(true)
-          axios("https://apiv2.cannabaze.com/AdminPanel/Get-NewsCategory/", {
+          axios("https://api.cannabaze.com/AdminPanel/Get-NewsCategory/", {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },
@@ -46,7 +46,7 @@ export default function NewsCategory(props) {
   },[isdelete])
   useEffect(() => {
     setloader(true)
-    axios("https://apiv2.cannabaze.com/AdminPanel/Get-NewsCategory/", {
+    axios("https://api.cannabaze.com/AdminPanel/Get-NewsCategory/", {
       headers: {
         Authorization: `Bearer ${token_data}`,
       },

@@ -52,14 +52,12 @@ const Vendorlist = () => {
         if(Boolean(isdelete)){
         
       
-          axios.delete(`https://apiv2.cannabaze.com/AdminPanel/Delete-User/${deleteid}`, {
-    
+          axios.delete(`https://api.cannabaze.com/AdminPanel/Delete-User/${deleteid}`, {
               headers: {
                   'Authorization': `Bearer ${token_data}`
               }
           }).then(response => {
-            axios("https://apiv2.cannabaze.com/AdminPanel/Get-AllVendor/", {
-
+            axios("https://api.cannabaze.com/AdminPanel/Get-AllVendor/", {
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }
@@ -85,7 +83,7 @@ const Vendorlist = () => {
     },[isdelete])
      React.useEffect(() => {
         setloader(true)
-        axios("https://apiv2.cannabaze.com/AdminPanel/Get-AllVendor/", {
+        axios("https://api.cannabaze.com/AdminPanel/Get-AllVendor/", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -245,7 +243,7 @@ const Vendorlist = () => {
         const form = {
             "status": params.formattedValue === "Active" ? "Hide" : "Active"
         }
-        axios.post(`https://apiv2.cannabaze.com/AdminPanel/UpdateProfileForVendor/${params.id}`, form, {
+        axios.post(`https://api.cannabaze.com/AdminPanel/UpdateProfileForVendor/${params.id}`, form, {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`

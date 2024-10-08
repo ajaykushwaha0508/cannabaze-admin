@@ -14,7 +14,7 @@ export default function StoreView(){
     const TodayDate =date.getDate()  + "-" + String((date.getMonth() + 1)).padStart(2, '0') + "-" +date.getFullYear() ;
     React.useEffect(() => {
        
-        axios.get(`https://apiv2.cannabaze.com/AdminPanel/Get-StoresById/${param?.id}` , {
+        axios.get(`https://api.cannabaze.com/AdminPanel/Get-StoresById/${param?.id}` , {
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }

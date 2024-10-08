@@ -83,7 +83,7 @@ export default function Taxpop() {
             "Status": Status
         }
         Axios.post(
-            'https://apiv2.cannabaze.com/AdminPanel/Add-Tax/',
+            'https://api.cannabaze.com/AdminPanel/Add-Tax/',
             data,
             config
         ).then(() => {

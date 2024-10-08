@@ -127,7 +127,7 @@ export default function Storepopup() {
         SetimageError(true)
     };
     React.useEffect(() => {
-        axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-AllVendorListApi/', {
+        axios.get('https://api.cannabaze.com/AdminPanel/Get-AllVendorListApi/', {
             headers: {
                 'Authorization': `Bearer ${token_data}`
             }
@@ -191,7 +191,7 @@ export default function Storepopup() {
             };
          
             axios.post(
-                'https://apiv2.cannabaze.com/AdminPanel/Add-Stores/',
+                'https://api.cannabaze.com/AdminPanel/Add-Stores/',
                 formdata,
                 config
             ).then((response) => {

@@ -15,7 +15,7 @@ export default function NewsCategoryDelete(props) {
   useEffect(()=>{
     if(isdelete){
      
-       axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-NewsCategory/${props.data.id}`, {
+       axios.delete(`https://api.cannabaze.com/AdminPanel/delete-NewsCategory/${props.data.id}`, {
 
       headers: {
           'Authorization': `Bearer ${token_data}`

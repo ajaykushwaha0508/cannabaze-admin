@@ -89,7 +89,7 @@ const Customer = () => {
       });
       useEffect(()=>{
         setloader(true)
-        axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-AllCustomer/',  {
+        axios.get('https://api.cannabaze.com/AdminPanel/Get-AllCustomer/',  {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },

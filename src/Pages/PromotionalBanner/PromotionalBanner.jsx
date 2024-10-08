@@ -47,9 +47,9 @@ const PromotionalBanner = () => {
     function submitFunction(data){
     let baseurl =''
     if(bannertpe === 'Promotional Banner'){
-        baseurl ='https://apiv2.cannabaze.com/AdminPanel/Add-PromotionalBanners/' 
+        baseurl ='https://api.cannabaze.com/AdminPanel/Add-PromotionalBanners/' 
     }else{
-        baseurl ="https://apiv2.cannabaze.com/AdminPanel/Add-HomePageBanner/"
+        baseurl ="https://api.cannabaze.com/AdminPanel/Add-HomePageBanner/"
     }
     let form_data = new FormData();     
     if(fromdaa.destop_immage.length !==0 &&  fromdaa.mobile_immage.length !==0){

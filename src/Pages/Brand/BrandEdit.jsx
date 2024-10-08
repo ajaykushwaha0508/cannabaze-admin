@@ -134,7 +134,7 @@ export default function BrandEdit(props) {
             headers: { Authorization: `Bearer ${token_data}` }
         };
         Axios.post(
-            `https://apiv2.cannabaze.com/AdminPanel/update-Brand/${props.data.id}`,
+            `https://api.cannabaze.com/AdminPanel/update-Brand/${props.data.id}`,
             formdata,
             config
         ).then(() => {

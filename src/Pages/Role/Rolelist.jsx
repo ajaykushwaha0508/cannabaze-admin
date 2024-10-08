@@ -74,14 +74,14 @@ const Rolelist = () => {
     }
     useEffect(() => {
         if (isdelete) {
-            axios.delete(`https://apiv2.cannabaze.com/AdminPanel/Delete-RolesAndPermission/${iddelete}`,{
+            axios.delete(`https://api.cannabaze.com/AdminPanel/Delete-RolesAndPermission/${iddelete}`,{
                 headers: {
                     'Authorization': `Bearer ${token_data}`
                 }
             }).then((res)=>{
                 setisdDelete('')
                 setsisDelete(false)
-                axios.get('https://apiv2.cannabaze.com/AdminPanel/Get-RolesAndPermission/',{
+                axios.get('https://api.cannabaze.com/AdminPanel/Get-RolesAndPermission/',{
                     headers: {
                         'Authorization': `Bearer ${token_data}`
                     }
@@ -100,16 +100,14 @@ const Rolelist = () => {
             try {
                 setloader(true);
     
-                const response = await fetch('https://apiv2.cannabaze.com/AdminPanel/Get-RolesAndPermission/', {
+                const response = await fetch('https://api.cannabaze.com/AdminPanel/Get-RolesAndPermission/', {
                     headers: {
                         'Authorization': `Bearer ${token_data}`
                     }
                 });
-    
                 if (!response.ok) {
                     throw new Error('Network response was not ok');
                 }
-    
                 const data = await response.json();
                 let a = data.map((item, index) => ({ ...item, sno: (index + 1) }));
                 SetRoleData(a);

@@ -35,7 +35,7 @@ export default function Store() {
     React.useEffect(() => {
         setloader(true)
         if((pageNo===0 && totel.length===0) || ((pageNo*30+30)===totel.length)){
-            axios(`https://apiv2.cannabaze.com/AdminPanel/Get-Stores/?limit=${totel.length === 0 ? 60 : 30}&offset=${totel.length ===0 ? 0 :pageNo*30}`, {
+            axios(`https://api.cannabaze.com/AdminPanel/Get-Stores/?limit=${totel.length === 0 ? 60 : 30}&offset=${totel.length ===0 ? 0 :pageNo*30}`, {
                 headers: {
                     'Authorization': `Bearer ${token_data}`
                 }
@@ -81,7 +81,7 @@ export default function Store() {
                    confirmButtonText: "Yes, delete it!"
                }).then((result) => {
                    if (result.isConfirmed) {  
-                       axios.delete(`https://apiv2.cannabaze.com/AdminPanel/delete-Stores/${id}` ,{
+                       axios.delete(`https://api.cannabaze.com/AdminPanel/delete-Stores/${id}` ,{
    
                          headers: {
                              'Authorization': `Bearer ${token_data}`
@@ -136,7 +136,7 @@ export default function Store() {
 
 
             axios.post(
-                `https://apiv2.cannabaze.com/AdminPanel/update-Stores/${params.row.id}`,
+                `https://api.cannabaze.com/AdminPanel/update-Stores/${params.row.id}`,
                 formdata,
                 config
             ).then(() => {

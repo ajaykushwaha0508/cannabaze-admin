@@ -41,7 +41,7 @@ export default function Storepopup() {
         placePredictions,
         getPlacePredictions,
     } = useGoogle({
-        debounce: 500,
+        debounce: 5,
         language: 'en',
         apiKey: 'AIzaSyBRchIzUTBZskwvoli9S0YxLdmklTcOicU'
     });
@@ -141,6 +141,9 @@ export default function Storepopup() {
 
     }, [token_data]);
 
+
+
+    console.log(Store)
     const hoursData = [
         { day: "Monday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
         { day: "Tuesday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
@@ -166,7 +169,7 @@ export default function Storepopup() {
             SetLicError(true)
         }
         else {
-          
+        //   License_Type
             const formdata = new FormData();
             formdata.append('Store_Name', Store.Store_Name);
             formdata.append('Store_Image', image);
@@ -184,6 +187,7 @@ export default function Storepopup() {
             formdata.append('Stores_MobileNo', Store.Stores_MobileNo);
             formdata.append('Status', Store.Status);
             formdata.append('Stores_Description', editorState);
+            formdata.append('License_Type', Store.License_Type);
             formdata.append('created_by', Store.created_by);
             formdata.append('Hours', JSON.stringify(hoursData));
             const config = {
@@ -205,6 +209,8 @@ export default function Storepopup() {
                     Boolean(error.response.data.error.LicenceNo) && document.getElementById('LicenceNo').focus();
                 }
             )
+
+            console.log(formdata)
         }
 
     };
@@ -290,13 +296,7 @@ export default function Storepopup() {
             ...Store, "Stores_MobileNo": e
         });
     }
-    React.useEffect(()=>{
-        window.scroll({
-            top: 0,
-            left: 0,
-            behavior: "smooth",
-        });
-    },[])
+
     return (
         <div>
             <form onSubmit={handleSubmit(Submit)}>
@@ -811,7 +811,6 @@ export default function Storepopup() {
                                                         handleChange(e, e.target.value);
                                                         field.onChange(e.target.value);
                                                     }}
-                                                    
                                                     placeholder="Select Store Type"
                                                     sx={{
                                                         width: '100%',

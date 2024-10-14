@@ -140,6 +140,9 @@ export default function Storepopup() {
 
     }, [token_data]);
 
+
+
+    console.log(Store)
     const hoursData = [
         { day: "Monday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
         { day: "Tuesday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
@@ -165,7 +168,6 @@ export default function Storepopup() {
             SetLicError(true)
         }
         else {
-            //   License_Type
             const formdata = new FormData();
             formdata.append("Country", Store?.Country?.replace(/-/g, " "))
             formdata.append("State", Store?.state?.replace(/-/g, " "))

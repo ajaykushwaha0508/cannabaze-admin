@@ -41,7 +41,7 @@ export default function Storepopup() {
         placePredictions,
         getPlacePredictions,
     } = useGoogle({
-        debounce: 5,
+        debounce: 1,
         language: 'en',
         apiKey: 'AIzaSyBRchIzUTBZskwvoli9S0YxLdmklTcOicU'
     });
@@ -154,10 +154,6 @@ export default function Storepopup() {
 
     }, [token_data]);
 
-
-
-
-    console.log(Store)
     const hoursData = [
         { day: "Monday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
         { day: "Tuesday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
@@ -891,7 +887,7 @@ export default function Storepopup() {
                                 <label>  Expires:  </label>
                                 <TextField
                                     id="date"
-                                    value={new Date(Store.expires).toISOString().split('T')[0]}
+                                    value={ Store.expires ? new Date(Store.expires).toISOString().split('T')[0]: ""}
                                     name="expires"
                                     onChange={handleChangedate}
                                     className={classes.textFieldFocusBorderColor}

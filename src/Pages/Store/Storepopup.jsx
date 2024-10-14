@@ -14,7 +14,6 @@ import Resizer from 'react-image-file-resizer';
 import Createcontext from "../../Hooks/Context/Context"
 import Box from '@mui/material/Box';
 import Autocomplete from '@mui/material/Autocomplete';
-import _ from 'lodash';
 import useGoogle from 'react-google-autocomplete/lib/usePlacesAutocompleteService';
 import { useForm, Controller } from "react-hook-form";
 import { FormHelperText } from "@material-ui/core";
@@ -23,7 +22,7 @@ import { useNavigate } from 'react-router-dom';
 import useStyles from '../../Style';
 export default function Storepopup() {
     const { register, handleSubmit, errors, control, setError } = useForm();
-    const { dispatch} = useContext(Createcontext)
+    const { dispatch } = useContext(Createcontext)
     const Licence = useRef(null);
     const cookies = new Cookies();
     const inputRef = useRef(null);
@@ -34,14 +33,15 @@ export default function Storepopup() {
     const [imageError, SetimageError] = React.useState(false)
     const [LicError, SetLicError] = React.useState(false)
     const [LicenceImage, SetLicenceImage] = React.useState('');
-    const navigate =  useNavigate()
+    const today = new Date().toISOString().split('T')[0];
+    const navigate = useNavigate()
     const classes = useStyles()
     const {
         placesService,
         placePredictions,
         getPlacePredictions,
     } = useGoogle({
-        debounce: 500,
+        debounce: 5,
         language: 'en',
         apiKey: 'AIzaSyBRchIzUTBZskwvoli9S0YxLdmklTcOicU'
     });
@@ -74,9 +74,8 @@ export default function Storepopup() {
         created_by: '',
     });
     const handleChange = (event) => {
-
         const value = event.target.value;
-       
+
         SetStore(prevState => ({
             ...prevState,
             [event.target.name]: value
@@ -94,8 +93,8 @@ export default function Storepopup() {
             'webp',
             70,
             0,
-            (uri)  => { 
-               SetImage(uri)
+            (uri) => {
+                SetImage(uri)
             },
             'file'
         );
@@ -105,7 +104,7 @@ export default function Storepopup() {
         SetLicenceImage(null)
         SetLicError(true)
     };
-    const Licenseimage = (event) => {     
+    const Licenseimage = (event) => {
         Resizer.imageFileResizer(
             event.target.files[0],
             300,
@@ -113,14 +112,14 @@ export default function Storepopup() {
             'webp',
             70,
             0,
-            (uri)  => {
+            (uri) => {
                 SetLicError(false)
                 SetLicenceImage(uri)
             },
             'file'
         );
     };
-   
+
     const resetFileInput = () => {
         inputRef.current.value = null;
         SetImage(null)
@@ -156,7 +155,7 @@ export default function Storepopup() {
         if (image === "") {
             SetimageError(true)
             window.scroll({
-                top: window.innerHeight * 0.4, // 50% of the viewport height
+                top: window.innerHeight * 0.4, 
                 left: 0,
                 behavior: "smooth"
             });
@@ -166,30 +165,32 @@ export default function Storepopup() {
             SetLicError(true)
         }
         else {
-          
+            //   License_Type
             const formdata = new FormData();
-            formdata.append('Store_Name', Store.Store_Name);
-            formdata.append('Store_Image', image);
+            formdata.append("Country", Store?.Country?.replace(/-/g, " "))
+            formdata.append("State", Store?.state?.replace(/-/g, " "))
             formdata.append('City', Store?.city?.replace(/-/g, " "));
-            formdata.append("State" , Store?.state?.replace(/-/g, " "))
-            formdata.append("Country" , Store?.Country?.replace(/-/g, " "))
-            formdata.append('Store_Type', Store.Store_Type);
-            formdata.append("StoreFront" ,  Boolean(Store.Store_Type === "dispensary"))
-            formdata.append("Delivery" ,  Boolean(Store.Store_Type === "delivery"))
-            formdata.append("CurbSide_Pickup" ,  Boolean(Store.Store_Type === "Curbside Pickup"))
-            formdata.append('LicenceNo', Store.LicenceNo);
-            formdata.append('Licence_Doc', LicenceImage);
+            formdata.append('Hours', JSON.stringify(hoursData));
+            formdata.append('Store_Name', Store.Store_Name);
             formdata.append('Store_Address', Store.Store_Address);
+            formdata.append('Store_Type', Store.Store_Type);
+            formdata.append('Stores_Description', editorState);
+            formdata.append('Store_Image', image);
             formdata.append('Stores_Website', Store.Stores_Website);
             formdata.append('Stores_MobileNo', Store.Stores_MobileNo);
+            formdata.append('LicenceNo', Store.LicenceNo);
+            formdata.append('License_Type', Store.License_Type);
+            formdata.append('Expiration', Store.expires);
+            formdata.append('Licence_Doc', LicenceImage);
             formdata.append('Status', Store.Status);
-            formdata.append('Stores_Description', editorState);
+            formdata.append("StoreFront", Boolean(Store.Store_Type === "dispensary"))
+            formdata.append("Delivery", Boolean(Store.Store_Type === "delivery"))
+            formdata.append("CurbSide_Pickup", Boolean(Store.Store_Type === "Curbside Pickup"))
             formdata.append('created_by', Store.created_by);
-            formdata.append('Hours', JSON.stringify(hoursData));
             const config = {
                 headers: { Authorization: `Bearer ${token_data}` }
             };
-         
+
             axios.post(
                 'https://api.cannabaze.com/AdminPanel/Add-Stores/',
                 formdata,
@@ -199,12 +200,14 @@ export default function Storepopup() {
                 navigate("/Store")
             }).catch(
                 function (error) {
-                    Boolean(error.response.data.error.Stores_MobileNo) && setError('Stores_MobileNo', { type: 'manual', message: 'Mobile number already exists' }); 
+                    Boolean(error.response.data.error.Stores_MobileNo) && setError('Stores_MobileNo', { type: 'manual', message: 'Mobile number already exists' });
                     Boolean(error.response.data.error.Stores_MobileNo) && document.getElementById('Stores_MobileNo').focus();
-                    Boolean(error.response.data.error.LicenceNo ) && setError('LicenceNo', { type: 'manual', message: 'LicenceNo number already exists' });
+                    Boolean(error.response.data.error.LicenceNo) && setError('LicenceNo', { type: 'manual', message: 'LicenceNo number already exists' });
                     Boolean(error.response.data.error.LicenceNo) && document.getElementById('LicenceNo').focus();
                 }
             )
+
+            console.log(formdata)
         }
 
     };
@@ -290,13 +293,7 @@ export default function Storepopup() {
             ...Store, "Stores_MobileNo": e
         });
     }
-    React.useEffect(()=>{
-        window.scroll({
-            top: 0,
-            left: 0,
-            behavior: "smooth",
-        });
-    },[])
+
     return (
         <div>
             <form onSubmit={handleSubmit(Submit)}>
@@ -325,8 +322,8 @@ export default function Storepopup() {
                                     },
                                     '&.Mui-focused fieldset': {
                                         borderColor: '#31B655',
-                                        
-                                      },
+
+                                    },
                                     "& label": {
                                         fontSize: 13,
                                         color: "red",
@@ -375,7 +372,7 @@ export default function Storepopup() {
                                                 placeholder="Select Store Type"
                                                 sx={{
                                                     width: '100%',
-                                                    backgroundColor:'#fff',
+                                                    backgroundColor: '#fff',
                                                     '& .MuiOutlinedInput-root': {
                                                         fontSize: '16px',
                                                         '& fieldset': {
@@ -468,22 +465,27 @@ export default function Storepopup() {
                                     </label>
                                     <TextField
                                         disabled={true}
-                                        type="text" placeholder='Country' id="outlined-basic" variant="outlined" name='Store_Name' value={Store.Country}
+                                        type="text"
+                                        placeholder='Country'
+                                        id="outlined-basic"
+                                        variant="outlined"
+                                        name='Store_Name'
+                                        value={Store.Country}
                                         className={classes.textFieldFocusBorderColor}
                                         sx={{
                                             width: '100%',
                                             '& .MuiOutlinedInput-root': {
                                                 fontSize: '16px',
 
-                                               
+
                                             },
                                             '& .MuiOutlinedInput-input': {
                                                 padding: ' 10px',
                                             },
                                             '&.Mui-focused fieldset': {
                                                 borderColor: '#31B655',
-                                                border:'none',
-                                              },
+                                                border: 'none',
+                                            },
                                             "& label": {
                                                 fontSize: 13,
                                                 color: "red",
@@ -501,11 +503,16 @@ export default function Storepopup() {
                                     <label>   State: </label>
                                     <TextField
                                         disabled={true}
-                                        type="text" placeholder='State' id="outlined-basic" variant="outlined" name='Store_Name' value={Store.state}
+                                        type="text"
+                                         placeholder='State'
+                                          id="outlined-basic" 
+                                          variant="outlined" 
+                                          name='Store_Name'
+                                           value={Store.state}
                                         className={classes.textFieldFocusBorderColor}
                                         sx={{
                                             width: '100%',
-                                            backgroundColor:'#fff',
+                                            backgroundColor: '#fff',
                                             '& .MuiOutlinedInput-root': {
                                                 fontSize: '16px',
 
@@ -515,8 +522,8 @@ export default function Storepopup() {
                                             },
                                             '&.Mui-focused fieldset': {
                                                 borderColor: '#31B655',
-                                                border:'none',
-                                              },
+                                                border: 'none',
+                                            },
                                             "& label": {
                                                 fontSize: 13,
                                                 color: "red",
@@ -547,8 +554,8 @@ export default function Storepopup() {
                                             },
                                             '&.Mui-focused fieldset': {
                                                 borderColor: '#31B655',
-                                                border:'none',
-                                              },
+                                                border: 'none',
+                                            },
                                             "& label": {
                                                 fontSize: 13,
                                                 color: "red",
@@ -597,8 +604,8 @@ export default function Storepopup() {
                                             },
                                             '&.Mui-focused fieldset': {
                                                 borderColor: '#31B655',
-                                                border:'none',
-                                              },
+                                                border: 'none',
+                                            },
                                             '& .MuiSelect-select': {
                                                 fontSize: '16px',
                                                 color: 'rgb(133, 133, 133)',
@@ -642,7 +649,7 @@ export default function Storepopup() {
                                                     id="Stores_MobileNo"
                                                     defaultCountry={"us"}
                                                     style={{ width: "100%" }}
-                                                    
+
                                                     error={Boolean(errors?.Stores_MobileNo)}
                                                     helperText={errors.Stores_MobileNo?.message}
                                                 />
@@ -744,7 +751,7 @@ export default function Storepopup() {
                             <label  >
                                 Licence Doc:
                             </label>
-                            <TextField  type="text" placeholder='Add LicenceNo' id="LicenceNo" variant="outlined"  name='LicenceNo' value={Store.LicenceNo} style={{ minWidth: "90%", fontSize: 15 }}
+                            <TextField type="text" placeholder='Add LicenceNo' id="LicenceNo" variant="outlined" name='LicenceNo' value={Store.LicenceNo} style={{ minWidth: "90%", fontSize: 15 }}
                                 onChange={handleChange}
                                 className={classes.textFieldFocusBorderColor}
                                 // InputProps={{ startAdornment: <InputAdornment position="start"> </InputAdornment>, style: { fontSize: 14 } }}
@@ -771,8 +778,8 @@ export default function Storepopup() {
                                     },
                                     '&.Mui-focused fieldset': {
                                         borderColor: '#31B655',
-                                        border:'none',
-                                      },
+                                        border: 'none',
+                                    },
                                     '& .MuiSelect-select': {
                                         fontSize: '16px',
                                         color: 'rgb(133, 133, 133)',
@@ -796,7 +803,7 @@ export default function Storepopup() {
                                 <FormControl fullWidth error={Boolean(errors.License_Type)}>
                                     <Controller
                                         name="License_Type"
-                              
+
                                         control={control}
                                         defaultValue=""
                                         rules={{
@@ -811,11 +818,10 @@ export default function Storepopup() {
                                                         handleChange(e, e.target.value);
                                                         field.onChange(e.target.value);
                                                     }}
-                                                    
                                                     placeholder="Select Store Type"
                                                     sx={{
                                                         width: '100%',
-                                                        backgroundColor:'#fff',
+                                                        backgroundColor: '#fff',
                                                         '& .MuiOutlinedInput-root': {
                                                             fontSize: '16px',
                                                             '& fieldset': {
@@ -896,20 +902,21 @@ export default function Storepopup() {
                                             }
                                         },
                                         '&.Mui-focused fieldset': {
-                                            borderColor: '#31B655 !important' ,
-                                           
-                                          },
+                                            borderColor: '#31B655 !important',
+
+                                        },
                                         '& .MuiSelect-select': {
                                             fontSize: '16px',
                                             color: 'rgb(133, 133, 133)',
                                         }
 
                                     }}
-
                                     InputLabelProps={{
                                         shrink: true,
                                     }}
-
+                                    inputProps={{
+                                        min: today,
+                                    }}
                                     inputRef={register({
                                         required: "Stores expires is required*.",
                                     })}
@@ -922,11 +929,11 @@ export default function Storepopup() {
 
                         <div className='lg_ip_feild'>
 
-                            <label>Licence Image:  </label>
+                            <label>Licence Image:</label>
                             <input type="file" placeholder='Add Store Image:' id="Licence" ref={Licence} className="file" variant="outlined" style={{ minWidth: 190, fontSize: 15 }}
                                 onChange={Licenseimage} />
 
-                            <div className={'imagefeild_popus ' + ("img_store")} style={{ border: LicError && "2px dashed red" }} >
+                            <div className={'imagefeild_popus img_store'} style={{ border: LicError && "2px dashed red" }} >
 
 
                                 {
@@ -957,7 +964,7 @@ export default function Storepopup() {
                                 size="small"
                                 inputProps={{ 'aria-label': 'Without label' }} sx={{
                                     width: '100%',
-                                    backgroundColor:'#fff',
+                                    backgroundColor: '#fff',
                                     '& .MuiOutlinedInput-root': {
                                         fontSize: '16px',
 
@@ -1017,7 +1024,7 @@ export default function Storepopup() {
                                                 placeholder="Select Store Type"
                                                 sx={{
                                                     width: '100%',
-                                                    backgroundColor:'#fff',
+                                                    backgroundColor: '#fff',
                                                     '& .MuiOutlinedInput-root': {
                                                         fontSize: '16px',
                                                         '& fieldset': {

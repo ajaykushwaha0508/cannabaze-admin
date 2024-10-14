@@ -74,7 +74,21 @@ export default function Storepopup() {
         created_by: '',
     });
     const handleChange = (event) => {
+
         const value = event.target.value;
+
+        SetStore(prevState => ({
+            ...prevState,
+            [event.target.name]: value
+        }));
+        setmassage("")
+        seterror("")
+
+    }
+    const handleChangedate = (event) => {
+        const eventDate = new Date(event.target.value);
+        const formattedDate = eventDate.toString();
+        const value = formattedDate;
 
         SetStore(prevState => ({
             ...prevState,
@@ -142,6 +156,7 @@ export default function Storepopup() {
 
 
 
+
     console.log(Store)
     const hoursData = [
         { day: "Monday", Open: [{ id: 1, Time1: "24 Hours", Time2: "00:00" }], close: false },
@@ -158,7 +173,7 @@ export default function Storepopup() {
         if (image === "") {
             SetimageError(true)
             window.scroll({
-                top: window.innerHeight * 0.4, 
+                top: window.innerHeight * 0.4,
                 left: 0,
                 behavior: "smooth"
             });
@@ -208,8 +223,6 @@ export default function Storepopup() {
                     Boolean(error.response.data.error.LicenceNo) && document.getElementById('LicenceNo').focus();
                 }
             )
-
-            console.log(formdata)
         }
 
     };
@@ -506,11 +519,11 @@ export default function Storepopup() {
                                     <TextField
                                         disabled={true}
                                         type="text"
-                                         placeholder='State'
-                                          id="outlined-basic" 
-                                          variant="outlined" 
-                                          name='Store_Name'
-                                           value={Store.state}
+                                        placeholder='State'
+                                        id="outlined-basic"
+                                        variant="outlined"
+                                        name='Store_Name'
+                                        value={Store.state}
                                         className={classes.textFieldFocusBorderColor}
                                         sx={{
                                             width: '100%',
@@ -878,9 +891,9 @@ export default function Storepopup() {
                                 <label>  Expires:  </label>
                                 <TextField
                                     id="date"
-                                    value={Store.expires}
+                                    value={new Date(Store.expires).toISOString().split('T')[0]}
                                     name="expires"
-                                    onChange={handleChange}
+                                    onChange={handleChangedate}
                                     className={classes.textFieldFocusBorderColor}
                                     type="date"
                                     sx={{

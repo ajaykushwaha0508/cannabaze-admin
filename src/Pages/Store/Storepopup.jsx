@@ -85,19 +85,31 @@ export default function Storepopup() {
         seterror("")
 
     }
+    
     const handleChangedate = (event) => {
-        const eventDate = new Date(event.target.value);
-        const formattedDate = eventDate.toString();
-        const value = formattedDate;
+        const inputValue = event.target.value;
+        
+        // Check if the input is a valid date
+        const eventDate = new Date(inputValue);
+        if (!isNaN(eventDate.getTime())) { // Ensure that the date is valid
+            const formattedDate = eventDate.toISOString(); // Convert to ISO string if valid
+            SetStore(prevState => ({
+                ...prevState,
+                [event.target.name]: formattedDate, // Save formatted date
+            }));
+            setmassage("");
+            seterror("");
+        } else {
+            // Handle invalid date if necessary
+            console.log("Invalid date input");
+            SetStore(prevState => ({
+                ...prevState,
+                [event.target.name]: "", // Reset value or handle invalid case
+            }));
+        }
+    };
+    
 
-        SetStore(prevState => ({
-            ...prevState,
-            [event.target.name]: value
-        }));
-        setmassage("")
-        seterror("")
-
-    }
     const handleimage = (event) => {
         SetimageError(false)
         Resizer.imageFileResizer(
@@ -583,7 +595,6 @@ export default function Storepopup() {
                             </div>
 
                         </div>
-
                         <div className="row">
                             <div className="col-sm-6">
                                 <div className='lg_ip_feild    '>
@@ -686,8 +697,6 @@ export default function Storepopup() {
                                 </div>
                             </div>
                         </div>
-
-
                         <div className='lg_ip_feild'>
 
                             <label> Store Description:   </label>
@@ -726,7 +735,6 @@ export default function Storepopup() {
                             </Box>
 
                         </div>
-
                         <div className='lg_ip_feild'>
                             <label >
                                 Store Image:
@@ -753,7 +761,6 @@ export default function Storepopup() {
 
                             </div>
                         </div>
-
                         <div className=' Add_State Add_Category '>
                             <h2> Licence Information </h2>
                         </div>
@@ -933,11 +940,9 @@ export default function Storepopup() {
                                     })}
                                     helperText={errors.expires?.message}
                                     error={Boolean(errors?.expires)}
-
                                 ></TextField>
                             </div>
                         </div>
-
                         <div className='lg_ip_feild'>
 
                             <label>Licence Image:</label>

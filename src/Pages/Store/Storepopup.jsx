@@ -85,7 +85,6 @@ export default function Storepopup() {
         seterror("")
 
     }
-    
     const handleChangedate = (event) => {
         const inputValue = event.target.value;
         
@@ -108,8 +107,6 @@ export default function Storepopup() {
             }));
         }
     };
-    
-
     const handleimage = (event) => {
         SetimageError(false)
         Resizer.imageFileResizer(
@@ -321,7 +318,7 @@ export default function Storepopup() {
         <div>
             <form onSubmit={handleSubmit(Submit)}>
                 <div className='container'>
-                    <div className='login_form_feild' >
+                    <div className='login_form_feild'>
                         <div className='lg_ip_feild Add_State Add_Category center'>
                             <h2>Store</h2>
                         </div>

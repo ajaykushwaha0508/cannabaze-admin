@@ -162,9 +162,6 @@ const  StoreEdit   = (props)=> {
     formdata.append('State' , Store?.state?.replace(/-/g, " "))
     formdata.append('Country' , Store?.Country?.replace(/-/g, " "))
     formdata.append('Store_Type', Store.Store_Type);
-    formdata.append('StoreFront' ,  Boolean(Store.Store_Type === "dispensary"))
-    formdata.append("Delivery" ,  Boolean(Store.Store_Type === "delivery"))
-    formdata.append('CurbSide_Pickup' ,  Boolean(Store.Store_Type === "Curbside Pickup"))
     formdata.append('LicenceNo', Store.LicenceNo);
     formdata.append('Licence_Doc', LicenceImage);
     formdata.append('Store_Address', Store.Store_Address);

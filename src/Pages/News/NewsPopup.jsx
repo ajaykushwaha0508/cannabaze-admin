@@ -119,20 +119,20 @@ export default function Newspop() {
   };
 
   const handleimage = (event) => {
-    Resizer.imageFileResizer(
-      event.target.files[0],
-      300,
-      300,
-      'webp',
-      70,
-      0,
-      (uri)  => { 
-         SetImage(uri)
-        setmassage("");
-        seterror({ Image: "white" });
-      },
-      'file'
-  );
+  //   Resizer.imageFileResizer(
+  //     event.target.files[0],
+  //     300,
+  //     300,
+  //     'webp',
+  //     70,
+  //     0,
+  //     (uri)  => { 
+         SetImage(event.target.files[0])
+  //       setmassage("");
+  //       seterror({ Image: "white" });
+  //     },
+  //     'file'
+  // );
   };
   const handleChange = (event) => {
     const value = event.target.value;

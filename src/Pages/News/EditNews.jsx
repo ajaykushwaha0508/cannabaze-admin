@@ -93,18 +93,18 @@ export default function NewsEdit() {
 
 
   const handleimage = (event) => {
-    Resizer.imageFileResizer(
-      event.target.files[0],
-      300,
-      300,
-      'webp',
-      70,
-      0,
-      (uri)  => { 
-         SetImage(uri)
-      },
-      'file'
-  );
+  //   Resizer.imageFileResizer(
+  //     event.target.files[0],
+  //     300,
+  //     300,
+  //     'webp',
+  //     70,
+  //     0,
+  //     (uri)  => { 
+         SetImage(event.target.files[0])
+  //     },
+  //     'file'
+  // );
   };
   const handleChange = (event) => {
     if (event.target.name === "Title") {

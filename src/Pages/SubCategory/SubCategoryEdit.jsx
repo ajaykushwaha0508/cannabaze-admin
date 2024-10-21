@@ -76,18 +76,18 @@ export default function SubCategoryEdit(props) {
       
     };
     const handleimage = (event) => {
-        Resizer.imageFileResizer(
-            event.target.files[0],
-            300,
-            300,
-            'webp',
-            70,
-            0,
-            (uri)  => { 
-               SetImage(uri)
-            },
-            'file'
-        );
+        // Resizer.imageFileResizer(
+        //     event.target.files[0],
+        //     300,
+        //     300,
+        //     'webp',
+        //     70,
+        //     0,
+        //     (uri)  => { 
+               SetImage( event.target.files[0])
+        //     },
+        //     'file'
+        // );
     };
     const resetFileInput = () => {
         // resetting the input value

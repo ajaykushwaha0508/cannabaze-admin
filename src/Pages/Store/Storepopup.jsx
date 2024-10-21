@@ -109,18 +109,18 @@ export default function Storepopup() {
     };
     const handleimage = (event) => {
         SetimageError(false)
-        Resizer.imageFileResizer(
-            event.target.files[0],
-            300,
-            300,
-            'webp',
-            70,
-            0,
-            (uri) => {
-                SetImage(uri)
-            },
-            'file'
-        );
+        // Resizer.imageFileResizer(
+        //     event.target.files[0],
+        //     300,
+        //     300,
+        //     'webp',
+        //     70,
+        //     0,
+        //     (uri) => {
+                SetImage( event.target.files[0])
+        //     },
+        //     'file'
+        // );
     };
     const licenceFileInput = () => {
         Licence.current.value = null;
@@ -128,19 +128,19 @@ export default function Storepopup() {
         SetLicError(true)
     };
     const Licenseimage = (event) => {
-        Resizer.imageFileResizer(
-            event.target.files[0],
-            300,
-            300,
-            'webp',
-            70,
-            0,
-            (uri) => {
+        // Resizer.imageFileResizer(
+        //     event.target.files[0],
+        //     300,
+        //     300,
+        //     'webp',
+        //     70,
+        //     0,
+        //     (uri) => {
                 SetLicError(false)
-                SetLicenceImage(uri)
-            },
-            'file'
-        );
+                SetLicenceImage( event.target.files[0])
+        //     },
+        //     'file'
+        // );
     };
 
     const resetFileInput = () => {

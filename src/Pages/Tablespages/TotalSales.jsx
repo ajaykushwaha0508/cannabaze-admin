@@ -137,9 +137,9 @@ const TotalSales = () => {
                                     columns={columns}
                                     getRowId={(row) => row.id}
                                     pageSize={pageSize}
-                                            onPageSizeChange={(newPageSize) => setPageSize(newPageSize)}
-                                            rowsPerPageOptions={[ 10, 20]}
-                                            pagination
+                                    onPageSizeChange={(newPageSize) => setPageSize(newPageSize)}
+                                    rowsPerPageOptions={[ 10, 20]}
+                                    pagination
                                     disableRowSelectionOnClick
                                     disableColumnMenu
                                     disableColumnFilter

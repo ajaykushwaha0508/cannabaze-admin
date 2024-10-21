@@ -27,16 +27,17 @@ const Bannerupdatemodel = ({openupdate ,setOpenupdate ,data ,bannertype,Setloade
         headers: { Authorization: `Bearer ${token_data}` }
       };
       function uploaddestopFile(e) {
-        Resizer.imageFileResizer(
-            e.target.files[0],
-            800,
-            800,
-            'webp',
-            70,
-            0,
-            (uri)  => {setformdata({...fromdaa ,destop_immage:[uri]});},
-            'file'
-        );
+        // Resizer.imageFileResizer(
+        //     e.target.files[0],
+        //     800,
+        //     800,
+        //     'webp',
+        //     70,
+        //     0,
+        //     (uri)  => {setformdata({...fromdaa ,destop_immage:[uri]});},
+        //     'file'
+        // );
+        setformdata({...fromdaa ,destop_immage:[e.target.files[0]]});
       }
       function deletedestopFile(e) {
           const s = fromdaa?.destop_immage?.filter((item, index) => index !== e);
@@ -78,18 +79,19 @@ const Bannerupdatemodel = ({openupdate ,setOpenupdate ,data ,bannertype,Setloade
       }
       function uploadSingleFile(e) {
     
-        Resizer.imageFileResizer(
-            e.target.files[0],
-            800,
-            800,
-            'webp',
-            70,
-            0,
-            (uri)  => { 
-                setformdata({...fromdaa ,mobile_immage:[uri]});
-            },
-            'file'
-          );
+        // Resizer.imageFileResizer(
+        //     e.target.files[0],
+        //     800,
+        //     800,
+        //     'webp',
+        //     70,
+        //     0,
+        //     (uri)  => { 
+        //         setformdata({...fromdaa ,mobile_immage:[e.target.files[0]]});
+        //     },
+        //     'file'
+        //   );
+        setformdata({...fromdaa ,mobile_immage:[e.target.files[0]]})
       }
       function deleteFile(e) {
           const s = fromdaa?.mobile_immage?.filter((item, index) => index !== e);

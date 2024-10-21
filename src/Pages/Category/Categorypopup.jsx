@@ -61,18 +61,18 @@ export default function Categorypopup() {
 
     const handleimage = (event) => {
         // SetImage(event.target.files[0])
-        Resizer.imageFileResizer(
-            event.target.files[0],
-            300,
-            300,
-            'webp',
-            70,
-            0,
-            (uri)  => { 
-               SetImage(uri)
-            },
-            'file'
-        );
+        // Resizer.imageFileResizer(
+        //     event.target.files[0],
+        //     300,
+        //     300,
+        //     'webp',
+        //     70,
+        //     0,
+        //     (uri)  => { 
+               SetImage(event.target.files[0])
+        //     },
+        //     'file'
+        // );
     };
    
     const handleClickOpen = () => {

@@ -236,15 +236,6 @@ export default function Store() {
         }
     });
 
-    useEffect(() => {
-        window.scroll({
-            top: 0,
-            left: 0,
-            behavior: "smooth",
-        });
-    }, [])
-
-
     return (
         <>
         <SectionCard>
@@ -307,10 +298,10 @@ export default function Store() {
             </div>
            
         </SectionCard>
-        {
+        {/* {
             loader && <div className="loader_container">  <span className="newloader shine"><img src='/image/icon.png' alt='cannabaze logo' title='cannabaze logo' /></span>
             </div>
-        }
+        } */}
         </>
     );
 }

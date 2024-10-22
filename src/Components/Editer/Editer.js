@@ -26,6 +26,7 @@ function App({ SetDescription, Description }) {
 
         editor.insertHtml(accordionTemplate);
     };
+    console.log(Description)
     return (
         <div>
             <CKEditor

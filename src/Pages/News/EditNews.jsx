@@ -54,23 +54,12 @@ export default function NewsEdit() {
   const classes = useStyles()
   const cookies = new Cookies();
   const token_data = cookies.get("Token_access");
-  const [Description , SetDescription] =  React.useState(data.state?.Description) 
+  const [Description , SetDescription] =  React.useState() 
   const [Category, SetCategory] = React.useState([]);
   const [SubCategory, SetSubCategory] = React.useState([]);
   const [Image, SetImage] = React.useState("");
   const inputRef = useRef(null);
-  const [News, setNews] = React.useState({
-    Title:data.state.Title,
-    Category_id:data.state.Category_id,
-    Link:data.state.Link,
-    Meta_Description:data.state.Meta_Description,
-    Meta_title:data.state.Meta_title,
-    StrainType:data.state.StrainType,
-    SubCategory_id:data.state.SubCategory_id,
-    Url_slug:data.state.Url_slug,
-    Alt_Text:data.state.Alt_Text,
-    Image:data.state.Image,
-  });
+  const [News, setNews] = React.useState({});
 
   const [error, seterror] = React.useState({
     Title: "",
@@ -91,20 +80,8 @@ export default function NewsEdit() {
     Link: "",
   });
 
-
-  const handleimage = (event) => {
-  //   Resizer.imageFileResizer(
-  //     event.target.files[0],
-  //     300,
-  //     300,
-  //     'webp',
-  //     70,
-  //     0,
-  //     (uri)  => { 
+  const handleimage = (event) => { 
          SetImage(event.target.files[0])
-  //     },
-  //     'file'
-  // );
   };
   const handleChange = (event) => {
     if (event.target.name === "Title") {
@@ -149,6 +126,14 @@ export default function NewsEdit() {
   // };
 
   React.useEffect(() => {
+    axios(`https://api.cannabaze.com/AdminPanel/GetByID-News/${data.state}`, {
+      headers: {
+        Authorization: `Bearer ${token_data}`,
+      },
+    }).then((response) => {
+      SetDescription(response.data.data.Description)
+      setNews(response.data.data);
+    });
     axios("https://api.cannabaze.com/AdminPanel/Get-NewsCategory/", {
       headers: {
         Authorization: `Bearer ${token_data}`,
@@ -165,6 +150,8 @@ export default function NewsEdit() {
       SetSubCategory(response.data.data);
     });
   }, [token_data]);
+
+
 
   const formdata = new FormData();
   formdata.append("Title", News.Title);
@@ -189,7 +176,7 @@ export default function NewsEdit() {
       },
     };
     Axios.post(
-      `https://api.cannabaze.com/AdminPanel/update-News/${data.state.id}`,
+      `https://api.cannabaze.com/AdminPanel/update-News/${data.state}`,
       formdata,
       config
     )
@@ -270,59 +257,9 @@ export default function NewsEdit() {
       setOpen(false)
     }
   }, [sucsesopen, unsucsesopen])
+  console.log(Description)
   return (
     <div>
-      {/* <span color="success" onClick={handleClickOpen}>
-     
-<FaEdit size={22} color='#31B655'/>
-
-
-      </span> */}
-      {/* <BootstrapDialog
-        onClose={handleClose}
-        aria-labelledby="Customizeed-dialog-title"
-        open={open}
-        sx={{
-          "& .MuiDialog-container": {
-            "& .MuiPaper-root": {
-              width: {
-                xs: "100%",
-                sm: "90%",
-                md: "80%",
-                lg: "70%",
-                xl: "60%",
-              },
-              height: {
-                xs: "75%",
-                sm: "75%",
-                md: "75%",
-                lg: "100%",
-                xl: "100%",
-              },
-              maxWidth: "none", // Set your width here
-              border: "1px solid #31B665",
-              borderRadius: "15px",
-            },
-          },
-        }}
-      >
-        <BootstrapDialogTitle
-          id="Customizeed-dialog-title"
-          onClose={handleClose}
-        >
-          Modal title
-        </BootstrapDialogTitle>
-
-        <DialogContent dividers>
-      
-        </DialogContent>
-        <DialogActions> */}
-{/* 
-          <Button sx={{ color: "#31B665" }} autoFocus onClick={handleClose}>
-            Exit
-          </Button>
-        </DialogActions> */}
-
         <div className="container-fluid ">
             <div className="row ">
               <div className="col-12">
@@ -383,7 +320,7 @@ export default function NewsEdit() {
 
                     <Select
                       name="Category_id"
-                      value={News.Category_id}
+                      value={parseInt(News.Category_id)}
                       onChange={handleChange}
                       displayEmpty
                       inputProps={{ "aria-label": "Without label" }}
@@ -413,7 +350,7 @@ export default function NewsEdit() {
 
                     <Select
                       name="SubCategory_id"
-                      value={News.SubCategory_id}
+                      value={parseInt(News.SubCategory_id)}
                       onChange={handleChange}
                       displayEmpty
                       inputProps={{ "aria-label": "Without label" }}
@@ -527,8 +464,6 @@ export default function NewsEdit() {
                     />
 
                   </div>
-
-
                   <div className="inputFeildasf">
 
                     <label className="label">Url slug :</label>
@@ -596,12 +531,7 @@ export default function NewsEdit() {
                         },
                       }}
                     >
-
-                      {/* <EditNewsEditer
-                        defaultValue={defaultValue}
-                        convertedContent={convertedContent} setConvertedContent={setConvertedContent}
-                      ></EditNewsEditer> */}
-                         <Editer SetDescription={SetDescription} Description={Description}></Editer>
+                        {Boolean(Description) && <Editer SetDescription={SetDescription} Description={Description}></Editer>}
                     </Box>
 
                   </div>
@@ -623,7 +553,6 @@ export default function NewsEdit() {
 
         {sucsesopen && <Successfullypopup setsucsesopen={setsucsesopen} link={'/News'} popupset={setOpen} />}
         {unsucsesopen && <Unsuccesspopup setsucsesopen={setunsucsesopen} link={'/News'} popupset={setOpen} />}
-      {/* </BootstrapDialog> */}
     </div>
   );
 }

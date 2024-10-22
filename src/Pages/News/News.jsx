@@ -43,9 +43,10 @@ export default function News() {
         return str.toLowerCase()
     }
     const [totel, setTotal] = React.useState([])
+
     React.useEffect(() => {
         setloader(true)
-        axios("https://api.cannabaze.com/AdminPanel/Get-News/", {
+        axios("https://api.cannabaze.com/AdminPanel/Get-News/?limit=10", {
 
             headers: {
                 'Authorization': `Bearer ${token_data}`
@@ -61,12 +62,12 @@ export default function News() {
 
     const columns = [
        
-        { field: 'Title', headerName: 'Post Title', editable: false, headerClassName: 'super-app-theme--header',  minWidth: 150,sortable:false, flex: 1},
+        { field: 'Title', headerName: 'Title', editable: false, headerClassName: 'super-app-theme--header',  minWidth: 150,sortable:false, flex: 1},
         {
-            field: 'created', headerName: 'Publish Date', editable: false, minWidth: 80, flex: 1,sortable:false, headerClassName: 'super-app-theme--header',
-            renderCell: (params) => params.row.created.slice(0, 10)
+            field: 'Publish_Date', headerName: 'created', editable: false, minWidth: 80, flex: 1,sortable:false, headerClassName: 'super-app-theme--header',
+            renderCell: (params) => params.row.Publish_Date.slice(0, 10)
         },
-        { field: 'Status', headerName: 'Views', editable: false,  minWidth: 80, flex: 1,sortable:false, headerClassName: 'super-app-theme--header' ,  renderCell: (params) => (
+        { field: 'Status', headerName: 'Status', editable: false,  minWidth: 80, flex: 1,sortable:false, headerClassName: 'super-app-theme--header' ,  renderCell: (params) => (
             <span>
                <a target='blank' href={`https://www.weedx.io/${ params.row.category_name === "BLOGS" ? "blogs":'cannabis-news'}/${modifystr(params.row.Title)}/${params.row.id}`}> <FiEye color='#31B655' size={22} /></a>
             </span>
@@ -94,7 +95,7 @@ export default function News() {
                         }
                       }} >
                        
-                            {state.Roles.EditBlogs &&  <Link to={"/editNews"}   state={params?.row}> <FaEdit size={22} color='#31B655'/></Link>}
+                            {state.Roles.EditBlogs &&  <Link to={`/editNews?`}   state={params.row.id}> <FaEdit size={22} color='#31B655'/></Link>}
                            {state.Roles.DeleteBlogs && <DeleteNews data={params?.row}></DeleteNews>}
                      {/* //<NewsEdit data={params?.row}></NewsEdit>  */}
                     </Box>
@@ -105,7 +106,22 @@ export default function News() {
         },
 
     ];
-    const rows = totel;
+
+
+    function loadmoredata (count) {
+        setloader(true)
+        axios(`https://api.cannabaze.com/AdminPanel/Get-News/?limit=${count}`, {
+            headers: {
+                'Authorization': `Bearer ${token_data}`
+            }
+        }).then(response => {
+            setTotal(response.data)
+            setloader(false)
+        }).catch((error)=>{
+            setloader(false)
+        })
+    }
+    const rows = totel.news || []
     const CustomFontTheme = createTheme({
         typography: {
             fontSize: 25,
@@ -122,7 +138,7 @@ export default function News() {
             }
         }
     });
-   
+ 
     return (
         <>
         <SectionCard>
@@ -138,22 +154,23 @@ export default function News() {
                             <DataGrid rows={rows} columns={columns} 
                                 disableColumnMenu
                                 disableColumnFilter
+                                loading={loader}
                                 disableColumnSelector
                                 className={classes.DataTableStyle}
                                 pageSize={pageSize}
                                 onPageSizeChange={(newPageSize) => setPageSize(newPageSize)}
                                 rowsPerPageOptions={[ 10, 20]}
                                 pagination
+                                rowCount={totel.total_count || 0}
                                 autoHeight
                                 disableSelectionOnClick 
+                                onPageChange={(newPage) =>  loadmoredata(totel.news.length + 10 ) }
                             />
                         
                     </ThemeProvider>
                 </Box>
             </div>
         </SectionCard>
-          {loader &&  <div className="loader_container">  <span className="newloader shine"><img src='/image/icon.png' alt='cannabaze logo' title='cannabaze logo' /></span>
-          </div>}
           </>
     );
 }

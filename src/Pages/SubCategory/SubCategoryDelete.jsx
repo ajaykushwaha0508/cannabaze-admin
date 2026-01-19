@@ -1,26 +1,26 @@
-import React, { useContext } from 'react';
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
+import React, { useContext } from "react";
+import Button from "@mui/material/Button";
+import Dialog from "@mui/material/Dialog";
 import { RiDeleteBin6Line } from "react-icons/ri";
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import Slide from '@mui/material/Slide';
-import axios from "axios"
-import Cookies from 'universal-cookie';
-import Createcontext from "../../Hooks/Context/Context"
-import { useSnackbar } from 'notistack';
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogTitle from "@mui/material/DialogTitle";
+import Slide from "@mui/material/Slide";
+import axios from "axios";
+import Cookies from "universal-cookie";
+import Createcontext from "../../Hooks/Context/Context";
+import { useSnackbar } from "notistack";
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
 export default function Delete(props) {
   const { enqueueSnackbar } = useSnackbar();
-  const { dispatch } = useContext(Createcontext)
+  const { dispatch } = useContext(Createcontext);
   const cookies = new Cookies();
   const [open, setOpen] = React.useState(false);
-  const token_data = cookies.get('Token_access')
+  const token_data = cookies.get("Token_access");
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -30,24 +30,28 @@ export default function Delete(props) {
   };
 
   const Delete = () => {
-    const id = props.data.id
-    axios.delete(`https://api.cannabaze.com/AdminPanel/delete-SubCategory/${id}`, {
-      headers: {
-        'Authorization': `Bearer ${token_data}`
-      }
-    }).then(response => {
-      if (response) {
-        setOpen(false);
-        dispatch({ type: 'api', api: true })
-        enqueueSnackbar('Sub-Category Delete success !', { variant: 'success' });
-      }
-    })
+    const id = props.data.id;
+    axios
+      .delete(`http://127.0.0.1:1331/AdminPanel/delete-SubCategory/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token_data}`,
+        },
+      })
+      .then((response) => {
+        if (response) {
+          setOpen(false);
+          dispatch({ type: "api", api: true });
+          enqueueSnackbar("Sub-Category Delete success !", {
+            variant: "success",
+          });
+        }
+      });
   };
 
   return (
     <div>
-      <span color='success' onClick={handleClickOpen}>
-      <RiDeleteBin6Line size={22} color='#31B655'/>
+      <span color="success" onClick={handleClickOpen}>
+        <RiDeleteBin6Line size={22} color="#31B655" />
       </span>
       <Dialog
         open={open}
@@ -63,8 +67,12 @@ export default function Delete(props) {
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={Delete} sx={{ color: 'red'}}>yes</Button>
-          <Button onClick={handleClose} sx={{ color: '#31B665'}} >No</Button>
+          <Button onClick={Delete} sx={{ color: "red" }}>
+            yes
+          </Button>
+          <Button onClick={handleClose} sx={{ color: "#31B665" }}>
+            No
+          </Button>
         </DialogActions>
       </Dialog>
     </div>

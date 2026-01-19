@@ -1,11 +1,11 @@
 import React, { useContext, useState, useEffect, useRef } from "react";
-import Successfullypopup from '../../Components/Component/Successfullypopup'
-import Unsuccesspopup from '../../Components/Component/Unsuccesspopup'
+import Successfullypopup from "../../Components/Component/Successfullypopup";
+import Unsuccesspopup from "../../Components/Component/Unsuccesspopup";
 import Button from "@mui/material/Button";
 import { styled } from "@mui/material/styles";
 // import { FaEdit } from "react-icons/fa";
 import Dialog from "@mui/material/Dialog";
-import Resizer from 'react-image-file-resizer';
+import Resizer from "react-image-file-resizer";
 import DialogContent from "@mui/material/DialogContent";
 import { LuUpload } from "react-icons/lu";
 import DialogActions from "@mui/material/DialogActions";
@@ -20,7 +20,7 @@ import Createcontext from "../../Hooks/Context/Context";
 import InputAdornment from "@mui/material/InputAdornment";
 import Box from "@mui/material/Box";
 import useStyles from "../../Style";
-import Editer from "../../Components/Editer/Editer"
+import Editer from "../../Components/Editer/Editer";
 import { useLocation } from "react-router";
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialogContent-root": {
@@ -41,20 +41,19 @@ const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   },
 }));
 
-function BootstrapDialogTitle(props) { }
-
+function BootstrapDialogTitle(props) {}
 
 export default function NewsEdit() {
   // const defaultValue = props?.data?.Description;
   let data = useLocation();
   const { state, dispatch } = useContext(Createcontext);
-  const [sucsesopen, setsucsesopen] = useState(false)
-  const [unsucsesopen, setunsucsesopen] = useState(false)
+  const [sucsesopen, setsucsesopen] = useState(false);
+  const [unsucsesopen, setunsucsesopen] = useState(false);
   const [open, setOpen] = React.useState(false);
-  const classes = useStyles()
+  const classes = useStyles();
   const cookies = new Cookies();
   const token_data = cookies.get("Token_access");
-  const [Description , SetDescription] =  React.useState() 
+  const [Description, SetDescription] = React.useState();
   const [Category, SetCategory] = React.useState([]);
   const [SubCategory, SetSubCategory] = React.useState([]);
   const [Image, SetImage] = React.useState("");
@@ -80,8 +79,8 @@ export default function NewsEdit() {
     Link: "",
   });
 
-  const handleimage = (event) => { 
-         SetImage(event.target.files[0])
+  const handleimage = (event) => {
+    SetImage(event.target.files[0]);
   };
   const handleChange = (event) => {
     if (event.target.name === "Title") {
@@ -126,15 +125,15 @@ export default function NewsEdit() {
   // };
 
   React.useEffect(() => {
-    axios(`https://api.cannabaze.com/AdminPanel/GetByID-News/${data.state}`, {
+    axios(`http://127.0.0.1:1331/AdminPanel/GetByID-News/${data.state}`, {
       headers: {
         Authorization: `Bearer ${token_data}`,
       },
     }).then((response) => {
-      SetDescription(response.data.data.Description)
+      SetDescription(response.data.data.Description);
       setNews(response.data.data);
     });
-    axios("https://api.cannabaze.com/AdminPanel/Get-NewsCategory/", {
+    axios("http://127.0.0.1:1331/AdminPanel/Get-NewsCategory/", {
       headers: {
         Authorization: `Bearer ${token_data}`,
       },
@@ -142,7 +141,7 @@ export default function NewsEdit() {
       SetCategory(response.data);
     });
 
-    axios("https://api.cannabaze.com/AdminPanel/Get-NewsSubCategory/", {
+    axios("http://127.0.0.1:1331/AdminPanel/Get-NewsSubCategory/", {
       headers: {
         Authorization: `Bearer ${token_data}`,
       },
@@ -150,8 +149,6 @@ export default function NewsEdit() {
       SetSubCategory(response.data.data);
     });
   }, [token_data]);
-
-
 
   const formdata = new FormData();
   formdata.append("Title", News.Title);
@@ -166,7 +163,7 @@ export default function NewsEdit() {
   }
   Image && formdata.append("Image", Image);
 
-  formdata.append("Description",Description);
+  formdata.append("Description", Description);
   formdata.append("Url_slug", News.Url_slug);
   const Submit = () => {
     const config = {
@@ -176,13 +173,13 @@ export default function NewsEdit() {
       },
     };
     Axios.post(
-      `https://api.cannabaze.com/AdminPanel/update-News/${data.state}`,
+      `http://127.0.0.1:1331/AdminPanel/update-News/${data.state}`,
       formdata,
       config
     )
       .then(() => {
-        dispatch({ type: 'api', api: !state.api })
-        setsucsesopen(true)
+        dispatch({ type: "api", api: !state.api });
+        setsucsesopen(true);
       })
       .catch(function (error) {
         if (error.response.data.error) {
@@ -220,7 +217,7 @@ export default function NewsEdit() {
               return "foo";
           }
         }
-        setunsucsesopen(true)
+        setunsucsesopen(true);
       });
   };
 
@@ -239,320 +236,321 @@ export default function NewsEdit() {
     });
   }
 
-
   const handleDragOver = (event) => {
-    event.preventDefault()
-  }
+    event.preventDefault();
+  };
 
   // Function to handle image drop
   const handleDrop = (event) => {
-    event.preventDefault()
-    const file = event.dataTransfer.files[0]
+    event.preventDefault();
+    const file = event.dataTransfer.files[0];
     if (file) {
-      SetImage(file)
+      SetImage(file);
     }
-  }
+  };
   useEffect(() => {
     if (!sucsesopen) {
-      setOpen(false)
+      setOpen(false);
     }
-  }, [sucsesopen, unsucsesopen])
-  console.log(Description)
+  }, [sucsesopen, unsucsesopen]);
+  console.log(Description);
   return (
     <div>
-        <div className="container-fluid ">
-            <div className="row ">
-              <div className="col-12">
+      <div className="container-fluid ">
+        <div className="row ">
+          <div className="col-12">
+            <h2 className="popupTitle"> Edit News</h2>{" "}
+            <div className="addSubcategoryForm">
+              <div className="inputFeildasf">
+                <label className="label">Title:</label>
 
+                <TextField
+                  type="Text"
+                  placeholder=" Title"
+                  id="outlined-basic"
+                  name="Title"
+                  variant="outlined"
+                  value={News.Title}
+                  style={{ minWidth: 100, fontSize: 15 }}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start"> </InputAdornment>
+                    ),
+                    style: { fontSize: 14 },
+                  }}
+                  label={massage.Title}
+                  className={classes.popuptextfeild}
+                />
+              </div>
+              <div className="inputFeildasf">
+                <label className="label">Meta Title:</label>
 
-                <h2 className="popupTitle"> Edit News</h2>{" "}
+                <TextField
+                  type="Text"
+                  placeholder="Meta Title"
+                  id="outlined-basic"
+                  name="Meta_title"
+                  variant="outlined"
+                  value={News.Meta_title}
+                  style={{ minWidth: 190, fontSize: 15 }}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start"> </InputAdornment>
+                    ),
+                    style: { fontSize: 14 },
+                  }}
+                  label={massage.Meta_title}
+                  className={classes.popuptextfeild}
+                />
+              </div>
+              <div className="inputFeildasf">
+                <label className="label">Category:</label>
 
-                <div className="addSubcategoryForm">
-                  <div className="inputFeildasf">
-                    <label className="label">Title:</label>
-
-                    <TextField
-                      type="Text"
-                      placeholder=" Title"
-                      id="outlined-basic"
-                      name="Title"
-                      variant="outlined"
-                      value={News.Title}
-                      style={{ minWidth: 100, fontSize: 15 }}
-                      onChange={handleChange}
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start"> </InputAdornment>
-                        ),
-                        style: { fontSize: 14 },
-                      }}
-                      label={massage.Title}
-                      className={classes.popuptextfeild}
-                    />
-                  </div>
-                  <div className="inputFeildasf">
-
-                    <label className="label">Meta Title:</label>
-
-                    <TextField
-                      type="Text"
-                      placeholder="Meta Title"
-                      id="outlined-basic"
-                      name="Meta_title"
-                      variant="outlined"
-                      value={News.Meta_title}
-                      style={{ minWidth: 190, fontSize: 15 }}
-                      onChange={handleChange}
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start"> </InputAdornment>
-                        ),
-                        style: { fontSize: 14 },
-                      }}
-                      label={massage.Meta_title}
-                      className={classes.popuptextfeild}
-                    />
-
-                  </div>
-                  <div className="inputFeildasf">
-
-                    <label className="label">Category:</label>
-
-                    <Select
-                      name="Category_id"
-                      value={parseInt(News.Category_id)}
-                      onChange={handleChange}
-                      displayEmpty
-                      inputProps={{ "aria-label": "Without label" }}
-                      className={classes.popupselectFeild}
-                      size="small"
-                    >
-                      <MenuItem value="" style={{ fontSize: 15 }}>
-                        <em>Select option</em>
+                <Select
+                  name="Category_id"
+                  value={parseInt(News.Category_id)}
+                  onChange={handleChange}
+                  displayEmpty
+                  inputProps={{ "aria-label": "Without label" }}
+                  className={classes.popupselectFeild}
+                  size="small"
+                >
+                  <MenuItem value="" style={{ fontSize: 15 }}>
+                    <em>Select option</em>
+                  </MenuItem>
+                  {Category.map((Category, index) => {
+                    return (
+                      <MenuItem
+                        value={Category.id}
+                        style={{ fontSize: 15 }}
+                        key={index}
+                      >
+                        {Category.name}
                       </MenuItem>
-                      {Category.map((Category, index) => {
-                        return (
-                          <MenuItem
-                            value={Category.id}
-                            style={{ fontSize: 15 }}
-                            key={index}
-                          >
-                            {Category.name}
-                          </MenuItem>
-                        );
-                      })}
-                    </Select>
+                    );
+                  })}
+                </Select>
+              </div>
+              <div className="inputFeildasf">
+                <label className="label">Sub Category:</label>
 
-                  </div>
-                  <div className="inputFeildasf">
-
-                    <label className="label">Sub Category:</label>
-
-                    <Select
-                      name="SubCategory_id"
-                      value={parseInt(News.SubCategory_id)}
-                      onChange={handleChange}
-                      displayEmpty
-                      inputProps={{ "aria-label": "Without label" }}
-                      className={classes.popupselectFeild}
-                      size="small"
-                    >
-                      <MenuItem value="" style={{ fontSize: 15 }}>
-                        <em>Select option</em>
+                <Select
+                  name="SubCategory_id"
+                  value={parseInt(News.SubCategory_id)}
+                  onChange={handleChange}
+                  displayEmpty
+                  inputProps={{ "aria-label": "Without label" }}
+                  className={classes.popupselectFeild}
+                  size="small"
+                >
+                  <MenuItem value="" style={{ fontSize: 15 }}>
+                    <em>Select option</em>
+                  </MenuItem>
+                  {SubCategory.map((SubCategory, index) => {
+                    return (
+                      <MenuItem
+                        value={SubCategory.id}
+                        style={{ fontSize: 15 }}
+                        key={index}
+                      >
+                        {SubCategory.name}
                       </MenuItem>
-                      {SubCategory.map((SubCategory, index) => {
-                        return (
-                          <MenuItem
-                            value={SubCategory.id}
-                            style={{ fontSize: 15 }}
-                            key={index}
-                          >
-                            {SubCategory.name}
-                          </MenuItem>
-                        );
-                      })}
-                    </Select>
-
-                  </div>
-                  <div className="inputFeildasf">
-
-                    <label className="label">Featured Image:</label>
-                    <input
-                      type="file"
-                      id="file"
-                      ref={inputRef}
-                      className="file"
-                      onChange={handleimage}
-                    />
-                    {/* <label htmlFor="file">
+                    );
+                  })}
+                </Select>
+              </div>
+              <div className="inputFeildasf">
+                <label className="label">Featured Image:</label>
+                <input
+                  type="file"
+                  id="file"
+                  ref={inputRef}
+                  className="file"
+                  onChange={handleimage}
+                />
+                {/* <label htmlFor="file">
                               UPLOAD
                               <p className="file-name"></p>
                             </label> */}
-                    <label className='Imagelabel' htmlFor='file' onDragOver=
-
-
-                      {handleDragOver} onDrop={handleDrop}>
-                      <LuUpload size={24} color='#31B655' /> Drop files here or click to upload
-                    </label>
-                    <div className="w-100 text-center mt-3">
-                      {Image ? (
-                        <div >
-                          <img
-                            src={URL.createObjectURL(Image)}
-                            alt=""
-                            style={{
-                              width: "90px",
-                              height: "81px",
-                              borderRadius: "10px",
-                            }}
-                          />
-                          <Button onClick={resetFileInput} color="success">
-                            Cancel{" "}
-                          </Button>
-                        </div>
-                      ) : News.Image !== "" ? (
-                        <div >
-                          <img
-                            src={News.Image}
-                            alt=""
-                            style={{
-                              width: "90px",
-                              height: "81px",
-                              borderRadius: "10px",
-                            }}
-                          />
-                          <Button
-                            name="Image"
-                            value=""
-                            onClick={handleChange}
-                            color="success"
-                          >
-                            Cancel{" "}
-                          </Button>
-                        </div>
-                      ) : (
-                        <MdFileUpload
-                          style={{
-                            backgroundColor: "#31B665",
-                            borderradius: "66px",
-                          }}
-                        ></MdFileUpload>
-                      )}
+                <label
+                  className="Imagelabel"
+                  htmlFor="file"
+                  onDragOver={handleDragOver}
+                  onDrop={handleDrop}
+                >
+                  <LuUpload size={24} color="#31B655" /> Drop files here or
+                  click to upload
+                </label>
+                <div className="w-100 text-center mt-3">
+                  {Image ? (
+                    <div>
+                      <img
+                        src={URL.createObjectURL(Image)}
+                        alt=""
+                        style={{
+                          width: "90px",
+                          height: "81px",
+                          borderRadius: "10px",
+                        }}
+                      />
+                      <Button onClick={resetFileInput} color="success">
+                        Cancel{" "}
+                      </Button>
                     </div>
-                  </div>
-                  <div className="inputFeildasf">
-
-                    <label className="label">Alt Text:</label>
-
-                    <TextField
-                      type="text"
-                      placeholder="Add Alt Text"
-                      name="Alt_Text"
-                      value={News.Alt_Text}
-                      id="outlined-basic"
-                      variant="outlined"
-                      style={{ minWidth: 190, fontSize: 15 }}
-                      onChange={handleChange}
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start"> </InputAdornment>
-                        ),
-                        style: { fontSize: 14 },
+                  ) : News.Image !== "" ? (
+                    <div>
+                      <img
+                        src={News.Image}
+                        alt=""
+                        style={{
+                          width: "90px",
+                          height: "81px",
+                          borderRadius: "10px",
+                        }}
+                      />
+                      <Button
+                        name="Image"
+                        value=""
+                        onClick={handleChange}
+                        color="success"
+                      >
+                        Cancel{" "}
+                      </Button>
+                    </div>
+                  ) : (
+                    <MdFileUpload
+                      style={{
+                        backgroundColor: "#31B665",
+                        borderradius: "66px",
                       }}
-                      label={massage.Alt_Text}
-                      className={classes.popuptextfeild}
-                    />
-
-                  </div>
-                  <div className="inputFeildasf">
-
-                    <label className="label">Url slug :</label>
-
-                    <TextField
-                      type="Text"
-                      placeholder=" Url slug"
-                      name="Url_slug"
-                      value={News.Url_slug}
-                      id="outlined-basic"
-                      variant="outlined"
-                      style={{ minWidth: 190, fontSize: 15 }}
-                      onChange={handleChange}
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start"> </InputAdornment>
-                        ),
-                        style: { fontSize: 14 },
-                      }}
-                      label={massage.Url_slug}
-                      className={classes.popuptextfeild}
-                    />
-
-                  </div>
-                  <div className="inputFeildasf">
-                    <label className="label">Meta Description :</label>
-                    <TextField
-                      type="Text"
-                      placeholder="Meta Description"
-                      id="outlined-basic"
-                      name="Meta_Description"
-                      variant="outlined"
-                      value={News.Meta_Description}
-                      style={{ minWidth: "100%", fontSize: 15 }}
-                      onChange={handleChange}
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position="start"> </InputAdornment>
-                        ),
-                        style: { fontSize: 14 },
-                      }}
-                      label={massage.Meta_Description}
-                      className={classes.popuptextfeild}
-                    />
-                  </div>
-                  <div className="inputFeildasf">
-
-                    <label className="label">Description:</label>
-
-                    <Box
-                      sx={{
-                        "& .rdw-editor-toolbar": {
-                          width: "100%",
-                         
-                        },
-                        "& .rdw-editor-wrapper": {
-                          height: "240px",
-                          // width: "991px",
-                          marginBottom:'70px',
-                         },
-                        ".rdw-editor-main": {
-                          background: "",
-                          border: "1px solid #c4c4c4",
-                          padding: "3px",
-                        },
-                      }}
-                    >
-                        {Boolean(Description) && <Editer SetDescription={SetDescription} Description={Description}></Editer>}
-                    </Box>
-
-                  </div>
-                  <div className="col-12 center top">
-                    <button
-                      className="topbutton"
-                      color="success"
-                      autoFocus
-                      onClick={Submit}
-                    >
-                      Save changes
-                    </button>
-                  </div>
+                    ></MdFileUpload>
+                  )}
                 </div>
+              </div>
+              <div className="inputFeildasf">
+                <label className="label">Alt Text:</label>
+
+                <TextField
+                  type="text"
+                  placeholder="Add Alt Text"
+                  name="Alt_Text"
+                  value={News.Alt_Text}
+                  id="outlined-basic"
+                  variant="outlined"
+                  style={{ minWidth: 190, fontSize: 15 }}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start"> </InputAdornment>
+                    ),
+                    style: { fontSize: 14 },
+                  }}
+                  label={massage.Alt_Text}
+                  className={classes.popuptextfeild}
+                />
+              </div>
+              <div className="inputFeildasf">
+                <label className="label">Url slug :</label>
+
+                <TextField
+                  type="Text"
+                  placeholder=" Url slug"
+                  name="Url_slug"
+                  value={News.Url_slug}
+                  id="outlined-basic"
+                  variant="outlined"
+                  style={{ minWidth: 190, fontSize: 15 }}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start"> </InputAdornment>
+                    ),
+                    style: { fontSize: 14 },
+                  }}
+                  label={massage.Url_slug}
+                  className={classes.popuptextfeild}
+                />
+              </div>
+              <div className="inputFeildasf">
+                <label className="label">Meta Description :</label>
+                <TextField
+                  type="Text"
+                  placeholder="Meta Description"
+                  id="outlined-basic"
+                  name="Meta_Description"
+                  variant="outlined"
+                  value={News.Meta_Description}
+                  style={{ minWidth: "100%", fontSize: 15 }}
+                  onChange={handleChange}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start"> </InputAdornment>
+                    ),
+                    style: { fontSize: 14 },
+                  }}
+                  label={massage.Meta_Description}
+                  className={classes.popuptextfeild}
+                />
+              </div>
+              <div className="inputFeildasf">
+                <label className="label">Description:</label>
+
+                <Box
+                  sx={{
+                    "& .rdw-editor-toolbar": {
+                      width: "100%",
+                    },
+                    "& .rdw-editor-wrapper": {
+                      height: "240px",
+                      // width: "991px",
+                      marginBottom: "70px",
+                    },
+                    ".rdw-editor-main": {
+                      background: "",
+                      border: "1px solid #c4c4c4",
+                      padding: "3px",
+                    },
+                  }}
+                >
+                  {Boolean(Description) && (
+                    <Editer
+                      SetDescription={SetDescription}
+                      Description={Description}
+                    ></Editer>
+                  )}
+                </Box>
+              </div>
+              <div className="col-12 center top">
+                <button
+                  className="topbutton"
+                  color="success"
+                  autoFocus
+                  onClick={Submit}
+                >
+                  Save changes
+                </button>
               </div>
             </div>
           </div>
+        </div>
+      </div>
 
-
-        {sucsesopen && <Successfullypopup setsucsesopen={setsucsesopen} link={'/News'} popupset={setOpen} />}
-        {unsucsesopen && <Unsuccesspopup setsucsesopen={setunsucsesopen} link={'/News'} popupset={setOpen} />}
+      {sucsesopen && (
+        <Successfullypopup
+          setsucsesopen={setsucsesopen}
+          link={"/News"}
+          popupset={setOpen}
+        />
+      )}
+      {unsucsesopen && (
+        <Unsuccesspopup
+          setsucsesopen={setunsucsesopen}
+          link={"/News"}
+          popupset={setOpen}
+        />
+      )}
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { Select, MenuItem } from "@mui/material";
 import Box from "@mui/material/Box";
 import MuiPhoneNumber from "material-ui-phone-number";
 import { AiOutlineMail } from "react-icons/ai";
-import FormHelperText from '@mui/material/FormHelperText';
+import FormHelperText from "@mui/material/FormHelperText";
 import { useForm, Controller } from "react-hook-form";
 import LoadingButton from "@mui/lab/LoadingButton";
 import IconButton from "@mui/material/IconButton";
@@ -19,13 +19,22 @@ import { FormControl } from "@mui/material";
 import { SlSocialDropbox } from "react-icons/sl";
 import "./Stall.css";
 import axios from "axios";
-import {useNavigate} from 'react-router-dom';
-
+import { useNavigate } from "react-router-dom";
 
 const Addusers = () => {
   const classes = useStyles();
-  const navigate = useNavigate()
-  const { register, handleSubmit, watch, errors,setError,clearErrors,getValues,setValue, control } =   useForm();
+  const navigate = useNavigate();
+  const {
+    register,
+    handleSubmit,
+    watch,
+    errors,
+    setError,
+    clearErrors,
+    getValues,
+    setValue,
+    control,
+  } = useForm();
   const [loading, setLoading] = React.useState(false);
   const [dulicate, Setduplicate] = React.useState([]);
   const [status, setdatatus] = React.useState(true);
@@ -37,121 +46,128 @@ const Addusers = () => {
   const token_data = cookies.get("Token_access");
   const [multipleroles, setmultipleroles] = React.useState([]);
 
-
   const multipleroleschnage = (event) => {
     const {
       target: { value },
     } = event;
-      setmultipleroles(
-      typeof value === "string" ? value.split(",") : value
-    );
+    setmultipleroles(typeof value === "string" ? value.split(",") : value);
 
-    setValue('Roles',multipleroles );
-
+    setValue("Roles", multipleroles);
   };
   const onSubmit = (data) => {
-    axios.post('https://api.cannabaze.com/AdminPanel/register/',{...data , Roles :multipleroles  ,  is_superuser: false, Status : status , user_type:"Admin"} ).then((res)=>{
-      navigate('/allstaff')
-    }).catch((error)=>{
-    
- 
-      if ( error.response.data.error === "{'username': [ErrorDetail(string='user with this username already exists.', code='unique')], 'email': [ErrorDetail(string='user with this email already exists.', code='unique')]}") {
-        setError( 'username', {
-          type: "manual",
-          message:"username id already exists",
-        })
-        setError( 'email', {
-          type: "manual",
-          message:"email id already exists",
-        })
-      }
-      else if (error.response.data.error === "{'email': [ErrorDetail(string='user with this email already exists.', code='unique')]}") {
-        setError( 'email', {
-          type: "manual",
-          message:"email id already exists",
-        })
-      }
-      else if (error.response.data.error === "{'username': [ErrorDetail(string='user with this username already exists.', code='unique')]}") {
-        setError( 'username', {
-          type: "custom",
-          message:"username id already exists",
-        })
-    }
-    })
+    axios
+      .post("http://127.0.0.1:1331/AdminPanel/register/", {
+        ...data,
+        Roles: multipleroles,
+        is_superuser: false,
+        Status: status,
+        user_type: "Admin",
+      })
+      .then((res) => {
+        navigate("/allstaff");
+      })
+      .catch((error) => {
+        if (
+          error.response.data.error ===
+          "{'username': [ErrorDetail(string='user with this username already exists.', code='unique')], 'email': [ErrorDetail(string='user with this email already exists.', code='unique')]}"
+        ) {
+          setError("username", {
+            type: "manual",
+            message: "username id already exists",
+          });
+          setError("email", {
+            type: "manual",
+            message: "email id already exists",
+          });
+        } else if (
+          error.response.data.error ===
+          "{'email': [ErrorDetail(string='user with this email already exists.', code='unique')]}"
+        ) {
+          setError("email", {
+            type: "manual",
+            message: "email id already exists",
+          });
+        } else if (
+          error.response.data.error ===
+          "{'username': [ErrorDetail(string='user with this username already exists.', code='unique')]}"
+        ) {
+          setError("username", {
+            type: "custom",
+            message: "username id already exists",
+          });
+        }
+      });
   };
-
 
   useEffect(() => {
     // Define your async function
     const fetchData = async () => {
-        try {
+      try {
+        const response = await fetch(
+          "http://127.0.0.1:1331/AdminPanel/Get-RolesAndPermission/",
+          {
+            headers: {
+              Authorization: `Bearer ${token_data}`,
+            },
+          }
+        );
 
-
-            const response = await fetch('https://api.cannabaze.com/AdminPanel/Get-RolesAndPermission/', {
-                headers: {
-                    'Authorization': `Bearer ${token_data}`
-                }
-            });
-
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-
-            const data = await response.json();
-            Setroleoptions(data);
-        } catch (error) {
-            console.error('Error fetching data:', error);
-        } finally {
-           
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
         }
+
+        const data = await response.json();
+        Setroleoptions(data);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      } finally {
+      }
     };
 
     // Call the async function
     fetchData();
-}, []);
+  }, []);
 
-
-
-  function chackduplicate(e){
-  
+  function chackduplicate(e) {
     var key = e.target.name;
     var obj = {};
 
     obj[key] = e.target.value;
-  
 
-    Setduplicate('')
-   
+    Setduplicate("");
+
     const getData = setTimeout(() => {
-      axios.post(`https://api.cannabaze.com/AdminPanel/UserNameCheck/`,  obj ,{
-        headers: {
-          Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM2NTcwOTQ1LCJpYXQiOjE3MDUwMzQ5NDUsImp0aSI6IjkzMTFlYTFkYTViNjRlOTk4NGY2YjUxN2M2MzI5NGM4IiwidXNlcl9pZCI6MX0.dZlMMBW7B93MWh1xSRklg1c7FRL7tKQttM0J9RjZKq0`,
-        },
-      }
-    
-      ).then((response) => {
-        if(response.data !== "False"){
-          Setduplicate(response.data);
-          setError( key, {
-            type: "manual",
-            message: response.data,
-          })
-        }else{
-          clearErrors(key)
-        }
-      
-      });
-    }, 1000)
+      axios
+        .post(`http://127.0.0.1:1331/AdminPanel/UserNameCheck/`, obj, {
+          headers: {
+            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM2NTcwOTQ1LCJpYXQiOjE3MDUwMzQ5NDUsImp0aSI6IjkzMTFlYTFkYTViNjRlOTk4NGY2YjUxN2M2MzI5NGM4IiwidXNlcl9pZCI6MX0.dZlMMBW7B93MWh1xSRklg1c7FRL7tKQttM0J9RjZKq0`,
+          },
+        })
+        .then((response) => {
+          if (response.data !== "False") {
+            Setduplicate(response.data);
+            setError(key, {
+              type: "manual",
+              message: response.data,
+            });
+          } else {
+            clearErrors(key);
+          }
+        });
+    }, 1000);
 
-    return () => clearTimeout(getData)
+    return () => clearTimeout(getData);
   }
-  
+
   return (
     <div className="adduserForm_container section_card">
       <div className="formsadduser">
-        <form onSubmit={handleSubmit((data)=>onSubmit(data))}>
+        <form onSubmit={handleSubmit((data) => onSubmit(data))}>
           <div className="row center">
-            <h6 className="Login_title pagetitle text-start"> <SlSocialDropbox color='#31B655' size={25}/> Add User</h6>
+            <h6 className="Login_title pagetitle text-start">
+              {" "}
+              <SlSocialDropbox color="#31B655" size={25} /> Add User
+            </h6>
           </div>
 
           <div className="row newLogin_label m-2">
@@ -162,7 +178,9 @@ const Addusers = () => {
               placeholder="Type User Name"
               fullWidth
               className={classes.StandardTextFieldStyle}
-              onChange={(e)=>{chackduplicate(e)}}
+              onChange={(e) => {
+                chackduplicate(e);
+              }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -223,7 +241,7 @@ const Addusers = () => {
               variant="standard"
               placeholder="Type Your Email"
               fullWidth
-              onChange={(e)=>chackduplicate(e)}
+              onChange={(e) => chackduplicate(e)}
               type="email"
               className={classes.StandardTextFieldStyle}
               InputProps={{
@@ -267,7 +285,6 @@ const Addusers = () => {
                     </IconButton>
                   </InputAdornment>
                 ),
-                
               }}
               defaultValue=""
               inputRef={register({
@@ -308,13 +325,12 @@ const Addusers = () => {
                   <InputAdornment position="end">
                     <IconButton
                       aria-label="toggle password visibility"
-                      onClick={()=>setShowcPassword(!showcPassword)}
+                      onClick={() => setShowcPassword(!showcPassword)}
                     >
                       {showcPassword ? <VisibilityOff /> : <Visibility />}
                     </IconButton>
                   </InputAdornment>
                 ),
-                
               }}
               autocomplete="new-password"
               inputRef={register({
@@ -331,61 +347,60 @@ const Addusers = () => {
               error={Boolean(errors?.cpassword)}
             />
           </div>
-        
+
           <div className="row newLogin_label m-2">
             <h6>Roles</h6>
-
-            
 
             <FormControl fullWidth>
               <Controller
                 render={(props) => (
                   <Select
-                     multiple
+                    multiple
                     className={classes.selectformbox}
                     error={!Boolean(multipleroles?.length) && !!errors.Roles}
                     helperText={errors.Roles && errors.Roles.message}
                     value={multipleroles}
-                    onChange={(e)=>{multipleroleschnage(e)  ; props.onChange(e)}}
+                    onChange={(e) => {
+                      multipleroleschnage(e);
+                      props.onChange(e);
+                    }}
                   >
                     {roleoptions.map((item, index) => {
                       return (
-                        <MenuItem  key={index} className={classes.selectrolesoptions} value={item.id}>{item.RoleTitle} </MenuItem>
+                        <MenuItem
+                          key={index}
+                          className={classes.selectrolesoptions}
+                          value={item.id}
+                        >
+                          {item.RoleTitle}{" "}
+                        </MenuItem>
                       );
                     })}
                   </Select>
                 )}
-              
-              
                 name="Roles"
                 control={control}
-                defaultValue={''}
+                defaultValue={""}
                 error={!Boolean(multipleroles?.length) && !!errors.Roles}
-                rules={{ required: 'Please Assign Role' }}
+                rules={{ required: "Please Assign Role" }}
                 helperText={Boolean(errors.Roles) && errors.Roles.message}
               />
-              <FormHelperText error={Boolean(errors.Roles)}>{errors?.Roles?.message}</FormHelperText>
+              <FormHelperText error={Boolean(errors.Roles)}>
+                {errors?.Roles?.message}
+              </FormHelperText>
             </FormControl>
-
-
-
-
-        
           </div>
           <div className="row newLogin_label d-flex justify-content-between align-items-center m-2">
-           <h6 className="d-content">Status</h6>
+            <h6 className="d-content">Status</h6>
 
-           
-                <label className="switch">
-                <input
-                    type="checkbox"
-                   checked={status}
-                   onClick={()=>setdatatus(!status)}
-                />
-                <span className="slider round"></span>
-                </label>
-
-
+            <label className="switch">
+              <input
+                type="checkbox"
+                checked={status}
+                onClick={() => setdatatus(!status)}
+              />
+              <span className="slider round"></span>
+            </label>
           </div>
 
           <div className="row mt-2">

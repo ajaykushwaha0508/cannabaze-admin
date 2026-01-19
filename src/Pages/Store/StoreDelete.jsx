@@ -1,60 +1,58 @@
-import  React ,{useContext} from 'react';
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
+import React, { useContext } from "react";
+import Button from "@mui/material/Button";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
 import { RiDeleteBin6Line } from "react-icons/ri";
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import Slide from '@mui/material/Slide';
-import axios from "axios"
-import Cookies from 'universal-cookie';
-import Createcontext from "../../Hooks/Context/Context"
-import { useSnackbar } from 'notistack';
-import { BsTrashFill } from 'react-icons/bs';
-import { AiOutlineWarning } from 'react-icons/ai';
-import Swal from 'sweetalert2'
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogTitle from "@mui/material/DialogTitle";
+import Slide from "@mui/material/Slide";
+import axios from "axios";
+import Cookies from "universal-cookie";
+import Createcontext from "../../Hooks/Context/Context";
+import { useSnackbar } from "notistack";
+import { BsTrashFill } from "react-icons/bs";
+import { AiOutlineWarning } from "react-icons/ai";
+import Swal from "sweetalert2";
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-export default function StoreDelete (props) {
+export default function StoreDelete(props) {
   const { enqueueSnackbar } = useSnackbar();
-  const { dispatch} = useContext(Createcontext)
-    const cookies = new Cookies();
+  const { dispatch } = useContext(Createcontext);
+  const cookies = new Cookies();
   const [open, setOpen] = React.useState(false);
-  const token_data = cookies.get('Token_access')
+  const token_data = cookies.get("Token_access");
   const handleClickOpen = () => {
-     Swal.fire({
-                title: "Are you sure?",
-                text: "You won't be able to get back this Store!",
-                icon: "warning",
-                showCancelButton: true,
-                confirmButtonColor: "#31B655",
-                cancelButtonColor: "#d33",
-                confirmButtonText: "Yes, delete it!"
-            }).then((result) => {
-                if (result.isConfirmed) {
-                   const id = props.data.id     
-                    axios.delete(`https://api.cannabaze.com/AdminPanel/delete-Stores/${id}` ,{
-
-                      headers: {
-                          'Authorization': `Bearer ${token_data}`
-                      }
-                  }).then((res)=>{
-                  }).catch((error)=>{
-                      Swal.fire({
-                          icon: "error",
-                          title: "Oops...",
-                          text: "Something went wrong!",
-                          footer: '<a href="#">Why do I have this issue?</a>'
-                      }).then(()=>{
-                          
-                      });;
-                  })
-                
-                }
-            });
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to get back this Store!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#31B655",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const id = props.data.id;
+        axios
+          .delete(`http://127.0.0.1:1331/AdminPanel/delete-Stores/${id}`, {
+            headers: {
+              Authorization: `Bearer ${token_data}`,
+            },
+          })
+          .then((res) => {})
+          .catch((error) => {
+            Swal.fire({
+              icon: "error",
+              title: "Oops...",
+              text: "Something went wrong!",
+              footer: '<a href="#">Why do I have this issue?</a>',
+            }).then(() => {});
+          });
+      }
+    });
   };
 
   // const handleClose = () => {
@@ -62,7 +60,7 @@ export default function StoreDelete (props) {
   // };
 
   //  const Delete = () => {
-  //      axios.delete(`https://api.cannabaze.com/AdminPanel/delete-Stores/${id}`, {
+  //      axios.delete(`http://127.0.0.1:1331/AdminPanel/delete-Stores/${id}`, {
 
   //          headers: {
   //              'Authorization': `Bearer ${token_data}`
@@ -76,8 +74,8 @@ export default function StoreDelete (props) {
 
   return (
     <div>
-      <span color='success' onClick={handleClickOpen}>
-        <RiDeleteBin6Line size={22} color='#31B655'/>
+      <span color="success" onClick={handleClickOpen}>
+        <RiDeleteBin6Line size={22} color="#31B655" />
       </span>
       {/* <Dialog
         open={open}

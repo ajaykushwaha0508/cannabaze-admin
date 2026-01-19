@@ -19,10 +19,15 @@ export default function StatusBarCard({ title, id }) {
   const [Product, SetProduct] = useState();
   const [Customer, SetCustomer] = useState();
   const [Data, SetData] = useState({});
-  
+
   //  Months//////////////////
   let date = new Date();
-  const TodayDate = date.getFullYear() + "-" +String((date.getMonth() + 1)).padStart(2, '0')+ "-" + date.getDate();
+  const TodayDate =
+    date.getFullYear() +
+    "-" +
+    String(date.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    date.getDate();
   const currentYear = new Date().getFullYear();
   const lastYear = currentYear - 1;
   const monthStartDate = new Date(date.getFullYear(), date.getMonth(), 2)
@@ -102,103 +107,106 @@ export default function StatusBarCard({ title, id }) {
             state.datesSelect === "Year"
               ? "ThisYear"
               : state.datesSelect === "Months"
-                ? "ThisMonth"
-                : state.datesSelect === "Today"
-                  ? "Today"
-                  : state.datesSelect === "week"
-                    ? "week"
-                    : state.datesSelect === "Customics" && "costume",
+              ? "ThisMonth"
+              : state.datesSelect === "Today"
+              ? "Today"
+              : state.datesSelect === "week"
+              ? "week"
+              : state.datesSelect === "Customics" && "costume",
           StartDate:
             state.datesSelect === "Year"
               ? `${date.getFullYear()}-01-01`
               : state.datesSelect === "Months"
-                ? monthStartDate
-                : state.datesSelect === "week"
-                  ? StartDateWeek
-                  : state.datesSelect === "Today"
-                    ? TodayDate
-                    : state.datesSelect === "Customics" && state.CustomeStartDate,
+              ? monthStartDate
+              : state.datesSelect === "week"
+              ? StartDateWeek
+              : state.datesSelect === "Today"
+              ? TodayDate
+              : state.datesSelect === "Customics" && state.CustomeStartDate,
           EndDate:
             state.datesSelect === "Year"
               ? TodayDate
               : state.datesSelect === "Months"
-                ? TodayDate
-                : state.datesSelect === "week"
-                  ? TodayDate
-                  : state.datesSelect === "Today"
-                    ? TodayDate
-                    : state.datesSelect === "Customics" && state.CustomeEndDate,
+              ? TodayDate
+              : state.datesSelect === "week"
+              ? TodayDate
+              : state.datesSelect === "Today"
+              ? TodayDate
+              : state.datesSelect === "Customics" && state.CustomeEndDate,
           LastStartDate:
             state.datesSelect === "Year"
               ? `${lastYear}-01-01`
               : state.datesSelect === "Months"
-                ? lastmonthStartDate
-                : state.datesSelect === "week"
-                  ? GetpreviousWeekDate(7, 1)
-                  : state.datesSelect === "Today"
-                    ? yesterday.toISOString().split("T")[0]
-                    : state.datesSelect === "Customics" && CalculateDays("first"), //yesterday.toISOString().split('T')[0]
+              ? lastmonthStartDate
+              : state.datesSelect === "week"
+              ? GetpreviousWeekDate(7, 1)
+              : state.datesSelect === "Today"
+              ? yesterday.toISOString().split("T")[0]
+              : state.datesSelect === "Customics" && CalculateDays("first"), //yesterday.toISOString().split('T')[0]
           EndStartDate:
             state.datesSelect === "Year"
               ? `${lastYear}-12-31`
               : state.datesSelect === "Months"
-                ? lastmonthLastDate
-                : state.datesSelect === "week"
-                  ? GetpreviousWeekDate(0, 0)
-                  : state.datesSelect === "Today"
-                    ? yesterday.toISOString().split("T")[0]
-                    : state.datesSelect === "Customics" && CalculateDays("Second"),
+              ? lastmonthLastDate
+              : state.datesSelect === "week"
+              ? GetpreviousWeekDate(0, 0)
+              : state.datesSelect === "Today"
+              ? yesterday.toISOString().split("T")[0]
+              : state.datesSelect === "Customics" && CalculateDays("Second"),
         });
       }
     } else {
       SetData({
-        SelectTime: state.datesSelect === "Year" ? "ThisYear"  : state.datesSelect === "Months"
-              ? "ThisMonth"
-              : state.datesSelect === "Today"
-                ? "Today"
-                : state.datesSelect === "week"
-                  ? "week"
-                  : state.datesSelect === "Customics" && "costume",
+        SelectTime:
+          state.datesSelect === "Year"
+            ? "ThisYear"
+            : state.datesSelect === "Months"
+            ? "ThisMonth"
+            : state.datesSelect === "Today"
+            ? "Today"
+            : state.datesSelect === "week"
+            ? "week"
+            : state.datesSelect === "Customics" && "costume",
         StartDate:
           state.datesSelect === "Year"
             ? `${date.getFullYear()}-01-01`
             : state.datesSelect === "Months"
-              ? monthStartDate
-              : state.datesSelect === "week"
-                ? StartDateWeek
-                : state.datesSelect === "Today"
-                  ? TodayDate
-                  : state.datesSelect === "Customics" && state.CustomeStartDate,
+            ? monthStartDate
+            : state.datesSelect === "week"
+            ? StartDateWeek
+            : state.datesSelect === "Today"
+            ? TodayDate
+            : state.datesSelect === "Customics" && state.CustomeStartDate,
         EndDate:
           state.datesSelect === "Year"
             ? TodayDate
             : state.datesSelect === "Months"
-              ? TodayDate
-              : state.datesSelect === "week"
-                ? TodayDate
-                : state.datesSelect === "Today"
-                  ? TodayDate
-                  : state.datesSelect === "Customics" && state.CustomeEndDate,
+            ? TodayDate
+            : state.datesSelect === "week"
+            ? TodayDate
+            : state.datesSelect === "Today"
+            ? TodayDate
+            : state.datesSelect === "Customics" && state.CustomeEndDate,
         LastStartDate:
           state.datesSelect === "Year"
             ? `${lastYear}-01-01`
             : state.datesSelect === "Months"
-              ? lastmonthStartDate
-              : state.datesSelect === "week"
-                ? GetpreviousWeekDate(7, 1)
-                : state.datesSelect === "Today"
-                  ? yesterday.toISOString().split("T")[0]
-                  : state.datesSelect === "Customics" && CalculateDays("first"), //yesterday.toISOString().split('T')[0]
+            ? lastmonthStartDate
+            : state.datesSelect === "week"
+            ? GetpreviousWeekDate(7, 1)
+            : state.datesSelect === "Today"
+            ? yesterday.toISOString().split("T")[0]
+            : state.datesSelect === "Customics" && CalculateDays("first"), //yesterday.toISOString().split('T')[0]
         EndStartDate:
           state.datesSelect === "Year"
             ? `${lastYear}-12-31`
             : state.datesSelect === "Months"
-              ? lastmonthLastDate
-              : state.datesSelect === "week"
-                ? GetpreviousWeekDate(0, 0)
-                : state.datesSelect === "Today"
-                  ? yesterday.toISOString().split("T")[0]
-                  : state.datesSelect === "Customics" && CalculateDays("Second"),
+            ? lastmonthLastDate
+            : state.datesSelect === "week"
+            ? GetpreviousWeekDate(0, 0)
+            : state.datesSelect === "Today"
+            ? yesterday.toISOString().split("T")[0]
+            : state.datesSelect === "Customics" && CalculateDays("Second"),
       });
     }
   }, [state.datesSelect, state.CustomeStartDate, state.CustomeEndDate]);
@@ -206,55 +214,66 @@ export default function StatusBarCard({ title, id }) {
   useEffect(() => {
     if (title === "dashboard") {
       if (Object.keys(Data)?.length !== 0) {
-        axios.post("https://api.cannabaze.com/AdminPanel/TotalStore/", Data, {
+        axios
+          .post("http://127.0.0.1:1331/AdminPanel/TotalStore/", Data, {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },
-          }).then((response) => {
+          })
+          .then((response) => {
             setTotal(response.data[0]);
           });
-        axios.post("https://api.cannabaze.com/AdminPanel/VendorCard/", Data, {
+        axios
+          .post("http://127.0.0.1:1331/AdminPanel/VendorCard/", Data, {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },
-          }).then((response) => {
+          })
+          .then((response) => {
             setVendor(response.data[0]);
           });
-        axios.post("https://api.cannabaze.com/AdminPanel/TotalSalesCard/", Data, {
+        axios
+          .post("http://127.0.0.1:1331/AdminPanel/TotalSalesCard/", Data, {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },
-          }).then((response) => {
+          })
+          .then((response) => {
             SetTotalSale(response.data[0]);
           });
-        axios.post("https://api.cannabaze.com/AdminPanel/TotalOrderCard/", Data, {
+        axios
+          .post("http://127.0.0.1:1331/AdminPanel/TotalOrderCard/", Data, {
             headers: {
               Authorization: `Bearer ${token_data}`,
             },
-          }).then((response) => {
+          })
+          .then((response) => {
             Setorder(response.data[0]);
           });
-        axios.post(
-            "https://api.cannabaze.com/AdminPanel/ProductDashBoardCard/",
+        axios
+          .post(
+            "http://127.0.0.1:1331/AdminPanel/ProductDashBoardCard/",
             Data,
             {
               headers: {
                 Authorization: `Bearer ${token_data}`,
               },
             }
-          ).then((response) => {
+          )
+          .then((response) => {
             SetProduct(response.data[0]);
-           
           });
-        axios.post(
-            "https://api.cannabaze.com/AdminPanel/CustomerDashBoardCard/",
+        axios
+          .post(
+            "http://127.0.0.1:1331/AdminPanel/CustomerDashBoardCard/",
             Data,
             {
               headers: {
                 Authorization: `Bearer ${token_data}`,
               },
             }
-          ).then((response) => {
+          )
+          .then((response) => {
             SetCustomer(response.data[0]);
           });
       }
@@ -263,7 +282,7 @@ export default function StatusBarCard({ title, id }) {
         if (id !== undefined) {
           axios
             .get(
-              `https://api.cannabaze.com/AdminPanel/TotalStoreVendorProFileCard/${id}`,
+              `http://127.0.0.1:1331/AdminPanel/TotalStoreVendorProFileCard/${id}`,
               {
                 headers: {
                   Authorization: `Bearer ${token_data}`,
@@ -274,7 +293,9 @@ export default function StatusBarCard({ title, id }) {
               setTotal(response.data.StoreCount);
             });
 
-          axios.post("https://api.cannabaze.com/AdminPanel/TotalSalesVendorCard/",
+          axios
+            .post(
+              "http://127.0.0.1:1331/AdminPanel/TotalSalesVendorCard/",
               { ...Data, id: id },
               {
                 headers: {
@@ -287,18 +308,22 @@ export default function StatusBarCard({ title, id }) {
             });
         }
 
-        axios.post("https://api.cannabaze.com/AdminPanel/TotalOrderVendorCard/",
-            Data,
-            {
-                headers: {
-                    'Authorization': `Bearer ${token_data}`
-                }
-            }).then(response => {
-                      Setorder(response.data[0]);
-            })
         axios
           .post(
-            "https://api.cannabaze.com/AdminPanel/TotalSalesVendorCard/",
+            "http://127.0.0.1:1331/AdminPanel/TotalOrderVendorCard/",
+            Data,
+            {
+              headers: {
+                Authorization: `Bearer ${token_data}`,
+              },
+            }
+          )
+          .then((response) => {
+            Setorder(response.data[0]);
+          });
+        axios
+          .post(
+            "http://127.0.0.1:1331/AdminPanel/TotalSalesVendorCard/",
             { ...Data, id: id },
             {
               headers: {
@@ -309,25 +334,32 @@ export default function StatusBarCard({ title, id }) {
           .then((response) => {
             SetTotalSale(response.data);
           });
-        axios.post("https://api.cannabaze.com/AdminPanel/TotalProductCard/",
-        { ...Data, id: id },
+        axios
+          .post(
+            "http://127.0.0.1:1331/AdminPanel/TotalProductCard/",
+            { ...Data, id: id },
             {
-                headers: {
-                    'Authorization': `Bearer ${token_data}`
-                }
-            }).then(response => {
-                SetProduct(response.data[0])
-
-            })
-        axios.post("https://api.cannabaze.com/AdminPanel/TotalCustomerVendorCard/",
+              headers: {
+                Authorization: `Bearer ${token_data}`,
+              },
+            }
+          )
+          .then((response) => {
+            SetProduct(response.data[0]);
+          });
+        axios
+          .post(
+            "http://127.0.0.1:1331/AdminPanel/TotalCustomerVendorCard/",
             Data,
             {
-                headers: {
-                    'Authorization': `Bearer ${token_data}`
-                }
-            }).then(response => {
-                SetCustomer(response.data[0])
-            })
+              headers: {
+                Authorization: `Bearer ${token_data}`,
+              },
+            }
+          )
+          .then((response) => {
+            SetCustomer(response.data[0]);
+          });
       }
     }
   }, [Data, id]);
@@ -398,49 +430,50 @@ export default function StatusBarCard({ title, id }) {
           </div>
         </div>
       </div>
-      {title === "dashboard" && 
-      <div className=" dashboardTopCard top col">
-        <div className="col-12  d-flex justify-content-center gap-4 ">
-          <div className=" Card_center_dashboard  ">
-            <div className="cardbox ">
-              <div className="group Card_center_dashboard ">
-                <HiOutlineUserGroup size={32} color="#00AC4F" />
+      {title === "dashboard" && (
+        <div className=" dashboardTopCard top col">
+          <div className="col-12  d-flex justify-content-center gap-4 ">
+            <div className=" Card_center_dashboard  ">
+              <div className="cardbox ">
+                <div className="group Card_center_dashboard ">
+                  <HiOutlineUserGroup size={32} color="#00AC4F" />
+                </div>
               </div>
             </div>
-          </div>
-          <div className="cardbox">
-            <p className="card_hadding">{"Vendor"}</p>
-            <p className="Card_Total">{Vendor?.TotalStore}</p>
-            <p className="card_hadding">
-              {Vendor?.Growth ? (
-                <span>
-                  <IoIosArrowRoundUp size={14} color="#00AC4F" />
+            <div className="cardbox">
+              <p className="card_hadding">{"Vendor"}</p>
+              <p className="Card_Total">{Vendor?.TotalStore}</p>
+              <p className="card_hadding">
+                {Vendor?.Growth ? (
+                  <span>
+                    <IoIosArrowRoundUp size={14} color="#00AC4F" />
+                  </span>
+                ) : (
+                  <span>
+                    <MdArrowDownward size={14} color="#D0004B" />
+                  </span>
+                )}
+                <span
+                  className="Card_Font"
+                  style={{
+                    fontSize: "12px",
+                    color: Vendor?.Growth ? "#00AC4F" : "#D0004B",
+                  }}
+                >
+                  {isNaN(Math?.abs(Vendor?.percentage))
+                    ? 0
+                    : Math?.abs(Vendor?.percentage)}
+                  %
                 </span>
-              ) : (
-                <span>
-                  <MdArrowDownward size={14} color="#D0004B" />
+                <span style={{ fontSize: "12px", color: "black" }}>
+                  {" "}
+                  {state.datesSelect}
                 </span>
-              )}
-              <span
-                className="Card_Font"
-                style={{
-                  fontSize: "12px",
-                  color: Vendor?.Growth ? "#00AC4F" : "#D0004B",
-                }}
-              >
-                {isNaN(Math?.abs(Vendor?.percentage))
-                  ? 0
-                  : Math?.abs(Vendor?.percentage)}
-                %
-              </span>
-              <span style={{ fontSize: "12px", color: "black" }}>
-                {" "}
-                {state.datesSelect}
-              </span>
-            </p>
+              </p>
+            </div>
           </div>
         </div>
-      </div>}
+      )}
       <div className=" dashboardTopCard top col">
         <div className="col-12  d-flex justify-content-center gap-4 ">
           <div className=" Card_center_dashboard  ">
@@ -540,7 +573,9 @@ export default function StatusBarCard({ title, id }) {
 
           <div className="cardbox">
             <p className="card_hadding">{"Product"}</p>
-            <p className="Card_Total">{(Product?.Totalproduct) ? Product?.Totalproduct : 0}</p>
+            <p className="Card_Total">
+              {Product?.Totalproduct ? Product?.Totalproduct : 0}
+            </p>
             <p className="card_hadding">
               {Product?.Growth ? (
                 <span>
